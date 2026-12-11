@@ -1,19 +1,42 @@
 # tata-guide 作業說明（給 Claude）
 
-使用者是教練，用 `docs/index.html` 做《塔塔冒險隊》一對一攻略。回覆使用繁體中文。
+使用者（管理員 dinghantsai@gmail.com）和 4～5 位朋友一起玩《塔塔冒險隊》，用這個工具共同規劃養成。回覆使用繁體中文。
+工具不分教練／學生：大家共用玩家檔案、攻略庫、影片清單；只有 Firestore `config/access` 名單上的 Gmail 能登入。
 
-## 「塔塔有更新，幫我抓」的流程
+## 版本與部署（測試服 → 正式服）
 
-1. 跑 `python3 data/build_db.py`（上游 repo 會 clone 到 repo 外的 `../_upstream`；沒有 Pillow 就 `pip install pillow --break-system-packages`）。
-2. 讀 `docs/data/changes.md`：
-   - 新增的塔塔／首領若 `zh` 是空的 → 用使用者的 Chrome 開 https://stageguidehub.com/zh-TW/ ，抓 `/assets/main-*.js`，用正規式 `([\w-]+):\{name:\`([^\`]+)\`` 取出 `slug=中文名`，補進 `data/zh_names.txt`（別名在 `#aliases` 區，格式 `slug~別名`），再跑一次建置。
-   - 若使用者提供了更新公告（新塔塔、平衡調整、新賽季、新道館階數），把攻略知識類的變動寫進 `data/curated.json`（例如強度榜、道館徽章、臭潮規則），不要改上游產生的欄位。
-   - 臭潮賽季切換時，確認 `horde.currentSeason` 是否已是新賽季；上游還沒更新就在報告中說明。
-3. 把 changes.md 的重點用中文摘要給使用者確認，確認後再 commit、push（push 後 GitHub Pages 約 1～2 分鐘生效）。
-4. 若工具需要配合新資料調整（例如新模式），改 `docs/index.html`，`APP_VERSION` 加一版，README 版本紀錄補上。
+- 唯一原始碼：`src/index.html`（含 `__ENV__`、`__VERSION__` 佔位字），不要直接改 `docs/index.html` 或 `docs/test/index.html`。
+- 每次調整：改 src → `python3 tools/deploy.py test <新版號>` → 截圖檢查 → commit/push → 給使用者測試服網址。
+  - 測試服 https://dinghantsai.github.io/tata-guide/test/ ，資料存在 `test_` 開頭的集合，與正式服分開。
+  - 版號：功能變動加第二碼（0.3.0），視覺／小修加第三碼（0.2.1）。
+- 使用者說 OK 才推正式服：`python3 tools/deploy.py prod` → commit → `git tag prod-v<版號>` → push（含 tags）。正式服是測試服那一版原封不動換 ENV。
+- 退版：`python3 tools/deploy.py rollback <版號>` → commit/push。`python3 tools/deploy.py status` 看目前版本。
+- 本機截圖：在 docs/ 起 http server，開 `http://127.0.0.1:PORT/test/index.html?mock=1`（只有 localhost 會略過登入，用假帳號）。
+- 單檔下載版：把 docs/test 或 docs 的 index.html 交給使用者即可（會從 GitHub Pages 讀資料與雲端設定）。
+- README 版本紀錄要補上每個正式版。
+
+## Firestore
+
+- 規則檔 `firebase/firestore.rules`；修改後要到 Firebase 主控台 Firestore → 規則 貼上並發布（可用 Chrome：CodeMirror 6 用 `document.querySelector('.cm-content').cmView.view.dispatch(...)` 換內容）。
+- 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`，測試服加 `test_` 前綴。
+
+## 「塔塔有更新，幫我抓」
+
+1. `python3 data/build_db.py`（上游 clone 到 repo 外 `../_upstream`；缺 Pillow 就 `pip install pillow --break-system-packages`）。
+2. 讀 `docs/data/changes.md`：缺中文名 → 用 Chrome 開 https://stageguidehub.com/zh-TW/ ，抓 `/assets/main-*.js`，正規式 `([\w-]+):\{name:\`([^\`]+)\`` 取 `slug=中文名`，補進 `data/zh_names.txt`（別名在 `#aliases`：`slug~別名`），再建置一次。
+3. 攻略知識類變動寫進 `data/curated.json`；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
+4. 摘要給使用者確認後再 commit/push。
+
+## 「整理影片」
+
+1. 用使用者的 Chrome 開工具（正式服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `S.data.videos.filter(v=>v.status!=='done')`。
+2. 逐支開 YouTube，展開說明 → 「顯示轉錄稿」，用 get_page_text 讀逐字稿（沒有字幕就看畫面截圖，並在摘要註明）。播放清單／頻道：先把影片網址全部加進清單。
+3. 用遊戲資料庫的中文名稱校正字幕錯字；摘要用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標出時間點（例如 5:30）。
+4. 在工具頁面內新增攻略：建立 `{id:uid(),title,body,category,priority,tags,refs,video,videoTitle,draft:true,createdAt:now(),createdBy:me(),_localOnly:true}` 推進 `S.data.tips` 後呼叫 `touch('tips',t)`；把影片 `status:'done'`、`tipIds:[...]` 後 `touch('videos',v)`；最後 `render()`。
+5. 回報整理了哪些影片、各寫成哪幾則（都標「待確認」，由懂的玩家確認後收錄）。
 
 ## 原則
 
-- 使用者的攻略資料（學生、注意事項）不在 repo 裡，存在使用者瀏覽器與 Firebase；不要把任何學生資料寫進 repo。
-- `tata_db.json` 的 `id` 是英文 slug，工具與學生資料以它為鍵，不要改名；上游改名時在報告中提醒。
+- 不要把玩家資料寫進 repo；`tata_db.json` 的 `id` 是英文 slug，不要改名。
 - 社群陣容是玩家自行回報，介面與報告都不要說成官方或已驗證。
+- 遊戲名詞的台版譯名可能和攻略網站不同，以遊戲內為準。

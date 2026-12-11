@@ -1,18 +1,56 @@
 {
   "_readme": "人工維護的固定知識。上游資料沒有的內容放這裡；排程更新不會覆寫這個檔，但會提醒哪些欄位可能過期。",
   "elements": {
-    "Water": {"zh": "水", "beats": "Fire", "weakTo": "Lightning"},
-    "Fire": {"zh": "火", "beats": "Grass", "weakTo": "Water"},
-    "Grass": {"zh": "草", "beats": "Rock", "weakTo": "Fire"},
-    "Rock": {"zh": "岩", "beats": "Lightning", "weakTo": "Grass"},
-    "Lightning": {"zh": "電", "beats": "Water", "weakTo": "Rock"}
+    "Water": {
+      "zh": "水",
+      "beats": "Fire",
+      "weakTo": "Lightning"
+    },
+    "Fire": {
+      "zh": "火",
+      "beats": "Grass",
+      "weakTo": "Water"
+    },
+    "Grass": {
+      "zh": "草",
+      "beats": "Rock",
+      "weakTo": "Fire"
+    },
+    "Rock": {
+      "zh": "岩",
+      "beats": "Lightning",
+      "weakTo": "Grass"
+    },
+    "Lightning": {
+      "zh": "電",
+      "beats": "Water",
+      "weakTo": "Rock"
+    }
   },
   "elementRule": "剋制方造成 2 倍傷害，被剋方只造成 0.5 倍；無屬性敵人（一般殭屍、雙頭殭屍）吃所有屬性正常傷害。",
-  "roles": {"DPS": "輸出", "Guardian": "守衛", "Support": "支援", "Tank": "坦克", "Healer": "治療", "Specialist": "專家"},
+  "roles": {
+    "DPS": "輸出",
+    "Guardian": "守衛",
+    "Support": "支援",
+    "Tank": "坦克",
+    "Healer": "治療",
+    "Specialist": "專家"
+  },
   "rarity": {
-    "Common": {"zh": "普通（藍）", "note": "藍色塔塔進化線只到 T2；餵食階段最高 10。"},
-    "Rare": {"zh": "稀有", "note": "依進化階變色：T1 紫、T2 金、T3 紅、T4 彩虹。"},
-    "tierColors": {"1": "紫", "2": "金", "3": "紅", "4": "彩虹"}
+    "Common": {
+      "zh": "普通（藍）",
+      "note": "藍色塔塔進化線只到 T2；餵食階段最高 10。"
+    },
+    "Rare": {
+      "zh": "稀有",
+      "note": "依進化階變色：T1 紫、T2 金、T3 紅、T4 彩虹。"
+    },
+    "tierColors": {
+      "1": "紫",
+      "2": "金",
+      "3": "紅",
+      "4": "彩虹"
+    }
   },
   "evolution": {
     "stars": "重複抽到的塔塔用來升星；前幾星只需少量複本，星級越高需求越多。例：銀星（Lv12）進化到二階需 5 隻複本。",
@@ -30,54 +68,212 @@
     "bento": "便當機在主線 1-70 後解鎖。"
   },
   "foods": [
-    {"en": "Cookies", "element": "Any", "satiety": 1, "who": "任何塔塔"},
-    {"en": "Glitter Fruit", "element": "Any", "satiety": 15, "who": "紫色以上", "note": "0.4% 機率讓塔塔變成閃光"},
-    {"en": "Bolt Pudding", "element": "Lightning", "satiety": 5},
-    {"en": "Fluff Candy", "element": "Lightning", "satiety": 10},
-    {"en": "Tempura Plate", "element": "Lightning", "satiety": 30},
-    {"en": "Frostnip Pop", "element": "Water", "satiety": 5},
-    {"en": "Shaved Ice", "element": "Water", "satiety": 10},
-    {"en": "Sushi Skiff", "element": "Water", "satiety": 30},
-    {"en": "Sprout Mash", "element": "Grass", "satiety": 5},
-    {"en": "Sunshine Salad", "element": "Grass", "satiety": 10},
-    {"en": "Bamboo Stew", "element": "Grass", "satiety": 30},
-    {"en": "Spicy Soda", "element": "Fire", "satiety": 5},
-    {"en": "Lava Ramen", "element": "Fire", "satiety": 10},
-    {"en": "Volcano Pizza", "element": "Fire", "satiety": 30},
-    {"en": "Rock Sugar Ring", "element": "Rock", "satiety": 5},
-    {"en": "Gem Taco", "element": "Rock", "satiety": 10},
-    {"en": "Stone Cake", "element": "Rock", "satiety": 30}
+    {
+      "en": "Cookies",
+      "element": "Any",
+      "satiety": 1,
+      "who": "任何塔塔"
+    },
+    {
+      "en": "Glitter Fruit",
+      "element": "Any",
+      "satiety": 15,
+      "who": "紫色以上",
+      "note": "0.4% 機率讓塔塔變成閃光"
+    },
+    {
+      "en": "Bolt Pudding",
+      "element": "Lightning",
+      "satiety": 5
+    },
+    {
+      "en": "Fluff Candy",
+      "element": "Lightning",
+      "satiety": 10
+    },
+    {
+      "en": "Tempura Plate",
+      "element": "Lightning",
+      "satiety": 30
+    },
+    {
+      "en": "Frostnip Pop",
+      "element": "Water",
+      "satiety": 5
+    },
+    {
+      "en": "Shaved Ice",
+      "element": "Water",
+      "satiety": 10
+    },
+    {
+      "en": "Sushi Skiff",
+      "element": "Water",
+      "satiety": 30
+    },
+    {
+      "en": "Sprout Mash",
+      "element": "Grass",
+      "satiety": 5
+    },
+    {
+      "en": "Sunshine Salad",
+      "element": "Grass",
+      "satiety": 10
+    },
+    {
+      "en": "Bamboo Stew",
+      "element": "Grass",
+      "satiety": 30
+    },
+    {
+      "en": "Spicy Soda",
+      "element": "Fire",
+      "satiety": 5
+    },
+    {
+      "en": "Lava Ramen",
+      "element": "Fire",
+      "satiety": 10
+    },
+    {
+      "en": "Volcano Pizza",
+      "element": "Fire",
+      "satiety": 30
+    },
+    {
+      "en": "Rock Sugar Ring",
+      "element": "Rock",
+      "satiety": 5
+    },
+    {
+      "en": "Gem Taco",
+      "element": "Rock",
+      "satiety": 10
+    },
+    {
+      "en": "Stone Cake",
+      "element": "Rock",
+      "satiety": 30
+    }
   ],
   "foodSources": "首領挑戰每日獎勵、遊戲商店，另有商城禮包、馬拉松派對、尋寶、淘金、便當機。",
   "dojo": {
     "format": "5 對 5 塔式挑戰，每階 10 關，第 10 關打館主；道館盤面 4 排 × 3 欄，第一排最靠近敵人。可混屬性上陣，但徽章只加成同屬性塔塔。",
-    "masters": {"Water": "Felicia", "Fire": "Lobert", "Grass": "Mycelia", "Rock": "Sheldon", "Lightning": "Hopper"},
+    "masters": {
+      "Water": "Felicia",
+      "Fire": "Lobert",
+      "Grass": "Mycelia",
+      "Rock": "Sheldon",
+      "Lightning": "Hopper"
+    },
     "unlock": [
-      {"tier": 1, "req": "擁有該屬性塔塔 7 隻"},
-      {"tier": 2, "req": "該屬性金色進化 6 隻"},
-      {"tier": 3, "req": "該屬性紅色進化 1 隻"},
-      {"tier": 4, "req": "該屬性紅色進化 3 隻"},
-      {"tier": 5, "req": "該屬性紅色進化 6 隻"},
-      {"tier": 6, "req": "該屬性彩虹進化 1 隻"},
-      {"tier": 7, "req": "該屬性彩虹進化 3 隻"}
+      {
+        "tier": 1,
+        "req": "擁有該屬性塔塔 7 隻"
+      },
+      {
+        "tier": 2,
+        "req": "該屬性金色進化 6 隻"
+      },
+      {
+        "tier": 3,
+        "req": "該屬性紅色進化 1 隻"
+      },
+      {
+        "tier": 4,
+        "req": "該屬性紅色進化 3 隻"
+      },
+      {
+        "tier": 5,
+        "req": "該屬性紅色進化 6 隻"
+      },
+      {
+        "tier": 6,
+        "req": "該屬性彩虹進化 1 隻"
+      },
+      {
+        "tier": 7,
+        "req": "該屬性彩虹進化 3 隻"
+      }
     ],
     "badges": [
-      {"element": "Water", "tier": 1, "badge": "Drop Badge", "effect": "水屬性全能力 +10%"},
-      {"element": "Water", "tier": 2, "badge": "Wet Badge", "effect": "水屬性 HP +20%"},
-      {"element": "Fire", "tier": 1, "badge": "Emberling Badge", "effect": "火屬性全能力 +10%"},
-      {"element": "Fire", "tier": 2, "badge": "Warm Badge", "effect": "火屬性 HP +20%"},
-      {"element": "Grass", "tier": 1, "badge": "Sprout Badge", "effect": "草屬性全能力 +10%"},
-      {"element": "Grass", "tier": 2, "badge": "Green Badge", "effect": "草屬性 HP +20%"},
-      {"element": "Grass", "tier": 3, "badge": "Seedling Badge", "effect": "草屬性攻擊 +20%"},
-      {"element": "Rock", "tier": 1, "badge": "Shard Badge", "effect": "岩屬性全能力 +10%"},
-      {"element": "Lightning", "tier": 1, "badge": "（名稱待查）", "effect": "全能力 +10%（來源寫成火屬性，疑誤植，以遊戲內為準）"}
+      {
+        "element": "Water",
+        "tier": 1,
+        "badge": "Drop Badge",
+        "effect": "水屬性全能力 +10%"
+      },
+      {
+        "element": "Water",
+        "tier": 2,
+        "badge": "Wet Badge",
+        "effect": "水屬性 HP +20%"
+      },
+      {
+        "element": "Fire",
+        "tier": 1,
+        "badge": "Emberling Badge",
+        "effect": "火屬性全能力 +10%"
+      },
+      {
+        "element": "Fire",
+        "tier": 2,
+        "badge": "Warm Badge",
+        "effect": "火屬性 HP +20%"
+      },
+      {
+        "element": "Grass",
+        "tier": 1,
+        "badge": "Sprout Badge",
+        "effect": "草屬性全能力 +10%"
+      },
+      {
+        "element": "Grass",
+        "tier": 2,
+        "badge": "Green Badge",
+        "effect": "草屬性 HP +20%"
+      },
+      {
+        "element": "Grass",
+        "tier": 3,
+        "badge": "Seedling Badge",
+        "effect": "草屬性攻擊 +20%"
+      },
+      {
+        "element": "Rock",
+        "tier": 1,
+        "badge": "Shard Badge",
+        "effect": "岩屬性全能力 +10%"
+      },
+      {
+        "element": "Lightning",
+        "tier": 1,
+        "badge": "（名稱待查）",
+        "effect": "全能力 +10%（來源寫成火屬性，疑誤植，以遊戲內為準）"
+      }
     ],
     "titles": [
-      {"badges": "0-4", "title": "Novice Trainer"},
-      {"badges": "5-14", "title": "Advanced Trainer"},
-      {"badges": "15-24", "title": "Elite Trainer"},
-      {"badges": "25-34", "title": "Master Trainer"},
-      {"badges": "35", "title": "Supreme Trainer"}
+      {
+        "badges": "0-4",
+        "title": "Novice Trainer"
+      },
+      {
+        "badges": "5-14",
+        "title": "Advanced Trainer"
+      },
+      {
+        "badges": "15-24",
+        "title": "Elite Trainer"
+      },
+      {
+        "badges": "25-34",
+        "title": "Master Trainer"
+      },
+      {
+        "badges": "35",
+        "title": "Supreme Trainer"
+      }
     ],
     "rewardsNote": "部分里程碑關卡一次給 400～450 顆彈珠，是無課玩家最重要的彈珠來源之一；另有膠囊與許願盒。",
     "_source": "games.gg Badge Dojo Guide（2026-06-11）；Dojo 3 以上的徽章資料尚不完整"
@@ -102,9 +298,453 @@
   },
   "tierListTW": {
     "_source": "LDShop《塔塔冒險隊》塔塔最新強度排行（2026-12-09，綜合長期泛用性）",
-    "T0": ["frugling", "goonbug", "manteeny", "voltfawn", "punchimp", "cheerling", "dewgrub", "maskfry", "hootlet", "glowfly"],
-    "T1": ["zappur", "sackling", "frostnip", "rubblet", "sealing", "gibber", "droppit", "sparkit", "waddledo", "ashlarva", "souphog", "shardsnail", "lullelly", "tindercub", "cactobud", "fluffle", "funglet", "zaplet", "momopo", "humbug"],
-    "T2": ["cindermunk", "pyropup", "pandaroo", "shrimpyro", "buddi", "sparkeet", "fumekit", "dumbopus", "kittazap", "blowfin", "poakie", "budboo"],
-    "T3": ["clucky", "zapup", "blueflick", "voltkit", "dozy", "capywata", "sparkrow", "solpear", "mudrump", "gopher", "zapuni", "cribbler", "joeyo", "skinklet", "flameow", "lollama", "drilleroo", "wobbler", "taptail", "shellshy"]
-  }
+    "T0": [
+      "frugling",
+      "goonbug",
+      "manteeny",
+      "voltfawn",
+      "punchimp",
+      "cheerling",
+      "dewgrub",
+      "maskfry",
+      "hootlet",
+      "glowfly"
+    ],
+    "T1": [
+      "zappur",
+      "sackling",
+      "frostnip",
+      "rubblet",
+      "sealing",
+      "gibber",
+      "droppit",
+      "sparkit",
+      "waddledo",
+      "ashlarva",
+      "souphog",
+      "shardsnail",
+      "lullelly",
+      "tindercub",
+      "cactobud",
+      "fluffle",
+      "funglet",
+      "zaplet",
+      "momopo",
+      "humbug"
+    ],
+    "T2": [
+      "cindermunk",
+      "pyropup",
+      "pandaroo",
+      "shrimpyro",
+      "buddi",
+      "sparkeet",
+      "fumekit",
+      "dumbopus",
+      "kittazap",
+      "blowfin",
+      "poakie",
+      "budboo"
+    ],
+    "T3": [
+      "clucky",
+      "zapup",
+      "blueflick",
+      "voltkit",
+      "dozy",
+      "capywata",
+      "sparkrow",
+      "solpear",
+      "mudrump",
+      "gopher",
+      "zapuni",
+      "cribbler",
+      "joeyo",
+      "skinklet",
+      "flameow",
+      "lollama",
+      "drilleroo",
+      "wobbler",
+      "taptail",
+      "shellshy"
+    ]
+  },
+  "defaultTips": [
+    {
+      "key": "ev-rotation",
+      "category": "活動",
+      "priority": "高",
+      "title": "活動輪替總覽：哪些活動、什麼時候",
+      "body": "一般活動 **每 3 天輪換一個**，五個輪流出現：\n- 釣魚大賽（Fishing Contest）\n- 尋寶（Treasure Hunt）\n- 馬拉松派對（Marathon Party，曾有「木筏競賽」版本）\n- 殭屍射擊（Zobo Shooter）\n- 舒適農場（Cozy Farm）\n\n另外疊在輪替上面同時跑、不佔輪替位置的：\n- **島嶼淘金（Island Gold Rush）**：每週一次，帳號 Lv100 解鎖\n- **臭潮來襲（Horde Invasion）**：每 3 小時開放 2 小時\n- **限時大型活動**（例如嘉年華 Carnival Rush，14 天）\n\n**共通原則**：幾乎所有活動的道具都來自彈珠台，所以活動空檔時先存彈珠、讓彈珠樹長滿，活動開始再一次用掉。\n（台版活動中文名稱可能不同，以遊戲內為準）",
+      "tags": [
+        "活動",
+        "彈珠"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "LDShop Carnival Rush 攻略、Roonby 活動總覽"
+    },
+    {
+      "key": "ev-goldrush",
+      "category": "活動",
+      "priority": "高",
+      "title": "島嶼淘金（Island Gold Rush）",
+      "body": "**基本規則**\n- 帳號 Lv100 解鎖，每週一次、約 7 天；越後面幾天的每日獎勵越好，**開局不順也不要放棄**\n- 藍、紅、黃、紫四個陣營搶地圖格子，每個陣營由多個 4 人小隊組成；沒組隊會被系統分配\n- 每格都有守軍，花 **汽水（能量飲料）** 攻擊，守軍歸零就佔領；**最後一擊的隊伍拿到格子**\n- 每格每小時產金，中央與大型金礦、要道產量最高也最搶手\n\n**資源與疲勞**\n- 汽水來自彈珠台、糖果槽、卡牌槽、Star Slot\n- 連續攻擊會疊「疲勞」，之後每次攻擊花費變高（例如 100 → 120 → 140…）；多數人打到疲勞約 80% 就停\n- 集結攻擊（Rally）比較貴，但可忽略部分疲勞懲罰，留給高價值或高守軍的格子\n\n**策略**\n- 一定要湊滿 4 人固定隊，隨機隊友容易出問題\n- 分開準備 **進攻陣容** 與 **防守陣容**；元素分散到不同路線，不要同一排疊同屬性\n- 跟著隊長標記的集結目標打，不要多人同時打低價值格\n- 汽水留到後期排名競爭激烈時再用\n- 看戰報找出陣容弱點、參考強者陣容；治療型在淘金評價偏低，控場（虛弱、睡眠）很重要\n\n**獎勵**：依小隊與陣營排名，有汽水、糖果、許願盒、膠囊、閃光果、裝飾；改版後聯賽獎勵在活動結束時發放，並新增每個聯賽一名 MVP 的額外獎勵（閃光果、彈珠、金幣）。",
+      "tags": [
+        "淘金",
+        "汽水",
+        "陣容"
+      ],
+      "refs": [
+        "pyropup",
+        "cribbler",
+        "waveflutter"
+      ],
+      "when": "帳號 Lv100 後",
+      "source": "Treyex、TOPUPLive、Roonby、Grindnstrat"
+    },
+    {
+      "key": "ev-fishing",
+      "category": "活動",
+      "priority": "高",
+      "title": "釣魚大賽（Fishing Contest）",
+      "body": "**計分方式（最容易誤會）**\n- 排行看的是 **每一種魚的最重紀錄**，不是釣幾條；共約 31 種（含螃蟹等）\n- **金幣** 決定排名，只計算「打破自己紀錄的差額」；釣到比紀錄輕的魚不加分\n- **銀幣** 用來升級釣竿與領獎勵：銀幣 = 金幣價值 × 倍率\n\n**幸運（Luck）**\n- 釣竿等級 1～4 各給對應幸運；約 4,000～6,000 支釣竿可升到第 4 階\n- 每個 **魚餌**：全隊 +1 幸運、持續 10 分鐘，**全隊同時最多 4 個**，超過就浪費\n- 最高幸運 = 第 4 階釣竿（4）＋ 4 個魚餌（4）＝ 8\n- 魚餌掉落約 0.3%／竿（平均 333 竿一個）\n\n**策略**\n- 釣竿主要來自彈珠台：前一個活動先存彈珠\n- 前期用高倍率（x50、x100）衝銀幣、升釣竿；**拿到最後一支主要釣竿（約 5,600K 釣魚點數）是第一目標**\n- 等升到好釣竿再用魚餌；和 1～2 個同時上線的隊友 **錯開時間輪流放餌**，剛好補滿 4 個\n- 後期改用低倍率（x1），能釣更多次、專心衝重魚紀錄\n- 低稀有度的魚也要補紀錄，最後名次常差在這裡\n- 上場的塔塔只影響外觀，不影響釣魚結果；帳號等級也不影響\n\n**獎勵**：獎盃、許願盒、膠囊、糖果。",
+      "tags": [
+        "釣魚",
+        "魚餌",
+        "彈珠"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "Treyex、Roonby 釣魚攻略"
+    },
+    {
+      "key": "ev-treasure",
+      "category": "活動",
+      "priority": "高",
+      "title": "尋寶（Treasure Hunt）",
+      "body": "**規則**：3 天的 4 人合作活動，用 **鎬子** 挖格子找出寶物，完成關卡拿鑰匙，**4 把鑰匙（每人 1 把）** 開寶箱。鎬子主要來自彈珠台、商店免費禮物、兌換碼。\n\n**關卡重點**\n- 盤面：1～3 關 5×5、4～6 關 6×6、7～16 關 7×7\n- 每格成本：1～3 關 15、4～6 關 20、7～9 關 25、10～12 關 35、13～15 關 70、16 關 100 鎬子\n- **第 3、6、9、12、15 關給鑰匙**；其他關給彈珠／膠囊／糖果（例如第 10 關 600 彈珠、第 16 關 800 彈珠）\n- 寶物形狀：可樂 1×3、雜誌 2×2、針筒 1×2、喇叭 1×3、機械手臂 1×4、雕像 2×4、遊戲機 1×2、收音機 2×3、盜版雜誌 2×2、電視 2×3、太空船 3×3\n\n**寶箱**：銅箱（5 許願盒、500 彈珠、10 便當）、銀箱（5 許願盒、1,000 彈珠、5 金磚、20 便當）、金箱（10 許願盒、1,500 彈珠、10 金磚…）\n\n**挖法**\n- **炸彈只會出現在空格**：先挖四個角，再用棋盤格（跳格）挖，不要一直線\n- 寶物露出一部分時先不要挖完，讓炸彈幫你免費翻開\n- 便宜的 15 鎬關卡先清；記下還缺哪幾塊\n- 畫面跳出地鼠點一下會給彈珠\n\n**組隊**：第一天就把隊伍湊滿，找上線時間和投入程度相近的人；**拿鑰匙比追分數重要**，隊友不活躍時至少幫他推到第 3、6 關拿鑰匙。",
+      "tags": [
+        "尋寶",
+        "鎬子",
+        "鑰匙"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "mobi.gg 尋寶攻略、Roonby"
+    },
+    {
+      "key": "ev-marathon",
+      "category": "活動",
+      "priority": "中",
+      "title": "馬拉松派對（Marathon Party）",
+      "body": "**規則**：用滑板轉輪盤在賽道上前進，輪盤顏色決定走幾格；依排名給許願盒、膠囊、糖果、金磚。\n\n**策略**\n- 黃色格走最多、藍色最少；部分黃格送免費再轉一次\n- **彈珠技巧**：活動前先存彈珠、讓彈珠樹長滿，開場一次衝一大段\n- 獎勵可以留到最後一天再領；能選時 **優先許願盒**，沒有許願盒就選彈珠\n- 屬於比較輕鬆的活動，適合每天穩定拿獎勵",
+      "tags": [
+        "馬拉松",
+        "許願盒"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "Roonby 活動總覽與進階攻略"
+    },
+    {
+      "key": "ev-shooter",
+      "category": "活動",
+      "priority": "中",
+      "title": "殭屍射擊（Zobo Shooter）",
+      "body": "**規則**：團隊射擊活動，在競技場關卡打倒敵人解鎖更高獎勵階；用彈珠換來的特殊代幣參加。獎勵有雕像、膠囊、許願盒、糖果，越高關獎勵越好。\n\n**策略**\n- 帶 **稀有度最高** 的塔塔，獎勵比較好\n- 「鎖定」會自動瞄準首領，「狂暴」暫時提高攻速，兩個配合用可以加快清關\n- 疲勞的塔塔要定期換下來\n- 可以參考社群推薦的首領打法",
+      "tags": [
+        "射擊"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "Roonby 活動總覽與進階攻略"
+    },
+    {
+      "key": "ev-farm",
+      "category": "活動",
+      "priority": "中",
+      "title": "舒適農場（Cozy Farm）",
+      "body": "**規則**：3 天、每 **12 小時一輪** 成長週期。種作物 → 用 **魔法肥料** 增加重量 → 收成 → 把果實餵給 **其他玩家的塔塔** 換金幣與里程碑獎勵。肥料主要在活動期間從彈珠台取得。\n\n**策略**\n- 一般有 6 塊田，每塊可以掛支援塔塔影響成長效率；**先安排好支援再施肥**，自己塔塔弱就去強的好友農場\n- 看的是 **重量**，不是作物顏色\n- 肥料集中用在報酬最好的田，不要為了平均而分散；**不要囤到活動結束**（剩下的可能消失或用很差的比例換成彈珠）\n- 每一輪都要記得種，錯過一輪就少一輪產量\n- 收成後優先餵 **高等、高稀有度** 好友的塔塔；每隻塔塔可餵次數有限，朋友之間分配一下目標\n- 幫好友澆水有小額重量加成，累積起來有感\n- **部分進化試煉需要農場進度（例：電角獸 Surgehoof 要參加農場或尋寶），一定要先開試煉再施肥**，先用掉的肥料可能不算\n\n**分數獎勵**：農場分數達到門檻各給一次獎勵（糖果、彈珠、膠囊、許願盒、卡包、閃光果），最後一階之後每多 30,000 分再給 1 顆閃光果。",
+      "tags": [
+        "農場",
+        "肥料",
+        "試煉"
+      ],
+      "refs": [
+        "surgehoof"
+      ],
+      "when": "",
+      "source": "TopupList 農場攻略、mobi.gg、Horde Drafter 農場獎勵表"
+    },
+    {
+      "key": "ev-horde",
+      "category": "活動",
+      "priority": "高",
+      "title": "臭潮來襲（Horde Invasion）活動節奏",
+      "body": "**時段**：每 3 小時開放 2 小時，每個時段最多打 3 場，之後休息 1 小時；成績取 **單場最高**，排名獎勵每天只發一次（之後刷新更高名次可以補差額，但每天上限是第一名的獎勵總額）。\n- 有一場打到目標名次就可以收手，不用每場都打\n- 你的營地正在被攻擊時，臭潮結束前不能操作營地\n\n**組隊**：雙人合作，可以邀好友或隨機配對；開打前先講好誰帶哪些屬性、誰負責前線／後排、誰操作拖拽（骨魚）。\n\n**陣容方向**\n- 首領依屬性輪流出場、後段會兩隻一起出，至少要能涵蓋三種屬性；五屬性都有最穩\n- 治療放中間、支援放能同時加到多隻的位置\n- 好用的 Lv7 臭潮技能：微光螢家族、絨焰蟲（全隊屬性提升）、電咕咕（全隊攻擊與減傷）、小海兔（全體敵人超脆弱）、熊貓貓（叢林增傷減傷）\n\n詳細首領順序請看「圖鑑 → 臭潮晶片」頁。",
+      "tags": [
+        "臭潮",
+        "雙人",
+        "晶片"
+      ],
+      "refs": [
+        "ashlarva",
+        "sparkeet",
+        "droppit",
+        "pandaroo",
+        "maskfry"
+      ],
+      "when": "",
+      "source": "games.gg 臭潮攻略、LDShop S3 攻略"
+    },
+    {
+      "key": "ev-carnival",
+      "category": "活動",
+      "priority": "低",
+      "title": "限時大型活動：嘉年華（Carnival Rush）範例",
+      "body": "**14 天** 的限時活動，不佔輪替位置。核心是 **許願機（拉霸）**：每轉一次花 1 枚許願幣，**許願幣只能從活動任務與階段任務拿**，不能買、沒有每日補充。\n\n**階段任務**：第 1、3、5、7 天各開一個階段（登入、餵食 30／60／100／150 次、收彈珠、首領挑戰、淘金攻擊、臭潮 3 場、做便當、卡牌交易…），**餵食任務累計超過 300 次**，要提早存便當和食物；臭潮 3 場要在第 3 天前完成。\n\n**機率**：一般轉 70% 有獎、30% 落空；7% 出「下次獎勵加倍」（下一轉必中、大獎 0.6% → 1%）；大獎是 1,000 彈珠。\n- 任務完成就領，任務刷新時沒領的會消失\n- 第 3、5、7 天記得回來看新階段\n- 留 1 枚幣，避免「加倍」浪費\n- 全服轉數累積有全服里程碑獎勵\n\n整體收益大約是幾百彈珠、一些糖果與膠囊；任務多半和日常重疊，跟著日常做就好。之後出新的限時活動，可以照這個格式新增一則。",
+      "tags": [
+        "嘉年華",
+        "限時"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "LDShop Carnival Rush 攻略"
+    },
+    {
+      "key": "ev-daily",
+      "category": "活動",
+      "priority": "高",
+      "title": "每日例行：免費資源不要漏",
+      "body": "- 重置後先領 **商城每日禮包**、會員中心（帳號設定裡）的每日登入獎勵\n- 做完每日任務、定期看成就（成就不會主動提醒，常常一次 30～50 彈珠）\n- 彈珠樹每次上線至少收兩次\n- 每天打 **首領挑戰**（主要食物來源）\n- 看卡冊缺哪張、和朋友交換重複卡\n- **道館** 里程碑一次 400～450 彈珠，是無課最重要的彈珠來源之一\n- 活動的免費兌換格、限時活動都在結束前參加",
+      "tags": [
+        "日常",
+        "彈珠"
+      ],
+      "refs": [],
+      "when": "",
+      "source": "games.gg 免費彈珠攻略、Roonby"
+    },
+    {
+      "key": "nb-start",
+      "category": "新手",
+      "priority": "高",
+      "title": "先跟著教學推主線，再開彈珠樹與營地",
+      "body": "主線是一切資源的來源。教學結束後依序解鎖彈珠樹、營地系統。\n- 營火優先升級：增加上陣格數與基礎數值",
+      "tags": [],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "res-pinball-save",
+      "category": "資源",
+      "priority": "高",
+      "title": "彈珠先存著，等活動再打",
+      "body": "活動期間彈珠台產出更有價值（釣魚竿、鎬子、肥料、汽水都從這裡來），平常不要一次全部打完。\n- 收集到 5 顆彩球一定要開捕捉，是穩定拿新塔塔的方法",
+      "tags": [
+        "彈珠"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "res-shield",
+      "category": "資源",
+      "priority": "高",
+      "title": "記得補護盾，避免被突襲搶糖果",
+      "body": "沒有護盾時會被突襲搶走大量糖果，記得打彈珠補護盾。",
+      "tags": [
+        "護盾",
+        "糖果"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "grow-focus",
+      "category": "養成",
+      "priority": "高",
+      "title": "資源集中：先把 1～2 隻主力推到三階",
+      "body": "三階進化時技能會有大幅質變，建議先把主力推到三階再分散資源。\n- 重複的塔塔留著升星，不要直接分解",
+      "tags": [
+        "進化"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "grow-trial",
+      "category": "養成",
+      "priority": "中",
+      "title": "進化試煉規則",
+      "body": "- T2：需 6 星，加一個小任務（例如擊倒指定數量殭屍、或彈珠打進 Star Slot）。\n- T3：需餵食提升能力 3 次，加上屬性任務。已知：水＝釣竿、草＝20,000 顆彈珠、岩＝5,000 瓶能量飲料；火、電待查。\n- T4：需餵食到評級 B、參與活動，再加上該進化線的特殊條件（例：小電鹿需餵 15 份金色天婦羅拼盤）。\n- 同一時間只能有一隻在試煉中，換人可能重置進度；每天只能完成一隻的試煉。以遊戲內試煉畫面為準。",
+      "tags": [
+        "進化",
+        "試煉"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "grow-feed",
+      "category": "養成",
+      "priority": "中",
+      "title": "每天 15 次餵食要集中用",
+      "body": "全帳號每天可餵 15 次。優先餵正在衝下一階進化的塔塔，大份食物（30 飽食度）效益最高。\n- 營地的自動餵食器每天可用一種指定食物餵最多 3 隻。\n- 取得 8 顆首領星後開放塔塔食堂。",
+      "tags": [
+        "食物",
+        "餵食"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "team-element",
+      "category": "配隊",
+      "priority": "高",
+      "title": "上場前先看元素剋制",
+      "body": "水剋火、火剋草、草剋岩、岩剋電、電剋水。剋制 2 倍、被剋 0.5 倍。\n- 部署畫面的綠色讚＝有利、紅色＝不利\n- 點殭屍頭按鈕可以先看每一波的屬性",
+      "tags": [
+        "元素"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "team-balance",
+      "category": "配隊",
+      "priority": "中",
+      "title": "隊伍要有輸出、控制、續航",
+      "body": "先確立一名主輸出，再補控制（緩速／睡眠／麻痺）與生存（治療／護盾）。五隻都放輸出通常會在高壓關卡卡住。",
+      "tags": [],
+      "refs": [
+        "dewgrub",
+        "hootlet",
+        "ashlarva",
+        "gibber"
+      ],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "main-boss",
+      "category": "主線",
+      "priority": "高",
+      "title": "首領關不能自動戰鬥，打之前先換陣",
+      "body": "首領關要手動打。召喚型首領要帶範圍攻擊；連輸時把一隻輸出換成治療常常就過了。",
+      "tags": [
+        "首領"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "main-stuck",
+      "category": "主線",
+      "priority": "中",
+      "title": "卡關先調元素和站位，再考慮刷資源",
+      "body": "卡關時先檢查元素剋制與前排、後排站位，最後才是靠彈珠刷糖果硬升等。",
+      "tags": [
+        "卡關"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "dojo-unlock",
+      "category": "道館",
+      "priority": "高",
+      "title": "道館解鎖條件",
+      "body": "- 1 階：擁有該屬性塔塔 7 隻\n- 2 階：該屬性金色進化 6 隻\n- 3 階：該屬性紅色進化 1 隻\n- 4 階：該屬性紅色進化 3 隻\n- 5 階：該屬性紅色進化 6 隻\n- 6 階：該屬性彩虹進化 1 隻\n- 7 階：該屬性彩虹進化 3 隻\n- 先挑自己最強的屬性往下打，不要五個屬性平均養",
+      "tags": [
+        "道館"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "dojo-pinball",
+      "category": "道館",
+      "priority": "中",
+      "title": "道館是重要的彈珠來源",
+      "body": "部分里程碑關卡一次給 400～450 顆彈珠，是無課玩家最重要的彈珠來源之一；另有膠囊與許願盒。\n- 打第 10 關館主前手動調整陣型，不要直接自動部署",
+      "tags": [
+        "道館",
+        "彈珠"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "boss-daily",
+      "category": "首領挑戰",
+      "priority": "中",
+      "title": "首領挑戰每天領食物",
+      "body": "首領挑戰：強化版首領的排行榜戰，依最高難度與傷害排名，分一般與無盡；每日獎勵是主要食物來源。",
+      "tags": [
+        "首領挑戰",
+        "食物"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "horde-candy",
+      "category": "臭潮來襲",
+      "priority": "高",
+      "title": "能量硬糖集中投資關鍵角色",
+      "body": "局內用能量硬糖升級，最多 Lv7（部分晶片可到 Lv8）；Lv3、Lv5、Lv7 各學一個臭潮技能，整條進化線共用同一套臭潮技能，只有基礎技能隨型態變化。\n- 糖果不要平均分，依波次節點投在關鍵角色上。\n- 首領登場前備好主輸出的升級糖果，以實際首領時機調整，不要死背波次。",
+      "tags": [
+        "臭潮",
+        "糖果"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "horde-chip",
+      "category": "臭潮來襲",
+      "priority": "中",
+      "title": "晶片依場上缺口選",
+      "body": "晶片依場上缺口選：處理首領、補前線承傷、提高輸出或調整經濟；注意代價。\n- 四階通用元素光環在臭潮中不生效。",
+      "tags": [
+        "臭潮",
+        "晶片"
+      ],
+      "refs": [],
+      "when": "",
+      "source": ""
+    },
+    {
+      "key": "horde-duo",
+      "category": "臭潮來襲",
+      "priority": "中",
+      "title": "雙人組隊先分工",
+      "body": "雙人組隊先分配前線、後排與拖拽（骨魚）操作。\n- 拉怪前先看隊友位置，別把敵人帶進安全的後排",
+      "tags": [
+        "臭潮",
+        "雙人"
+      ],
+      "refs": [
+        "maskfry"
+      ],
+      "when": "",
+      "source": ""
+    }
+  ],
+  "_defaultTipsNote": "預設攻略：工具「注意事項」頁的「補回預設攻略」會列出還沒加入的項目（依 key 判斷）。修改內容請改這裡，再重建資料庫。"
 }

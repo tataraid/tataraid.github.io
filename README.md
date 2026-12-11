@@ -1,9 +1,10 @@
-# 塔塔冒險隊 一對一攻略工具
+# 塔塔冒險隊 攻略小隊
 
-《塔塔冒險隊》（Clash of Critters）的一對一指導工具：教練替每位學生建立專屬攻略，可自由新增、編輯注意事項，背後接一份整理好的遊戲資料庫。
+《塔塔冒險隊》（Clash of Critters）朋友小隊共用的攻略與養成規劃工具：每人一份玩家檔案，大家一起編輯攻略庫與養成規劃，背後接一份整理好的遊戲資料庫。只有名單上的 Gmail 能登入。
 
-- 工具網址（GitHub Pages）：https://dinghantsai.github.io/tata-guide/
-- 單檔版：`docs/index.html` 可直接下載用瀏覽器開啟（會從上面網址讀遊戲資料）
+- 正式服：https://dinghantsai.github.io/tata-guide/
+- 測試服：https://dinghantsai.github.io/tata-guide/test/ （資料與正式服分開）
+- 原始碼 `src/index.html`，用 `tools/deploy.py` 部署（見 CLAUDE.md）
 
 ## 架構
 
@@ -48,6 +49,14 @@ python3 data/build_db.py        # 抓上游最新資料 → docs/data/tata_db.js
 `changes.md` 會列出新增／移除／變動的塔塔與首領、缺中文名的項目；確認後提交推送即發佈。
 
 ## 版本紀錄
+
+### v0.2.0（2026-12-11，測試服）
+- 改成朋友小隊共用：玩家取代學生，大家都能編輯；可指定「負責規劃」的人
+- 只有名單上的 Gmail 能登入，名單由管理員在設定頁維護
+- 測試服／正式服分離（網址與資料都分開），部署腳本支援推正式、退版
+- 攻略庫：每則可刪除、可多選刪除；預設攻略 26 則（含 10 則活動攻略）可隨時補回；「待確認」狀態與來源影片欄位
+- 新增「影片待整理」清單，配合 Claude 批次整理影片成攻略
+- v0.1 的學生資料自動轉成玩家
 
 ### v0.1.1（2026-12-11）
 - 自動讀取網站內建的 Firebase 設定（docs/firebase-config.json），不用每台電腦各自貼設定

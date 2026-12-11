@@ -1,30 +1,33 @@
 rules_version = '2';
-// 塔塔冒險隊 一對一攻略：Firestore 權限
-// - tips：只有建立者（教練）能讀寫
-// - students：教練可讀寫；viewerEmails 裡的學生可讀，且只能更新 studentMarks（回報完成）
+// 塔塔冒險隊 攻略小隊：Firestore 權限
+// - 只有 config/access 名單上的 Gmail（或管理員）能讀寫
+// - 名單只有管理員能修改
+// - 正式服用 players / tips / videos，測試服用 test_ 開頭的集合
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function signedIn() { return request.auth != null; }
-    function isOwner(data) { return signedIn() && data.ownerUid == request.auth.uid; }
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
     function myEmail() { return request.auth.token.email.lower(); }
-    function isViewer(data) {
-      return signedIn() && request.auth.token.email_verified == true
-        && data.viewerEmails is list && myEmail() in data.viewerEmails;
+    function isAdmin() { return signedIn() && myEmail() == 'dinghantsai@gmail.com'; }
+    function isMember() {
+      return isAdmin() || (signedIn()
+        && exists(/databases/$(database)/documents/config/access)
+        && myEmail() in get(/databases/$(database)/documents/config/access).data.members);
     }
 
-    match /tips/{id} {
-      allow read, update, delete: if isOwner(resource.data);
-      allow create: if isOwner(request.resource.data);
+    match /config/access {
+      allow read: if isMember();
+      allow write: if isAdmin();
     }
 
+    // v0.1 舊資料：只讓管理員讀取並搬到 players 後刪除
     match /students/{id} {
-      allow read: if isOwner(resource.data) || isViewer(resource.data);
-      allow create: if isOwner(request.resource.data);
-      allow delete: if isOwner(resource.data);
-      allow update: if (isOwner(resource.data) && isOwner(request.resource.data))
-        || (isViewer(resource.data)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['studentMarks', 'studentUpdatedAt']));
+      allow read, delete: if isAdmin();
+    }
+
+    match /{coll}/{id} {
+      allow read, write: if isMember()
+        && coll in ['players', 'tips', 'videos', 'test_players', 'test_tips', 'test_videos'];
     }
   }
 }
