@@ -1,0 +1,30 @@
+rules_version = '2';
+// 塔塔冒險隊 一對一攻略：Firestore 權限
+// - tips：只有建立者（教練）能讀寫
+// - students：教練可讀寫；viewerEmails 裡的學生可讀，且只能更新 studentMarks（回報完成）
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(data) { return signedIn() && data.ownerUid == request.auth.uid; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isViewer(data) {
+      return signedIn() && request.auth.token.email_verified == true
+        && data.viewerEmails is list && myEmail() in data.viewerEmails;
+    }
+
+    match /tips/{id} {
+      allow read, update, delete: if isOwner(resource.data);
+      allow create: if isOwner(request.resource.data);
+    }
+
+    match /students/{id} {
+      allow read: if isOwner(resource.data) || isViewer(resource.data);
+      allow create: if isOwner(request.resource.data);
+      allow delete: if isOwner(resource.data);
+      allow update: if (isOwner(resource.data) && isOwner(request.resource.data))
+        || (isViewer(resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['studentMarks', 'studentUpdatedAt']));
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# 塔塔冒險隊 一對一攻略工具
+
+《塔塔冒險隊》（Clash of Critters）的一對一指導工具：教練替每位學生建立專屬攻略，可自由新增、編輯注意事項，背後接一份整理好的遊戲資料庫。
+
+- 工具網址（GitHub Pages）：https://dinghantsai.github.io/tata-guide/
+- 單檔版：`docs/index.html` 可直接下載用瀏覽器開啟（會從上面網址讀遊戲資料）
+
+## 架構
+
+| 層 | 放哪裡 | 內容 | 更新方式 |
+|---|---|---|---|
+| 遊戲資料 | 本 repo `docs/data/tata_db.json`（Pages 發佈） | 塔塔圖鑑、進化線、臭潮技能與數值、殭屍首領、晶片、社群陣容、系統知識 | 手動：收到遊戲更新消息時請 Claude 抓取（見下方） |
+| 攻略資料 | 瀏覽器 localStorage；設定 Firebase 後同步到 Firestore | 學生、持有塔塔、指導清單、陣容、紀錄、注意事項庫 | 在工具裡編輯 |
+
+## 工具功能（v0.1）
+
+- **學生**：進度（主線、營火、首領星、臭潮、首領挑戰）、目標、道館進度（依持有塔塔自動估算解鎖條件）
+- **持有塔塔**：登記型態、星級、等級、閃光、備註
+- **指導清單**：從注意事項庫指派或新增專屬事項；優先度、狀態、期限、教練補充；學生可回報完成
+- **陣容**：5×5／4×3 盤面編輯，可從社群陣容複製再改
+- **紀錄**：每次指導的筆記時間軸
+- **注意事項庫**：自訂分類、標籤、相關塔塔、適用時機；修改後自動同步到已指派的學生（除非改成專屬版本）
+- **圖鑑**：260 種型態、70 條進化線、殭屍與首領剋制、臭潮晶片、系統知識
+- **陣容參考**：主線、道館、首領挑戰的社群通關陣容
+- **設定**：資料網址、匯入匯出備份、Firebase 同步、分類管理
+
+## Firebase 設定（攻略資料同步）
+
+1. Firebase 主控台建立專案 → 新增「網頁應用程式」→ 複製 `firebaseConfig`
+2. Authentication → 啟用 Google 登入；授權網域加入 `dinghantsai.github.io`
+3. Firestore Database → 建立資料庫 → 規則貼上 `firebase/firestore.rules`
+4. 工具「設定」→ 貼上 firebaseConfig → 儲存 → 用 Google 登入
+5. 學生：在學生資料填他的 Google 帳號，學生登入同一個網址後會在「分享給我的攻略」看到自己的攻略，並可回報完成
+
+## 遊戲資料更新（手動）
+
+在 repo 根目錄：
+
+```bash
+python3 data/build_db.py        # 抓上游最新資料 → docs/data/tata_db.json、changes.md、changelog.md、縮圖
+```
+
+- 上游 1：[jeremycanlas/clash-of-critters-horde-planner](https://github.com/jeremycanlas/clash-of-critters-horde-planner)（MIT；資料來自 [Clash of Critters Wiki](https://clashofcritters.wiki.gg/)，CC BY-SA 4.0）
+- 上游 2：[qaz6209031/clash-critters-formations](https://github.com/qaz6209031/clash-critters-formations)（官方 Discord 社群陣容整理）
+- 台版中文名：`data/zh_names.txt`（取自 [stageguidehub.com](https://stageguidehub.com/zh-TW/)，站方註明部分譯名尚待核對）
+- 人工知識：`data/curated.json`（元素、進化、餵食、道館、臭潮、強度榜等）
+
+`changes.md` 會列出新增／移除／變動的塔塔與首領、缺中文名的項目；確認後提交推送即發佈。
+
+## 版本紀錄
+
+### v0.1.0（2026-12-11）
+- 第一版：學生、持有塔塔、指導清單、陣容、紀錄、注意事項庫（含 16 則範例）、圖鑑、陣容參考、設定
+- 遊戲資料：塔塔 260、進化線 70、殭屍／首領 66、晶片 49、主線陣容 1433、道館陣容 122、首領挑戰陣容 16

@@ -1,0 +1,110 @@
+{
+  "_readme": "人工維護的固定知識。上游資料沒有的內容放這裡；排程更新不會覆寫這個檔，但會提醒哪些欄位可能過期。",
+  "elements": {
+    "Water": {"zh": "水", "beats": "Fire", "weakTo": "Lightning"},
+    "Fire": {"zh": "火", "beats": "Grass", "weakTo": "Water"},
+    "Grass": {"zh": "草", "beats": "Rock", "weakTo": "Fire"},
+    "Rock": {"zh": "岩", "beats": "Lightning", "weakTo": "Grass"},
+    "Lightning": {"zh": "電", "beats": "Water", "weakTo": "Rock"}
+  },
+  "elementRule": "剋制方造成 2 倍傷害，被剋方只造成 0.5 倍；無屬性敵人（一般殭屍、雙頭殭屍）吃所有屬性正常傷害。",
+  "roles": {"DPS": "輸出", "Guardian": "守衛", "Support": "支援", "Tank": "坦克", "Healer": "治療", "Specialist": "專家"},
+  "rarity": {
+    "Common": {"zh": "普通（藍）", "note": "藍色塔塔進化線只到 T2；餵食階段最高 10。"},
+    "Rare": {"zh": "稀有", "note": "依進化階變色：T1 紫、T2 金、T3 紅、T4 彩虹。"},
+    "tierColors": {"1": "紫", "2": "金", "3": "紅", "4": "彩虹"}
+  },
+  "evolution": {
+    "stars": "重複抽到的塔塔用來升星；前幾星只需少量複本，星級越高需求越多。例：銀星（Lv12）進化到二階需 5 隻複本。",
+    "T2": "需 6 星，加一個小任務（例如擊倒指定數量殭屍、或彈珠打進 Star Slot）。",
+    "T3": "需餵食提升能力 3 次，加上屬性任務。已知：水＝釣竿、草＝20,000 顆彈珠、岩＝5,000 瓶能量飲料；火、電待查。",
+    "T4": "需餵食到評級 B、參與活動，再加上該進化線的特殊條件（例：小電鹿需餵 15 份金色天婦羅拼盤）。",
+    "trialRules": "同一時間只能有一隻在試煉中，換人可能重置進度；每天只能完成一隻的試煉。以遊戲內試煉畫面為準。",
+    "majorSkillChange": "三階進化時技能會有大幅質變，建議先把主力推到三階再分散資源。"
+  },
+  "feeding": {
+    "dailyLimit": "全帳號每天可餵 15 次。",
+    "autoFeeder": "營地的自動餵食器每天可用一種指定食物餵最多 3 隻。",
+    "canteen": "取得 8 顆首領星後開放塔塔食堂。",
+    "stages": "餵食點數累積提升能力評級，第 3 階段起還需要對應星級；到第 10 階段累計超過 5,000 點。",
+    "bento": "便當機在主線 1-70 後解鎖。"
+  },
+  "foods": [
+    {"en": "Cookies", "element": "Any", "satiety": 1, "who": "任何塔塔"},
+    {"en": "Glitter Fruit", "element": "Any", "satiety": 15, "who": "紫色以上", "note": "0.4% 機率讓塔塔變成閃光"},
+    {"en": "Bolt Pudding", "element": "Lightning", "satiety": 5},
+    {"en": "Fluff Candy", "element": "Lightning", "satiety": 10},
+    {"en": "Tempura Plate", "element": "Lightning", "satiety": 30},
+    {"en": "Frostnip Pop", "element": "Water", "satiety": 5},
+    {"en": "Shaved Ice", "element": "Water", "satiety": 10},
+    {"en": "Sushi Skiff", "element": "Water", "satiety": 30},
+    {"en": "Sprout Mash", "element": "Grass", "satiety": 5},
+    {"en": "Sunshine Salad", "element": "Grass", "satiety": 10},
+    {"en": "Bamboo Stew", "element": "Grass", "satiety": 30},
+    {"en": "Spicy Soda", "element": "Fire", "satiety": 5},
+    {"en": "Lava Ramen", "element": "Fire", "satiety": 10},
+    {"en": "Volcano Pizza", "element": "Fire", "satiety": 30},
+    {"en": "Rock Sugar Ring", "element": "Rock", "satiety": 5},
+    {"en": "Gem Taco", "element": "Rock", "satiety": 10},
+    {"en": "Stone Cake", "element": "Rock", "satiety": 30}
+  ],
+  "foodSources": "首領挑戰每日獎勵、遊戲商店，另有商城禮包、馬拉松派對、尋寶、淘金、便當機。",
+  "dojo": {
+    "format": "5 對 5 塔式挑戰，每階 10 關，第 10 關打館主；道館盤面 4 排 × 3 欄，第一排最靠近敵人。可混屬性上陣，但徽章只加成同屬性塔塔。",
+    "masters": {"Water": "Felicia", "Fire": "Lobert", "Grass": "Mycelia", "Rock": "Sheldon", "Lightning": "Hopper"},
+    "unlock": [
+      {"tier": 1, "req": "擁有該屬性塔塔 7 隻"},
+      {"tier": 2, "req": "該屬性金色進化 6 隻"},
+      {"tier": 3, "req": "該屬性紅色進化 1 隻"},
+      {"tier": 4, "req": "該屬性紅色進化 3 隻"},
+      {"tier": 5, "req": "該屬性紅色進化 6 隻"},
+      {"tier": 6, "req": "該屬性彩虹進化 1 隻"},
+      {"tier": 7, "req": "該屬性彩虹進化 3 隻"}
+    ],
+    "badges": [
+      {"element": "Water", "tier": 1, "badge": "Drop Badge", "effect": "水屬性全能力 +10%"},
+      {"element": "Water", "tier": 2, "badge": "Wet Badge", "effect": "水屬性 HP +20%"},
+      {"element": "Fire", "tier": 1, "badge": "Emberling Badge", "effect": "火屬性全能力 +10%"},
+      {"element": "Fire", "tier": 2, "badge": "Warm Badge", "effect": "火屬性 HP +20%"},
+      {"element": "Grass", "tier": 1, "badge": "Sprout Badge", "effect": "草屬性全能力 +10%"},
+      {"element": "Grass", "tier": 2, "badge": "Green Badge", "effect": "草屬性 HP +20%"},
+      {"element": "Grass", "tier": 3, "badge": "Seedling Badge", "effect": "草屬性攻擊 +20%"},
+      {"element": "Rock", "tier": 1, "badge": "Shard Badge", "effect": "岩屬性全能力 +10%"},
+      {"element": "Lightning", "tier": 1, "badge": "（名稱待查）", "effect": "全能力 +10%（來源寫成火屬性，疑誤植，以遊戲內為準）"}
+    ],
+    "titles": [
+      {"badges": "0-4", "title": "Novice Trainer"},
+      {"badges": "5-14", "title": "Advanced Trainer"},
+      {"badges": "15-24", "title": "Elite Trainer"},
+      {"badges": "25-34", "title": "Master Trainer"},
+      {"badges": "35", "title": "Supreme Trainer"}
+    ],
+    "rewardsNote": "部分里程碑關卡一次給 400～450 顆彈珠，是無課玩家最重要的彈珠來源之一；另有膠囊與許願盒。",
+    "_source": "games.gg Badge Dojo Guide（2026-06-11）；Dojo 3 以上的徽章資料尚不完整"
+  },
+  "horde": {
+    "zh": "臭潮來襲",
+    "format": "雙人合作生存模式。每 3 小時開 2 小時、可打 3 場；成績取單場最高，排名獎勵每天結算一次。",
+    "levels": "局內用能量硬糖升級，最多 Lv7（部分晶片可到 Lv8）；Lv3、Lv5、Lv7 各學一個臭潮技能，整條進化線共用同一套臭潮技能，只有基礎技能隨型態變化。",
+    "auraNote": "四階通用元素光環在臭潮中不生效。",
+    "tips": [
+      "糖果不要平均分，依波次節點投在關鍵角色上。",
+      "首領登場前備好主輸出的升級糖果，以實際首領時機調整，不要死背波次。",
+      "晶片依場上缺口選：處理首領、補前線承傷、提高輸出或調整經濟；注意代價。",
+      "雙人組隊先分配前線、後排與拖拽（骨魚）操作。"
+    ]
+  },
+  "modes": {
+    "main": "主線每章 80 關，每 10 關一隻首領；殭屍走到底部或時間到即失敗；首領關不能自動戰鬥；打贏首領得首領星，解鎖永久強化。主線盤面 5 × 5。",
+    "bossChallenge": "首領挑戰：強化版首領的排行榜戰，依最高難度與傷害排名，分一般與無盡；每日獎勵是主要食物來源。",
+    "pinball": "彈珠台是資源核心：產出彈珠、膠囊（新塔塔）、糖果、護盾；收集 5 顆彩球必開捕捉。",
+    "raids": "沒有護盾時會被突襲搶走大量糖果，記得打彈珠補護盾。"
+  },
+  "tierListTW": {
+    "_source": "LDShop《塔塔冒險隊》塔塔最新強度排行（2026-12-09，綜合長期泛用性）",
+    "T0": ["frugling", "goonbug", "manteeny", "voltfawn", "punchimp", "cheerling", "dewgrub", "maskfry", "hootlet", "glowfly"],
+    "T1": ["zappur", "sackling", "frostnip", "rubblet", "sealing", "gibber", "droppit", "sparkit", "waddledo", "ashlarva", "souphog", "shardsnail", "lullelly", "tindercub", "cactobud", "fluffle", "funglet", "zaplet", "momopo", "humbug"],
+    "T2": ["cindermunk", "pyropup", "pandaroo", "shrimpyro", "buddi", "sparkeet", "fumekit", "dumbopus", "kittazap", "blowfin", "poakie", "budboo"],
+    "T3": ["clucky", "zapup", "blueflick", "voltkit", "dozy", "capywata", "sparkrow", "solpear", "mudrump", "gopher", "zapuni", "cribbler", "joeyo", "skinklet", "flameow", "lollama", "drilleroo", "wobbler", "taptail", "shellshy"]
+  }
+}
