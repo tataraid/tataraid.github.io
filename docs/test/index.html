@@ -73,6 +73,8 @@ a{color:var(--accent2)}
 .list .it:last-child{border-bottom:0}
 .list .it .grow{flex:1;min-width:0}
 .list .it.sel{background:#fdf1ea}
+.list .it.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:#fde3cf}100%{background:transparent}}
 .it h4{margin:0 0 2px;font-size:15px}
 .body{font-size:14px;color:#3c352d;word-break:break-word}
 .body ul{margin:4px 0;padding-left:20px}
@@ -128,7 +130,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.2.0';
+const APP_VERSION='0.2.1';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -564,17 +566,18 @@ function delLog(pid,id){const p=P(pid);p.logs=p.logs.filter(x=>x.id!==id);touch(
 /* ----- 攻略與注意事項 ----- */
 View.tips=function(){
   const cat=S.q.tCat||'';const q=(S.q.tQ||'').toLowerCase();const st=S.q.tSt||'';const sel=S.q.sel;
-  let tips=S.data.tips.filter(t=>(!cat||t.category===cat)&&(!st||(st==='draft'?t.draft:!t.draft))&&(!q||(t.title+' '+t.body+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q)));
+  let tips=S.data.tips.filter(t=>(!cat||t.category===cat)&&(!st||(st==='draft'?!!t.draft:!t.draft))&&(!q||(t.title+' '+t.body+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q)));
   tips.sort((a,b)=>(b.draft?1:0)-(a.draft?1:0)||S.data.cats.indexOf(a.category)-S.data.cats.indexOf(b.category)||PRI.indexOf(a.priority)-PRI.indexOf(b.priority));
   const used=id=>S.data.players.filter(p=>(p.items||[]).some(i=>i.tipId===id)).length;
   const missing=defaultTips().filter(d=>!S.data.tips.some(t=>t.defaultKey===d.key)).length;
   const drafts=S.data.tips.filter(t=>t.draft).length;
+  if(st==='draft'&&!drafts){S.q.tSt='';return View.tips()}
   return topbar('攻略與注意事項',`${missing?`<button onclick="restoreDefaults()">補回預設攻略（${missing}）</button>`:''}<button onclick="S.q.sel=S.q.sel?null:new Set();render()">${sel?'結束選取':'選取多則'}</button><button class="primary" onclick="editTip()">＋ 新增</button>`)+
    `<div class="row" style="margin-bottom:8px"><input placeholder="搜尋標題、內容、標籤" value="${esc(S.q.tQ||'')}" oninput="S.q.tQ=this.value;clearTimeout(window._tq);window._tq=setTimeout(()=>{render();const i=document.querySelector('.main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)" style="min-width:240px">
-    ${drafts?`<span class="chip ${st==='draft'?'on':''}" onclick="S.q.tSt=S.q.tSt==='draft'?'':'draft';render()">待確認 ${drafts}</span>`:''}</div>
+    ${drafts||st?[['','全部狀態'],['draft','待確認 '+drafts],['ok','已收錄']].map(([k,l])=>`<span class="chip ${st===k?'on':''}" onclick="S.q.tSt='${k}';render()">${l}</span>`).join(''):''}</div>
    <div class="row" style="margin-bottom:10px"><span class="chip ${!cat?'on':''}" onclick="S.q.tCat='';render()">全部</span>${S.data.cats.map(c=>`<span class="chip ${cat===c?'on':''}" onclick="S.q.tCat='${esc(c)}';render()">${esc(c)} ${S.data.tips.filter(t=>t.category===c).length||''}</span>`).join('')}</div>
    ${sel?`<div class="panel row" style="margin-bottom:10px;position:sticky;top:${IS_TEST?30:6}px;z-index:5"><b>已選 ${sel.size} 則</b><button onclick="selAll(true)">全選目前列表</button><button onclick="selAll(false)">取消全選</button><span style="flex:1"></span><button class="danger solid" ${sel.size?'':'disabled'} onclick="delSelected()">刪除選取的 ${sel.size} 則</button></div>`:''}
-   <div class="panel">${tips.length?`<div class="list">${tips.map(t=>`<div class="it ${sel&&sel.has(t.id)?'sel':''}" ${sel?`onclick="toggleSel('${t.id}')" style="cursor:pointer"`:''}>
+   <div class="panel">${tips.length?`<div class="list">${tips.map(t=>`<div id="tip-${t.id}" class="it ${sel&&sel.has(t.id)?'sel':''} ${S.q.flash===t.id?'flash':''}" ${sel?`onclick="toggleSel('${t.id}')" style="cursor:pointer"`:''}>
      ${sel?`<input type="checkbox" ${sel.has(t.id)?'checked':''} style="margin-top:4px">`:''}<span class="tag pri-${t.priority}">${t.priority}</span>
      <div class="grow"><h4>${t.draft?'<span class="tag draft">待確認</span> ':''}${esc(t.title)}</h4>
      <div class="muted small">${esc(t.category)} ${(t.tags||[]).map(g=>`<span class="tag">${esc(g)}</span>`).join('')} ${t.defaultKey?'・預設':''}${used(t.id)?`・已排進 ${used(t.id)} 位玩家`:''}${t.updatedBy?'・'+esc(who(t.updatedBy))+' 編輯':''}</div>
@@ -583,11 +586,18 @@ View.tips=function(){
      :`<div class="empty">${S.data.tips.length?'沒有符合的項目':'攻略庫是空的。'}${!S.data.tips.length&&missing?`<br><br><button class="primary" onclick="restoreDefaults(true)">載入全部 ${missing} 則預設攻略</button>`:''}</div>`}</div>`;
 };
 function toggleSel(id){const s=S.q.sel;s.has(id)?s.delete(id):s.add(id);render()}
-function selAll(on){if(!on){S.q.sel=new Set();return render()}const cat=S.q.tCat||'',q=(S.q.tQ||'').toLowerCase(),st=S.q.tSt||'';S.data.tips.filter(t=>(!cat||t.category===cat)&&(!st||(st==='draft'?t.draft:!t.draft))&&(!q||(t.title+' '+t.body+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q))).forEach(t=>S.q.sel.add(t.id));render()}
+function selAll(on){if(!on){S.q.sel=new Set();return render()}const cat=S.q.tCat||'',q=(S.q.tQ||'').toLowerCase(),st=S.q.tSt||'';S.data.tips.filter(t=>(!cat||t.category===cat)&&(!st||(st==='draft'?!!t.draft:!t.draft))&&(!q||(t.title+' '+t.body+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q))).forEach(t=>S.q.sel.add(t.id));render()}
 function detachFromPlayers(ids){for(const p of S.data.players){let ch=false;(p.items||[]).forEach(i=>{if(ids.has(i.tipId)){i.tipId=null;ch=true}});if(ch)touch('players',p)}}
 function delSelected(){const ids=new Set(S.q.sel);confirmBox(`刪除這 ${ids.size} 則？已排進玩家清單的內容會保留下來。預設攻略之後可以再補回。`,()=>{detachFromPlayers(ids);ids.forEach(id=>removeItem('tips',id));S.q.sel=null;toast(`已刪除 ${ids.size} 則`);render()})}
 function delTip(id){confirmBox('刪除這則？已排進玩家清單的內容會保留下來。預設攻略之後可以再補回。',()=>{detachFromPlayers(new Set([id]));removeItem('tips',id);render()})}
-function approveTip(id){const t=S.data.tips.find(x=>x.id===id);t.draft=false;touch('tips',t);toast('已確認收錄');render()}
+function approveTip(id){
+  const t=S.data.tips.find(x=>x.id===id);t.draft=false;touch('tips',t);
+  if(S.q.tSt==='draft')S.q.tSt='';           // 離開「待確認」篩選，才看得到剛收錄的這則
+  if(S.q.tCat&&S.q.tCat!==t.category)S.q.tCat='';
+  S.q.flash=id;toast(`已收錄到「${t.category}」分類`);render();
+  requestAnimationFrame(()=>{const el=document.getElementById('tip-'+id);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})});
+  setTimeout(()=>{if(S.q.flash===id)S.q.flash=null},2600);
+}
 function editTip(id){
   const t=id?S.data.tips.find(x=>x.id===id):{title:'',body:'',category:S.q.tCat||'其他',priority:'中',tags:[],refs:[],when:'',video:''};
   S.q.editRefs=(t.refs||[]).slice();
