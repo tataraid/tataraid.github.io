@@ -118,7 +118,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages 發佈，手動更新）
    - 攻略資料：先存瀏覽器 localStorage；設定 Firebase 後登入即同步到 Firestore
    ========================================================= */
-const APP_VERSION='0.1.0';
+const APP_VERSION='0.1.1';
 const DEFAULT_BASE='https://dinghantsai.github.io/tata-guide/';
 const LS_KEY='tataGuide.v1';
 const EL_ZH={Water:'水',Fire:'火',Grass:'草',Rock:'岩',Lightning:'電'};
@@ -207,8 +207,10 @@ const Cloud={
   fb:null,dirty:new Map(),timer:null,unsubs:[],first:{students:true,tips:true},
   cfg(){const s=(S.data.settings.firebase||'').trim();if(!s)return null;const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;const o=s.slice(a,b+1);
     try{return JSON.parse(o)}catch(e){try{const v=new Function('return ('+o+')')();return v&&v.apiKey?v:null}catch(_){return null}}},
+  siteCfg:null,
   async init(){
-    const cfg=this.cfg();if(!cfg){S.sync='local';S.syncMsg='只存在這個瀏覽器';return}
+    if(!this.cfg()&&!this.siteCfg){try{const r=await fetch(baseUrl()+'firebase-config.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.apiKey&&j.projectId)this.siteCfg=j}}catch(e){}}
+    const cfg=this.cfg()||this.siteCfg;if(!cfg){S.sync='local';S.syncMsg='只存在這個瀏覽器';render();return}
     try{
       const V='10.12.2',base=`https://www.gstatic.com/firebasejs/${V}/`;
       const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
@@ -218,7 +220,7 @@ const Cloud={
       S.sync='idle';S.syncMsg='已設定雲端，尚未登入';render();
     }catch(e){S.sync='err';S.syncMsg='Firebase 初始化失敗：'+e.message;render()}
   },
-  async login(){if(!this.fb)return toast('請先在設定貼上 Firebase 設定');try{await this.fb.A.signInWithPopup(this.fb.auth,new this.fb.A.GoogleAuthProvider())}catch(e){toast('登入失敗：'+e.message)}},
+  async login(){if(!this.fb)return toast('雲端尚未設定（網站缺 firebase-config.json）');try{await this.fb.A.signInWithPopup(this.fb.auth,new this.fb.A.GoogleAuthProvider())}catch(e){toast('登入失敗：'+e.message)}},
   async logout(){if(this.fb)await this.fb.A.signOut(this.fb.auth)},
   onUser(u){
     this.unsubs.forEach(f=>f());this.unsubs=[];S.shared=[];
@@ -287,7 +289,7 @@ function render(){
       ${View[S.view]?View[S.view]():''}
     </main></div>`;
 }
-function topbar(title,right=''){return `<div class="top"><h1>${title}</h1>${right}<span class="sync ${S.sync==='ok'?'ok':S.sync==='err'?'err':''}">${esc(S.syncMsg)}</span></div>`}
+function topbar(title,right=''){const lg=Cloud.fb?(S.user?'':`<button class="primary" onclick="Cloud.login()">用 Google 登入</button>`):'';return `<div class="top"><h1>${title}</h1>${right}${lg}<span class="sync ${S.sync==='ok'?'ok':S.sync==='err'?'err':''}">${esc(S.syncMsg)}</span></div>`}
 
 /* ---------------- Modal ---------------- */
 let modalCb=null;
@@ -763,7 +765,7 @@ View.settings=function(){
    <label class="chip" style="margin:0">匯入 tata_db.json<input type="file" accept=".json" style="display:none" onchange="importGame(this.files[0])"></label></div></div>
 
   <div class="panel"><h3 style="margin-top:0">雲端同步（Firebase）</h3>
-   <p class="small muted">貼上 Firebase 專案的網頁設定（firebaseConfig），用 Google 帳號登入後，學生與注意事項會同步到 Firestore，換電腦或手機都是同一份；學生用你填的 Google 帳號登入即可看到自己的攻略。</p>
+   <p class="small muted">${Cloud.siteCfg&&!S.data.settings.firebase?'已使用網站內建的雲端設定（專案 '+esc(Cloud.siteCfg.projectId)+'），直接登入即可。下方可另外貼上設定覆蓋。<br>':''}用 Google 帳號登入後，學生與注意事項會同步到 Firestore，換電腦或手機都是同一份；學生用你填的 Google 帳號登入即可看到自己的攻略。</p>
    <textarea id="s_fb" style="min-height:110px;font-family:monospace;font-size:12px" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'>${esc(st.firebase||'')}</textarea>
    <div class="row" style="margin-top:8px"><button onclick="saveFb()">儲存設定</button>
    ${Cloud.fb?(S.user?`<span class="small">已登入：${esc(S.user.email)}</span><button onclick="Cloud.logout()">登出</button>`:`<button class="primary" onclick="Cloud.login()">用 Google 登入</button>`):''}</div></div>

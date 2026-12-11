@@ -26,11 +26,11 @@
 
 ## Firebase 設定（攻略資料同步）
 
-1. Firebase 主控台建立專案 → 新增「網頁應用程式」→ 複製 `firebaseConfig`
-2. Authentication → 啟用 Google 登入；授權網域加入 `dinghantsai.github.io`
-3. Firestore Database → 建立資料庫 → 規則貼上 `firebase/firestore.rules`
-4. 工具「設定」→ 貼上 firebaseConfig → 儲存 → 用 Google 登入
-5. 學生：在學生資料填他的 Google 帳號，學生登入同一個網址後會在「分享給我的攻略」看到自己的攻略，並可回報完成
+專案：`tata-guide`（Firestore 位置 asia-east1 台灣、Google 登入、授權網域 dinghantsai.github.io、規則＝`firebase/firestore.rules`）
+
+- 網站內建設定放在 `docs/firebase-config.json`（firebaseConfig 的 JSON），工具開啟時自動讀取，教練與學生打開網址直接按「用 Google 登入」即可
+- 學生：在學生資料填他的 Google 帳號，學生登入同一個網址後會在「分享給我的攻略」看到自己的攻略，並可回報完成
+- 規則有修改時，到 Firebase 主控台 Firestore → 規則 貼上並發布
 
 ## 遊戲資料更新（手動）
 
@@ -48,6 +48,11 @@ python3 data/build_db.py        # 抓上游最新資料 → docs/data/tata_db.js
 `changes.md` 會列出新增／移除／變動的塔塔與首領、缺中文名的項目；確認後提交推送即發佈。
 
 ## 版本紀錄
+
+### v0.1.1（2026-12-11）
+- 自動讀取網站內建的 Firebase 設定（docs/firebase-config.json），不用每台電腦各自貼設定
+- 頁面上方加「用 Google 登入」按鈕
+- 修正：在學生頁點左側選單「學生」會回到列表
 
 ### v0.1.0（2026-12-11）
 - 第一版：學生、持有塔塔、指導清單、陣容、紀錄、注意事項庫（含 16 則範例）、圖鑑、陣容參考、設定
