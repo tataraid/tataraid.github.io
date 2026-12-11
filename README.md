@@ -2,8 +2,8 @@
 
 《塔塔冒險隊》（Clash of Critters）朋友小隊共用的攻略與養成規劃工具：每人一份玩家檔案，大家一起編輯攻略庫與養成規劃，背後接一份整理好的遊戲資料庫。只有名單上的 Gmail 能登入。
 
-- 正式服：https://dinghantsai.github.io/tata-guide/
-- 測試服：https://dinghantsai.github.io/tata-guide/test/ （資料與正式服分開）
+- 正式服：https://tataraid.github.io/
+- 測試服：https://tataraid.github.io/test/ （資料與正式服分開）
 - 原始碼 `src/index.html`，用 `tools/deploy.py` 部署（見 CLAUDE.md）
 
 ## 架構
@@ -27,7 +27,7 @@
 
 ## Firebase 設定（攻略資料同步）
 
-專案：`tata-guide`（Firestore 位置 asia-east1 台灣、Google 登入、授權網域 dinghantsai.github.io、規則＝`firebase/firestore.rules`）
+專案：`tata-guide`（Firestore 位置 asia-east1 台灣、Google 登入、授權網域 tataraid.github.io、規則＝`firebase/firestore.rules`）
 
 - 網站內建設定放在 `docs/firebase-config.json`（firebaseConfig 的 JSON），工具開啟時自動讀取，教練與學生打開網址直接按「用 Google 登入」即可
 - 學生：在學生資料填他的 Google 帳號，學生登入同一個網址後會在「分享給我的攻略」看到自己的攻略，並可回報完成

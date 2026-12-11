@@ -7,8 +7,8 @@
   python3 tools/deploy.py status         顯示測試服、正式服目前版本與正式版歷史
 
 部署後還要 git commit + push 才會上線（GitHub Pages 約 1～2 分鐘）。
-測試服網址：https://dinghantsai.github.io/tata-guide/test/
-正式服網址：https://dinghantsai.github.io/tata-guide/
+測試服網址：https://tataraid.github.io/test/
+正式服網址：https://tataraid.github.io/
 """
 import sys, os, re, subprocess, datetime
 

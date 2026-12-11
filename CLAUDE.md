@@ -7,7 +7,7 @@
 
 - 唯一原始碼：`src/index.html`（含 `__ENV__`、`__VERSION__` 佔位字），不要直接改 `docs/index.html` 或 `docs/test/index.html`。
 - 每次調整：改 src → `python3 tools/deploy.py test <新版號>` → 截圖檢查 → commit/push → 給使用者測試服網址。
-  - 測試服 https://dinghantsai.github.io/tata-guide/test/ ，資料存在 `test_` 開頭的集合，與正式服分開。
+  - 測試服 https://tataraid.github.io/test/ ，資料存在 `test_` 開頭的集合，與正式服分開。
   - 版號：功能變動加第二碼（0.3.0），視覺／小修加第三碼（0.2.1）。
 - 使用者說 OK 才推正式服：`python3 tools/deploy.py prod` → commit → `git tag prod-v<版號>` → push（含 tags）。正式服是測試服那一版原封不動換 ENV。
 - 退版：`python3 tools/deploy.py rollback <版號>` → commit/push。`python3 tools/deploy.py status` 看目前版本。
