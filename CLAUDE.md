@@ -30,8 +30,13 @@
 ## 「整理影片」
 
 1. 用使用者的 Chrome 開工具（正式服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `S.data.videos.filter(v=>v.status!=='done')`。
-2. 逐支開 YouTube，展開說明 → 「顯示轉錄稿」，用 get_page_text 讀逐字稿（沒有字幕就看畫面截圖，並在摘要註明）。播放清單／頻道：先把影片網址全部加進清單。
-3. 用遊戲資料庫的中文名稱校正字幕錯字；摘要用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標出時間點（例如 5:30）。
+2. 逐支在新分頁開 YouTube。實測可行的取字幕方法（2026-12-11 驗證）：
+   - 中文影片常只有「英文（自動產生）」字幕，內容其實是中文語音的英譯，可用；直接 fetch 字幕檔會回空（被擋），轉錄稿按鈕也常不存在。
+   - 用 javascript_tool：在 `#movie_player` 掛 MutationObserver 收集 `.ytp-caption-segment` 文字與 `video.currentTime`，影片靜音、`playbackRate=4` 播放；`timeupdate` 時在結尾前 3 秒自動 pause（避免自動播下一支）。5 分鐘影片約 75 秒跑完。
+   - 結束後去重（後一句以前一句開頭就丟掉前一句），寫進頁面上一個全螢幕 `<article>`，用 get_page_text 一次讀出。
+   - 沒有任何字幕：seek 到各時間點截圖看畫面，並在摘要註明「無字幕，依畫面整理」。
+   - 播放清單／頻道：先把影片網址全部加進清單。
+3. 字幕是英譯時，把名詞轉回台版中文（塔塔用資料庫中文名，活動與道具名照遊戲內用語，不確定就在文末註明）；摘要用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標出時間點（例如 5:30）。
 4. 在工具頁面內新增攻略：建立 `{id:uid(),title,body,category,priority,tags,refs,video,videoTitle,draft:true,createdAt:now(),createdBy:me(),_localOnly:true}` 推進 `S.data.tips` 後呼叫 `touch('tips',t)`；把影片 `status:'done'`、`tipIds:[...]` 後 `touch('videos',v)`；最後 `render()`。
 5. 回報整理了哪些影片、各寫成哪幾則（都標「待確認」，由懂的玩家確認後收錄）。
 
