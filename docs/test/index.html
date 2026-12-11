@@ -130,7 +130,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.2.1';
+const APP_VERSION='0.2.2';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -375,6 +375,7 @@ function srcHtml(t){return t.video?`<div class="small" style="margin-top:4px">�
    ========================================================= */
 const View={};
 const P=id=>S.data.players.find(x=>x.id===id);
+const playerLv=p=>{const g=p.progress||{};return g.playerLv||g.tatariLv||''};   // 塔塔等級跟玩家等級連動（舊資料的塔塔等級視為玩家等級）
 
 /* ----- 玩家 ----- */
 View.players=function(){
@@ -383,7 +384,7 @@ View.players=function(){
   return topbar('玩家',`<button class="primary" onclick="editPlayer()">＋ 新增玩家</button>`)+
    (list.length?`<div class="cards">${list.map(p=>{const items=p.items||[];const done=items.filter(i=>i.status==='done').length;
      return `<div class="card" onclick="go('players','${p.id}')"><h3>${esc(p.name)}${p.member===me()?' <span class="pill">我</span>':''}</h3>
-      <div class="muted small">${p.gameName?esc(p.gameName)+' · ':''}主線 ${esc(p.progress?.stage||'—')}</div>
+      <div class="muted small">${p.gameName?esc(p.gameName)+' · ':''}${playerLv(p)?'Lv'+esc(playerLv(p))+' · ':''}主線 ${esc(p.progress?.stage||'—')}</div>
       <div class="row small" style="margin:8px 0 4px"><span>養成規劃 ${done}/${items.length}</span><span class="muted">塔塔 ${Object.keys(p.roster||{}).length}</span></div>
       <div class="prog"><i style="width:${items.length?done/items.length*100:0}%"></i></div>
       <div class="muted small" style="margin-top:6px">${(p.planners||[]).length?'負責規劃：'+p.planners.map(who).map(esc).join('、')+'・':''}${fmtDate(p.updatedAt)} ${esc(who(p.updatedBy))} 更新</div></div>`}).join('')}</div>`
@@ -421,7 +422,7 @@ PTab.overview=function(p){
   const f=(k,l,ph='')=>`<div><label>${l}</label><input value="${esc(g[k]||'')}" placeholder="${ph}" onchange="setProg('${p.id}','${k}',this.value)"></div>`;
   return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
    <div class="panel"><h3 style="margin-top:0">進度</h3><div class="form">
-     ${f('stage','主線進度','例如 36-73')}${f('bonfire','營火等級')}${f('bossStars','首領星')}${f('tatariLv','塔塔等級')}${f('horde','臭潮最高波次')}${f('bossChal','首領挑戰最高難度')}
+     ${f('stage','主線進度','例如 36-73')}<div><label>玩家等級</label><input type="number" min="1" value="${esc(playerLv(p))}" placeholder="例如 520" onchange="setProg('${p.id}','playerLv',this.value);render()"></div>
      <div class="full"><label>目標</label><textarea onchange="setProg('${p.id}','goal',this.value)" style="min-height:60px">${esc(g.goal||'')}</textarea></div>
    </div><div class="muted small" style="margin-top:8px">負責規劃：${(p.planners||[]).map(who).map(esc).join('、')||'未指定'}</div></div>
    <div class="panel"><h3 style="margin-top:0">道館進度 <span class="muted small">（依持有塔塔自動估算可解鎖到幾階）</span></h3>
@@ -502,20 +503,20 @@ function doAssign(pid){const p=P(pid);for(const id of S.q.asg){const t=S.data.ti
 PTab.roster=function(p){
   const el=S.q.rEl||'';const roster=p.roster||{};const c=dojoCalc(p);
   const fams=Object.entries(roster).map(([fid,r])=>({fid,r,t:G.form[r.form]})).filter(x=>x.t&&(!el||x.t.element===el)).sort((a,b)=>ELS.indexOf(a.t.element)-ELS.indexOf(b.t.element)||b.t.tier-a.t.tier);
-  return `<div class="row" style="margin-bottom:10px"><span class="chip ${!el?'on':''}" onclick="S.q.rEl='';render()">全部 ${Object.keys(roster).length}</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.rEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}</span>`).join('')}<span style="flex:1"></span><button class="primary" onclick="addRoster('${p.id}')">＋ 加入塔塔</button></div>
-   ${fams.length?`<div class="mon">${fams.map(({fid,r,t})=>monCard(t,`editRoster('${p.id}','${fid}')`,`<div class="small" style="margin-top:3px">${r.stars?'★'+r.stars:''} ${r.lv?'Lv'+r.lv:''} ${r.glitter?'✨':''}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:''}`)).join('')}</div>`:'<div class="panel empty">還沒有登記塔塔。登記後會自動估算道館解鎖進度。</div>'}`;
+  return `<div class="row" style="margin-bottom:10px"><span class="chip ${!el?'on':''}" onclick="S.q.rEl='';render()">全部 ${Object.keys(roster).length}</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.rEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}</span>`).join('')}<span style="flex:1"></span><span class="muted small">塔塔等級＝玩家等級 ${playerLv(p)?'Lv'+esc(playerLv(p)):'（未填，到概況填寫）'}</span><button class="primary" onclick="addRoster('${p.id}')">＋ 加入塔塔</button></div>
+   ${fams.length?`<div class="mon">${fams.map(({fid,r,t})=>monCard(t,`editRoster('${p.id}','${fid}')`,`<div class="small" style="margin-top:3px">${playerLv(p)?'Lv'+esc(playerLv(p)):''} ${r.glitter?'✨':''}</div>${r.note?`<div class="small muted">${esc(r.note)}</div>`:''}`)).join('')}</div>`:'<div class="panel empty">還沒有登記塔塔。登記後會自動估算道館解鎖進度。</div>'}`;
 };
 function addRoster(pid){pickTatari('加入持有的塔塔（選目前的型態）',id=>{if(!id)return;const p=P(pid);p.roster=p.roster||{};const f=famOf(id);p.roster[f]=Object.assign(p.roster[f]||{},{form:id});touch('players',p);render();editRoster(pid,f)})}
 function editRoster(pid,fid){
   const p=P(pid);const r=p.roster[fid];const fam=G.fam[fid];
   modal(`<h2>${esc(fam?.zh||fid)} 進化線</h2>
    <div class="row" style="margin-bottom:12px">${(fam?.forms||[]).map(f=>`<label class="chip ${r.form===f?'on':''}" style="padding:4px 10px"><input type="radio" name="rf" value="${f}" ${r.form===f?'checked':''} style="display:none" onchange="document.querySelectorAll('#modal label.chip').forEach(x=>x.classList.remove('on'));this.parentNode.classList.add('on')"><img src="${img(f)}" style="width:28px;height:28px" onerror="this.remove()"> T${G.form[f]?.tier} ${esc(formName(f))}</label>`).join('')}</div>
-   <div class="form"><div><label>星級</label><input id="r_star" type="number" min="0" value="${r.stars||''}"></div><div><label>等級</label><input id="r_lv" type="number" min="0" value="${r.lv||''}"></div>
+   <div class="form"><div><label>等級（跟玩家等級連動）</label><input value="${playerLv(p)?'Lv'+esc(playerLv(p)):'未填寫'}" disabled title="到「概況」修改玩家等級"></div>
    <div><label>閃光</label><select id="r_gl"><option value="">否</option><option value="1" ${r.glitter?'selected':''}>是</option></select></div>
    <div class="full"><label>備註</label><input id="r_note" value="${esc(r.note||'')}" placeholder="例如：試煉卡在餵食、主力輸出"></div></div>
    <div class="actions"><button class="danger" onclick="delRoster('${pid}','${fid}')">移除</button><span style="flex:1"></span><button onclick="showFamily('${fid}')">看圖鑑</button><button onclick="closeModal()">取消</button><button class="primary" onclick="saveRoster('${pid}','${fid}')">儲存</button></div>`);
 }
-function saveRoster(pid,fid){const p=P(pid);const r=p.roster[fid];const f=document.querySelector('#modal input[name=rf]:checked');if(f)r.form=f.value;r.stars=+$('#r_star').value||0;r.lv=+$('#r_lv').value||0;r.glitter=!!$('#r_gl').value;r.note=$('#r_note').value.trim();touch('players',p);closeModal();render()}
+function saveRoster(pid,fid){const p=P(pid);const r=p.roster[fid];const f=document.querySelector('#modal input[name=rf]:checked');if(f)r.form=f.value;delete r.stars;delete r.lv;r.glitter=!!$('#r_gl').value;r.note=$('#r_note').value.trim();touch('players',p);closeModal();render()}
 function delRoster(pid,fid){const p=P(pid);delete p.roster[fid];touch('players',p);closeModal();render()}
 
 /* 陣容 */
