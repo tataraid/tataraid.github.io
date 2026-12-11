@@ -203,13 +203,19 @@ function searchForms(q,el){
 }
 
 /* ---------------- 雲端同步（Firebase，可選） ---------------- */
+// 接受 JSON 或從 Firebase 主控台直接複製的 firebaseConfig 片段（含 const firebaseConfig = {...}; 與註解）
+function parseCfg(txt){
+  const s=String(txt||'').replace(/\/\/.*$/gm,'').trim();if(!s)return null;
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;const o=s.slice(a,b+1);
+  try{return JSON.parse(o)}catch(e){}
+  try{const j=o.replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/,\s*}/g,'}');const v=JSON.parse(j);return v&&v.apiKey?v:null}catch(e){return null}
+}
 const Cloud={
   fb:null,dirty:new Map(),timer:null,unsubs:[],first:{students:true,tips:true},
-  cfg(){const s=(S.data.settings.firebase||'').trim();if(!s)return null;const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;const o=s.slice(a,b+1);
-    try{return JSON.parse(o)}catch(e){try{const v=new Function('return ('+o+')')();return v&&v.apiKey?v:null}catch(_){return null}}},
+  cfg(){return parseCfg(S.data.settings.firebase)},
   siteCfg:null,
   async init(){
-    if(!this.cfg()&&!this.siteCfg){try{const r=await fetch(baseUrl()+'firebase-config.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.apiKey&&j.projectId)this.siteCfg=j}}catch(e){}}
+    if(!this.cfg()&&!this.siteCfg){try{const r=await fetch(baseUrl()+'firebase-config.json',{cache:'no-cache'});if(r.ok){const j=parseCfg(await r.text());if(j&&j.apiKey&&j.projectId)this.siteCfg=j}}catch(e){}}
     const cfg=this.cfg()||this.siteCfg;if(!cfg){S.sync='local';S.syncMsg='只存在這個瀏覽器';render();return}
     try{
       const V='10.12.2',base=`https://www.gstatic.com/firebasejs/${V}/`;
