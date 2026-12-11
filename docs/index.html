@@ -206,7 +206,8 @@ function searchForms(q,el){
 // 接受 JSON 或從 Firebase 主控台直接複製的 firebaseConfig 片段（含 const firebaseConfig = {...}; 與註解）
 function parseCfg(txt){
   const s=String(txt||'').replace(/\/\/.*$/gm,'').trim();if(!s)return null;
-  const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;const o=s.slice(a,b+1);
+  const m=s.match(/firebaseConfig\s*=\s*(\{[\s\S]*?\})/);let o;
+  if(m)o=m[1];else{const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)return null;o=s.slice(a,b+1)}
   try{return JSON.parse(o)}catch(e){}
   try{const j=o.replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/,\s*}/g,'}');const v=JSON.parse(j);return v&&v.apiKey?v:null}catch(e){return null}
 }
