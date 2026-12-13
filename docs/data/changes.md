@@ -1,10 +1,10 @@
-# 資料庫更新報告 2026-12-11T02:41:37+00:00
+# 資料庫更新報告 2026-12-13T12:07:55+00:00
 
 - tatari: 260
 - families: 70
 - zobos: 66
-- campaignFormations: 1433
-- dojoFormations: 122
+- campaignFormations: 1434
+- dojoFormations: 121
 - bossFormations: 16
 - chips: 49
 
