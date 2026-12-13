@@ -24,7 +24,7 @@
 
 1. `python3 data/build_db.py`（上游 clone 到 repo 外 `../_upstream`；缺 Pillow 就 `pip install pillow --break-system-packages`）。
 2. 讀 `docs/data/changes.md`：缺中文名 → 用 Chrome 開 https://stageguidehub.com/zh-TW/ ，抓 `/assets/main-*.js`，正規式 `([\w-]+):\{name:\`([^\`]+)\`` 取 `slug=中文名`，補進 `data/zh_names.txt`（別名在 `#aliases`：`slug~別名`），再建置一次。
-3. 攻略知識類變動寫進 `data/curated.json`；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
+3. 攻略知識類變動寫進 `data/curated.json`（試煉條件在 `trials`：`byElement` 屬性任務、`exceptions` 以 T3 或其前一型態的 slug 為鍵，來源 wiki Trials 頁）；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
 4. 摘要給使用者確認後再 commit/push。
 
 ## 「整理影片」
