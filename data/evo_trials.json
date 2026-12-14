@@ -1,0 +1,1501 @@
+{
+ "frostpaw": {
+  "to": "frostique",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "通關第 8 章第 80 關"
+  ]
+ },
+ "frostnip": {
+  "to": "frostpaw",
+  "unlock": "3 銅星/6 隻",
+  "tasks": [
+   "推關時擊倒 300 隻殭屍"
+  ]
+ },
+ "frostique": {
+  "to": "frostluna",
+  "unlock": "6 銀月/133 隻",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或馬拉松派對／滑雪競速用掉 6,000 個滑板",
+   "持有 3 隻 24 星水系塔塔"
+  ]
+ },
+ "pyrohound": {
+  "to": "hellhound",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 20,000 顆彈珠"
+  ]
+ },
+ "hellhound": {
+  "to": "pyrodaemon",
+  "unlock": "30 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "餵火山披薩（Volcano Pizza） 15 個"
+  ]
+ },
+ "frugagon": {
+  "to": "frugantuan",
+  "unlock": "6 銀月/133 隻",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "再取得 30 個塔塔願望盒"
+  ]
+ },
+ "pyropup": {
+  "to": "pyrohound",
+  "unlock": "6 銅星",
+  "tasks": [
+   "餵餅乾（cookie） 30 個"
+  ]
+ },
+ "frugatoad": {
+  "to": "frugagon",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "任一首領挑戰達到難度 12"
+  ]
+ },
+ "frugling": {
+  "to": "frugatoad",
+  "unlock": "3 銅星/6 隻",
+  "tasks": [
+   "射出 400 顆彈珠"
+  ]
+ },
+ "rockzilla": {
+  "to": "meteorax",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "臭潮來襲中把岩暴龍升到 7 級以上，累計 5 次"
+  ]
+ },
+ "cobbledon": {
+  "to": "rockzilla",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "electroar": {
+  "to": "blitzmane",
+  "unlock": "6 銀星/49 隻",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "zappur": {
+  "to": "electroar",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "用小電獅通關 20 關"
+  ]
+ },
+ "rubblet": {
+  "to": "cobbledon",
+  "unlock": "6 銅星",
+  "tasks": [
+   "推關時擊倒 300 隻殭屍"
+  ]
+ },
+ "blitzmane": {
+  "to": "stormlion",
+  "unlock": "6 銀月/91 隻",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "持有 3 隻 24 星電系塔塔"
+  ]
+ },
+ "ignisnap": {
+  "to": "azurion",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "azurion": {
+  "to": "newflamander",
+  "unlock": "6 彩月/229 隻",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "射出 40,000 顆彈珠"
+  ]
+ },
+ "blueflick": {
+  "to": "ignisnap",
+  "unlock": "3 銅星/6 隻",
+  "tasks": [
+   "射出 1,000 顆彈珠"
+  ]
+ },
+ "seaswirl": {
+  "to": "sealord",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 40,000 顆彈珠",
+   "殭屍射擊用掉 1,200,000 枚子彈幣，或釣魚大賽用掉 6,000 支釣竿"
+  ]
+ },
+ "sealing": {
+  "to": "sealoon",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "射出 2,400 顆彈珠"
+  ]
+ },
+ "sealoon": {
+  "to": "seaswirl",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "manteeny": {
+  "to": "stalkerix",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "用小粉螳通關 20 關"
+  ]
+ },
+ "serrabloom": {
+  "to": "orchitoria",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "持有 3 隻 24 星草系塔塔"
+  ]
+ },
+ "stalkerix": {
+  "to": "serrabloom",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "turtuff": {
+  "to": "rockshell",
+  "unlock": "6 銀星/49 隻",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "gibber": {
+  "to": "turtuff",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠台取得 5 個護盾"
+  ]
+ },
+ "rockshell": {
+  "to": "terraton",
+  "unlock": "6 銀月/91 隻",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "取得 5 個岩系徽章"
+  ]
+ },
+ "zapantler": {
+  "to": "magnedart",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或馬拉松派對／滑雪競速用掉 6,000 個滑板",
+   "餵天婦羅拼盤（Tempura Plate） 15 個"
+  ]
+ },
+ "sparkdoe": {
+  "to": "zapantler",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "bubbit": {
+  "to": "tideon",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "tideon": {
+  "to": "haplysia",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 1,200,000 枚子彈幣",
+   "從卡包取得 60 張卡"
+  ]
+ },
+ "voltfawn": {
+  "to": "sparkdoe",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "推關時擊倒 300 隻殭屍"
+  ]
+ },
+ "droppit": {
+  "to": "bubbit",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "再取得 1 隻小海兔"
+  ]
+ },
+ "sparkit": {
+  "to": "firefox",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "射出 2,400 顆彈珠"
+  ]
+ },
+ "flarevix": {
+  "to": "phantifox",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "持有 3 隻 24 星火系塔塔"
+  ]
+ },
+ "goonbug": {
+  "to": "capobeetle",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "挑戰首領 10 次"
+  ]
+ },
+ "firefox": {
+  "to": "flarevix",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "donscarab": {
+  "to": "beetleknight",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "餵竹筍燉菜（Bamboo Stew） 15 個"
+  ]
+ },
+ "capobeetle": {
+  "to": "donscarab",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "punchimp": {
+  "to": "rockfu",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "再取得 1 隻頑皮嗎嘍"
+  ]
+ },
+ "rockfu": {
+  "to": "rockwu",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "rockwu": {
+  "to": "rockong",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "持有 3 隻 24 星岩系塔塔"
+  ]
+ },
+ "voltkit": {
+  "to": "voltling",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "帶小電狼參加臭潮來襲 3 次"
+  ]
+ },
+ "voltling": {
+  "to": "voltverine",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "voltverine": {
+  "to": "voltreaver",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "取得 5 個電系徽章"
+  ]
+ },
+ "swaystroll": {
+  "to": "stoodbeak",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "waddledo": {
+  "to": "swaystroll",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵刨冰（Shaved Ice） 3 個"
+  ]
+ },
+ "zapuni": {
+  "to": "surgehoof",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "挑戰首領 10 次"
+  ]
+ },
+ "voltmare": {
+  "to": "boltallion",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "持有 4 隻 24 星電系塔塔"
+  ]
+ },
+ "surgehoof": {
+  "to": "voltmare",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "stoodbeak": {
+  "to": "glideflip",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或馬拉松派對／滑雪競速用掉 6,000 個滑板",
+   "臭潮來襲中把企洶洶升到 7 級以上，累計 5 次"
+  ]
+ },
+ "ashlarva": {
+  "to": "firecoil",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "小岩蜥和絨焰蟲同隊通關 10 關"
+  ]
+ },
+ "charflutter": {
+  "to": "chrysolaria",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "持有 3 隻 24 星火系塔塔"
+  ]
+ },
+ "firecoil": {
+  "to": "charflutter",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "watchroo": {
+  "to": "bastogard",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "gopher": {
+  "to": "watchroo",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "再取得 1 隻小地鼠"
+  ]
+ },
+ "bastogard": {
+  "to": "cratzar",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "再取得 50 個塔塔願望盒"
+  ]
+ },
+ "dreadclaw": {
+  "to": "cribking",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "再取得 50 個塔塔願望盒"
+  ]
+ },
+ "pandarrior": {
+  "to": "pandagrand",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "餵竹筍燉菜（Bamboo Stew） 15 個"
+  ]
+ },
+ "pandaroo": {
+  "to": "pandaroot",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵陽光沙拉（Sunshine Salad） 3 個"
+  ]
+ },
+ "cribbler": {
+  "to": "clawzor",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "臭潮來襲中把厚禮蟹升到 5 級以上，累計 1 次"
+  ]
+ },
+ "pandaroot": {
+  "to": "pandarrior",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "clawzor": {
+  "to": "dreadclaw",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "shrimpyro": {
+  "to": "pyroprawn",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠台取得 800 瓶能量飲料"
+  ]
+ },
+ "buddi": {
+  "to": "sunfleur",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "從彈珠樹收成 800 顆彈珠"
+  ]
+ },
+ "sunfleur": {
+  "to": "solaflora",
+  "unlock": "6 銀星/49 隻",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "pyroclobster": {
+  "to": "pyroviathan",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "臭潮來襲中把超派火蝦升到 7 級以上，累計 5 次"
+  ]
+ },
+ "pyroprawn": {
+  "to": "pyroclobster",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "solaflora": {
+  "to": "heliabloom",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "購買任意 20 棟建築"
+  ]
+ },
+ "toucanzam": {
+  "to": "technocan",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "臭潮來襲中把電歌巨鳥升到 7 級以上，累計 5 次"
+  ]
+ },
+ "joeyo": {
+  "to": "puncharoo",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "島嶼淘金擊倒 30 個敵人"
+  ]
+ },
+ "sparkeet": {
+  "to": "buzzbeak",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵閃電布丁（Bolt Pudding） 10 個"
+  ]
+ },
+ "buzzbeak": {
+  "to": "toucanzam",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "puncharoo": {
+  "to": "kangachamp",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "kangachamp": {
+  "to": "kaiseroo",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "島嶼淘金擊倒 400 個敵人"
+  ]
+ },
+ "sackling": {
+  "to": "jarachnid",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "從彈珠樹收成 800 顆彈珠"
+  ]
+ },
+ "skinkoon": {
+  "to": "ninjaguana",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或釣魚大賽用掉 2,000 支釣竿（wiki 原文寫肥料，應為釣竿）"
+  ]
+ },
+ "skinklet": {
+  "to": "skinkoon",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "購買任意 5 棟建築"
+  ]
+ },
+ "jarachnid": {
+  "to": "terracrawler",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "ninjaguana": {
+  "to": "hychroma",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "（wiki 尚未補上）"
+  ]
+ },
+ "terracrawler": {
+  "to": "weaverfang",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "持有 4 隻 24 星草系塔塔"
+  ]
+ },
+ "souphog": {
+  "to": "grillhog",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵熔岩拉麵、辣味汽水、餅乾各 1 個"
+  ]
+ },
+ "hothog": {
+  "to": "searhog",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "餵熔岩拉麵（Lava Ramen） 60 個"
+  ]
+ },
+ "grillhog": {
+  "to": "hothog",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "shardsnail": {
+  "to": "gemsnail",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠台取得  個護盾"
+  ]
+ },
+ "jewelsnail": {
+  "to": "crystalsnail",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "再取得 50 個塔塔願望盒"
+  ]
+ },
+ "gemsnail": {
+  "to": "jewelsnail",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "cheerlet": {
+  "to": "cheerspring",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "cheerspring": {
+  "to": "cheerstella",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "餵天婦羅拼盤（Tempura Plate） 15 個"
+  ]
+ },
+ "cactobud": {
+  "to": "cactobloom",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "帶仙刺球參加臭潮來襲 3 次"
+  ]
+ },
+ "cheerling": {
+  "to": "cheerlet",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠打進 Star Slot 10 次"
+  ]
+ },
+ "cactobloom": {
+  "to": "cactoczar",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "cactoczar": {
+  "to": "cactobodhi",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "臭潮來襲擊退 150 波殭屍"
+  ]
+ },
+ "yawnelly": {
+  "to": "souverelle",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "lullelly": {
+  "to": "yawnelly",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "購買任意 5 棟建築"
+  ]
+ },
+ "kitjitsu": {
+  "to": "taiglow",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "tindercub": {
+  "to": "kitjitsu",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "用嬌虎學徒通關 20 關"
+  ]
+ },
+ "souverelle": {
+  "to": "somnrayna",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "取得 5 個水系徽章"
+  ]
+ },
+ "taiglow": {
+  "to": "saberheart",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "島嶼淘金發起或參加 20 次集結攻擊"
+  ]
+ },
+ "humbug": {
+  "to": "humbleetle",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠打進 Star Slot 10 次"
+  ]
+ },
+ "zenscarab": {
+  "to": "hierotyrus",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "塔塔捕手中捕捉 200 隻塔塔"
+  ],
+  "note": "wiki 寫 18 星解鎖，同階其他塔塔都是 36 星，可能是 wiki 筆誤"
+ },
+ "galewether": {
+  "to": "cosmoram",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "餵Fluff Candie 60 個"
+  ]
+ },
+ "fluffle": {
+  "to": "nimbuzzy",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵棉花糖（Fluff Candy） 3 個"
+  ]
+ },
+ "nimbuzzy": {
+  "to": "galewether",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "humbleetle": {
+  "to": "zenscarab",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "ripplewing": {
+  "to": "waveflutter",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "hyphoria": {
+  "to": "ecstamira",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "（wiki 尚未補上）"
+  ]
+ },
+ "dewgrub": {
+  "to": "ripplewing",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "露水蟲和絨焰蟲同隊通關 10 關"
+  ]
+ },
+ "funglet": {
+  "to": "trippet",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "連續登入 2 天"
+  ]
+ },
+ "waveflutter": {
+  "to": "morphanessa",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "取得 5 個水系徽章"
+  ]
+ },
+ "trippet": {
+  "to": "hyphoria",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 20,000 顆彈珠"
+  ]
+ },
+ "magmusk": {
+  "to": "blastniff",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "取得 5 個火系徽章"
+  ]
+ },
+ "sulfunk": {
+  "to": "magmusk",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或舒適農場用掉 4,000 個肥料"
+  ]
+ },
+ "fumekit": {
+  "to": "sulfunk",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵餅乾（Cookie） 30 個"
+  ]
+ },
+ "taptail": {
+  "to": "rattlecoil",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "推關時擊倒 300 隻殭屍"
+  ]
+ },
+ "rattlecoil": {
+  "to": "clangnaga",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "clangnaga": {
+  "to": "dharmadder",
+  "unlock": "",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "塔塔捕手中捕捉 200 隻塔塔"
+  ]
+ },
+ "lollama": {
+  "to": "slobberlama",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "帶小舌駝參加臭潮來襲 3 次"
+  ]
+ },
+ "nekowatt": {
+  "to": "voltazar",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "voltazar": {
+  "to": "thunderpaw",
+  "unlock": "",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "射出 40,000 顆彈珠，或解鎖天火銀喵的圖鑑"
+  ]
+ },
+ "kittazap": {
+  "to": "nekowatt",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "射出 2,400 顆彈珠"
+  ]
+ },
+ "slobberlama": {
+  "to": "ptooielama",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "ptooielama": {
+  "to": "blechlama",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "從卡包取得 60 張卡"
+  ]
+ },
+ "flameow": {
+  "to": "nekoflare",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "火喵寶和電喵寶同隊通關 10 關"
+  ]
+ },
+ "silversear": {
+  "to": "cinderclaw",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "射出 40,000 顆彈珠，或解鎖天財金喵的圖鑑"
+  ]
+ },
+ "nekoflare": {
+  "to": "silversear",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "dazopus": {
+  "to": "fishopus",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或殭屍射擊用掉 200,000 枚子彈幣"
+  ]
+ },
+ "fishopus": {
+  "to": "lordopus",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "島嶼淘金發起或參加 20 次集結攻擊"
+  ]
+ },
+ "dumbopus": {
+  "to": "dazopus",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "塔塔捕手中捕捉 40 隻塔塔"
+  ]
+ },
+ "drilleroo": {
+  "to": "cragolin",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵寶石塔可（Gem Taco） 3 個"
+  ]
+ },
+ "cragolin": {
+  "to": "borelord",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "synthhog": {
+  "to": "sonarbat",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或馬拉松派對／滑雪競速用掉 2,000 個滑板"
+  ]
+ },
+ "sonarbat": {
+  "to": "umbraveil",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "臭潮來襲中把大雷音蝠升到 7 級以上，累計 5 次"
+  ]
+ },
+ "zaplet": {
+  "to": "synthhog",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "臭潮來襲中把電音蝠升到 5 級以上，累計 1 次"
+  ]
+ },
+ "borelord": {
+  "to": "armavolve",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "餵石頭蛋糕（Stone Cake） 15 個"
+  ]
+ },
+ "chronerva": {
+  "to": "hypnostrix",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "持有 3 隻 24 星草系塔塔"
+  ]
+ },
+ "hootlet": {
+  "to": "tikowl",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "連續登入 2 天"
+  ]
+ },
+ "maskfry": {
+  "to": "ospisces",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "挑戰首領 10 次"
+  ]
+ },
+ "ospisces": {
+  "to": "armorjaw",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或殭屍射擊用掉 200,000 枚子彈幣"
+  ]
+ },
+ "armorjaw": {
+  "to": "dagondeep",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "從卡包取得 60 張卡"
+  ]
+ },
+ "tikowl": {
+  "to": "chronerva",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "blowfin": {
+  "to": "puffbelly",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "便當機做出 3 個便當"
+  ]
+ },
+ "lulupo": {
+  "to": "lilypo",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "lilypo": {
+  "to": "gemmapo",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "從卡包取得 60 張卡"
+  ]
+ },
+ "momopo": {
+  "to": "lulupo",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵冰糖圈（Rock Sugar Ring） 10 個"
+  ]
+ },
+ "puffbelly": {
+  "to": "chefugu",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "chefugu": {
+  "to": "pyromaki",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "便當機做出 24 個便當"
+  ]
+ },
+ "sizzribb": {
+  "to": "lickflicker",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "glowfly": {
+  "to": "phosflare",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠打進 Star Slot 20 次"
+  ]
+ },
+ "lickflicker": {
+  "to": "ignitoad",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "餵火山披薩（Volcano Pizza） 15 個"
+  ]
+ },
+ "poakie": {
+  "to": "sizzribb",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵辣味汽水（Spicy Soda） 10 個"
+  ]
+ },
+ "phosflare": {
+  "to": "glimmerwing",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或釣魚大賽用掉 2,000 支釣竿"
+  ]
+ },
+ "glimmerwing": {
+  "to": "luminastra",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "再取得 15 個閃光果實"
+  ]
+ },
+ "budboo": {
+  "to": "snapshade",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "購買任意 10 棟建築"
+  ]
+ },
+ "cavyzap": {
+  "to": "hippiehog",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "推關時擊倒 300 隻殭屍"
+  ]
+ },
+ "hippiehog": {
+  "to": "wheekroller",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "馬拉松派對／滑雪競速用掉 2,000 個滑板，或釣魚大賽用掉 2,000 支釣竿"
+  ]
+ },
+ "snapshade": {
+  "to": "thornwisp",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "wheekroller": {
+  "to": "gigagnash",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "再取得 50 個塔塔願望盒"
+  ]
+ },
+ "thornwisp": {
+  "to": "chomperwraith",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "餵任意食物 120 次"
+  ]
+ },
+ "blizzgrizz": {
+  "to": "anglerbear",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "餵壽司船（Sushi Skiff） 15 個"
+  ]
+ },
+ "zorrock": {
+  "to": "phantothief",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "再取得 15 個閃光果實"
+  ]
+ },
+ "ringtail": {
+  "to": "rizzler",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "取得 50 個指定食物（餅乾、冰糖圈、寶石塔可、石頭蛋糕任意組合）"
+  ]
+ },
+ "snowcub": {
+  "to": "polarpaw",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "餵任意食物 30 次"
+  ]
+ },
+ "polarpaw": {
+  "to": "blizzgrizz",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或殭屍射擊用掉 200,000 枚子彈幣"
+  ]
+ },
+ "rizzler": {
+  "to": "zorrock",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 40 格寶藏，或舒適農場用掉 2,400 個肥料"
+  ]
+ },
+ "blubbles": {
+  "to": "aquariel",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "釣魚大賽用掉 2,000 支釣竿，或殭屍射擊用掉 200,000 枚子彈幣"
+  ]
+ },
+ "aquariel": {
+  "to": "irisia",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "釣魚大賽用掉 6,000 支釣竿，或殭屍射擊用掉 600,000 枚子彈幣",
+   "島嶼淘金發起或參加 20 次集結攻擊"
+  ]
+ },
+ "popa": {
+  "to": "popapouch",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "再取得 1 隻聽天鼠系列塔塔"
+  ]
+ },
+ "dolphie": {
+  "to": "blubbles",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "購買任意 5 棟建築"
+  ]
+ },
+ "popapouch": {
+  "to": "popagrind",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "popagrind": {
+  "to": "popafam",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "尋寶挖開 120 格寶藏，或舒適農場用掉 7,200 個肥料",
+   "再取得 15 隻聽天鼠系列塔塔"
+  ]
+ },
+ "bonobean": {
+  "to": "titanape",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "彈珠台取得 20 個護盾"
+  ]
+ },
+ "wattail": {
+  "to": "dampere",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "便當機做出 3 個便當"
+  ]
+ },
+ "titanape": {
+  "to": "grangutan",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "射出 15,000 顆彈珠"
+  ]
+ },
+ "grangutan": {
+  "to": "primakong",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "射出 45,000 顆彈珠",
+   "臭潮來襲擊退 150 波殭屍"
+  ]
+ },
+ "beavervolt": {
+  "to": "paddlezap",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "馬拉松派對／滑雪競速用掉 6,000 個滑板，或釣魚大賽用掉 6,000 支釣竿",
+   "花掉 300 個銀磚"
+  ]
+ },
+ "dampere": {
+  "to": "beavervolt",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "尋寶挖開 70 格寶藏，或舒適農場用掉 4,200 個肥料"
+  ]
+ },
+ "roost": {
+  "to": "rocker",
+  "unlock": "6 銅星/19 隻",
+  "tasks": [
+   "取得菜雞或蛋心雞共 5 隻"
+  ]
+ },
+ "deluroo": {
+  "to": "wacuckoo",
+  "unlock": "36 星",
+  "tasks": [
+   "餵食到 B 評級",
+   "島嶼淘金用掉 20,000 瓶能量飲料",
+   "臭潮來襲用火系塔塔造成 1,000,000,000 傷害"
+  ]
+ },
+ "rocker": {
+  "to": "deluroo",
+  "unlock": "18 星",
+  "tasks": [
+   "餵食提升能力 3 次",
+   "島嶼淘金用掉 5,000 瓶能量飲料"
+  ]
+ },
+ "zapup": {
+  "to": "zapooch",
+  "unlock": "1 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "clucky": {
+  "to": "cluckeroo",
+  "unlock": "4 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "cindermunk": {
+  "to": "embertail",
+  "unlock": "4 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "shellshy": {
+  "to": "boldclaw",
+  "unlock": "6 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "capywata": {
+  "to": "capypapa",
+  "unlock": "4 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "sparkrow": {
+  "to": "scorchwing",
+  "unlock": "5 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "solpear": {
+  "to": "pearpair",
+  "unlock": "6 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "mudrump": {
+  "to": "rockhog",
+  "unlock": "5 星",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務"
+ },
+ "wobbler": {
+  "to": "boltskipper",
+  "unlock": "",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務（星數以遊戲內為準）"
+ },
+ "dozy": {
+  "to": "snoozebo",
+  "unlock": "",
+  "tasks": [],
+  "note": "升星即可進化，沒有任務（星數以遊戲內為準）"
+ }
+}

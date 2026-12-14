@@ -24,7 +24,7 @@
 
 1. `python3 data/build_db.py`（上游 clone 到 repo 外 `../_upstream`；缺 Pillow 就 `pip install pillow --break-system-packages`）。
 2. 讀 `docs/data/changes.md`：缺中文名 → 用 Chrome 開 https://stageguidehub.com/zh-TW/ ，抓 `/assets/main-*.js`，正規式 `([\w-]+):\{name:\`([^\`]+)\`` 取 `slug=中文名`，補進 `data/zh_names.txt`（別名在 `#aliases`：`slug~別名`），再建置一次。
-3. 攻略知識類變動寫進 `data/curated.json`（試煉條件在 `trials`：`byElement` 屬性任務、`exceptions` 以 T3 或其前一型態的 slug 為鍵，來源 wiki Trials 頁）；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
+3. 攻略知識類變動寫進 `data/curated.json`；進化試煉條件：wiki 各塔塔頁「Evolution Trial」英文原文存在 `data/wiki_trials_en.json`（用 Chrome 逐頁抓），`python3 data/trials_zh.py` 規則翻成 `data/evo_trials.json`（對不上的句子會印 UNMATCHED，要補規則），build_db 會放進 knowledge.evoTrials；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
 4. 摘要給使用者確認後再 commit/push。
 
 ## 「整理影片」

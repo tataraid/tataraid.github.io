@@ -189,7 +189,7 @@ def build(src, out, prev_path):
         "counts": {"tatari": len(tatari), "families": len(families), "zobos": len(zobos),
                    "campaignFormations": len(campaign), "dojoFormations": len(dojo), "bossFormations": len(boss),
                    "chips": len(chips.get("chips", []))},
-        "knowledge": cur,
+        "knowledge": {**cur, "evoTrials": json.load(open(os.path.join(HERE, "evo_trials.json"), encoding="utf-8"))},
         "bossChallengeZh": zobo_zh,
         "tatari": tatari,
         "families": list(families.values()),
