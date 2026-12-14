@@ -210,7 +210,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.5.0';
+const APP_VERSION='0.5.1';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -947,14 +947,17 @@ const LMODE={
   horde:{name:'臭潮來襲',rows:6,cols:6,max:20,pp:true,hint:'雙人共用 6×6 盤面，每人最多上場 10 隻（編隊 15 隻中選 10）；點已放的塔塔可切換 P1／P2'}
 };
 const lmodeOf=l=>LMODE[l.mode]||LMODE.main;
-function newCells(mode){const m=LMODE[mode];return m.slots?Array(m.slots).fill(null):Array.from({length:m.rows},()=>Array(m.cols).fill(null))}
+// Firestore 不接受陣列裡再放陣列，所以盤面一律存成一維陣列（列優先）
+function newCells(mode){const m=LMODE[mode];return Array(m.slots||m.rows*m.cols).fill(null)}
+function lNorm(l){if(l&&Array.isArray(l.cells)&&Array.isArray(l.cells[0]))l.cells=l.cells.flat();return l}
 const cid=v=>v?String(v).split('|')[0]:null;const cpl=v=>v&&String(v).endsWith('|P2')?'P2':'P1';
-function lCount(l){return (lmodeOf(l).slots?l.cells:l.cells.flat()).filter(Boolean).length}
-function lFlat(l){return (lmodeOf(l).slots?l.cells:l.cells.flat()).map(cid)}
-function lGet(l,k){if(lmodeOf(l).slots)return l.cells[k];const c=lmodeOf(l).cols;return l.cells[Math.floor(k/c)][k%c]}
-function lSet(l,k,v){if(lmodeOf(l).slots){l.cells[k]=v;return}const c=lmodeOf(l).cols;l.cells[Math.floor(k/c)][k%c]=v}
+function lCount(l){return lNorm(l).cells.filter(Boolean).length}
+function lFlat(l){return lNorm(l).cells.map(cid)}
+function lGet(l,k){return lNorm(l).cells[k]||null}
+function lSet(l,k,v){lNorm(l).cells[k]=v||null}
 
 View.lineups=function(){
+  S.data.lineups.forEach(l=>{if(Array.isArray(l.cells)&&Array.isArray(l.cells[0])){lNorm(l);touch('lineups',l)}});
   const mf=S.q.lmF||'';const list=S.data.lineups.filter(l=>!mf||l.mode===mf).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   const d=S.q.ld;
   return topbar('陣容試排',`<button class="primary" onclick="lNew()">＋ 新增陣容</button>`)+
@@ -1000,12 +1003,12 @@ function lDex(d){
 }
 function lDexItems(list,used){const s=S.q.lpick;return list.slice(0,400).map(t=>`<div class="ld ${s===t.id?'on':''} ${used.has(t.family)?'used':''}" draggable="true" ondragstart="lDragDex(event,'${t.id}')" onclick="S.q.lpick=S.q.lpick==='${t.id}'?null:'${t.id}';S.q.lsel=null;render()" title="${esc(t.en)} T${t.tier}"><img loading="lazy" src="${img(t.id)}" draggable="false"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div><div class="sub">T${t.tier}</div></div>`).join('')||'<div class="empty">找不到</div>'}
 function lDexList(){const d=S.q.ld;const box=$('#ldl');if(!d||!box)return;const p=d.player&&P(d.player);let list=searchForms(S.q.ldq||'',S.q.ldEl||'');if(p&&S.q.ldOwn){const own=new Set(Object.values(p.roster||{}).map(r=>r.form));list=list.filter(t=>own.has(t.id))}box.innerHTML=lDexItems(list,new Set(lFlat(d).filter(Boolean).map(famOf)))}
-function lFlatRaw(l){return lmodeOf(l).slots?l.cells:l.cells.flat()}
+function lFlatRaw(l){return lNorm(l).cells}
 function lTogglePP(k){const d=S.q.ld;const v=lGet(d,k);if(!v)return;const to=cpl(v)==='P1'?'P2':'P1';if(lFlatRaw(d).filter(x=>x&&cpl(x)===to).length>=10)return toast(to+' 已經 10 隻');lSet(d,k,cid(v)+(to==='P2'?'|P2':''));render()}
 function lPick(l){return {title:l.title||'',mode:l.mode,side:l.side||'',player:l.player||'',cells:l.cells,note:l.note||''}}
 function lDirtyMark(){const e=$('#ldirty');if(e){e.textContent='有未儲存的變更';e.className='small warn'}}
 function lNew(){S.q.ld={id:uid(),title:'',mode:S.q.lmF||'main',side:'',player:'',cells:newCells(S.q.lmF||'main'),note:''};if(LMODE[S.q.ld.mode].sides)S.q.ld.side=LMODE[S.q.ld.mode].sides[0];S.q.lsel=null;S.q.lpick=null;render();setTimeout(()=>{const i=$('.ltitle');i&&i.focus()},30)}
-function lOpen(id,force){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;S.q.ld=JSON.parse(JSON.stringify(l));S.q.lsel=null;S.q.lpick=null;render()}
+function lOpen(id,force){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;S.q.ld=lNorm(JSON.parse(JSON.stringify(l)));S.q.lsel=null;S.q.lpick=null;render()}
 function lMode(mode){const d=S.q.ld;const old=lFlat(d).filter(Boolean);d.mode=mode;d.cells=newCells(mode);const n=LMODE[mode].slots||LMODE[mode].rows*LMODE[mode].cols;
   // 盡量保留原本的塔塔：依序放回
   old.slice(0,n).forEach((id,i)=>lSet(d,i,id));d.side=LMODE[mode].sides?(LMODE[mode].sides.includes(d.side)?d.side:LMODE[mode].sides[0]):'';S.q.lsel=null;render()}
@@ -1026,7 +1029,7 @@ function lOver(e,el){if(!S.q.ldrag)return;e.preventDefault();el.classList.add('o
 function lDrop(e,k){e.preventDefault();const g=S.q.ldrag;S.q.ldrag=null;if(!g)return;const d=S.q.ld;
   if(g.k!=null){const b=lGet(d,k);lSet(d,k,g.id);lSet(d,g.k,b);render()}else lPlace(k,g.id)}
 function lDropDex(e){e.preventDefault();const g=S.q.ldrag;S.q.ldrag=null;if(g&&g.k!=null)lClear(g.k)}
-function lSave(){const d=S.q.ld;if(!d.title.trim())return toast('先寫主題');
+function lSave(){const d=lNorm(S.q.ld);if(!d.title.trim())return toast('先寫主題');
   let l=S.data.lineups.find(x=>x.id===d.id);
   if(!l){l={id:d.id,createdAt:now(),createdBy:me(),_localOnly:true};S.data.lineups.push(l)}
   Object.assign(l,JSON.parse(JSON.stringify(lPick(d))),{title:d.title.trim()});touch('lineups',l);toast('已儲存');render()}
