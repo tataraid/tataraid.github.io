@@ -2,7 +2,7 @@ rules_version = '2';
 // 塔塔冒險隊 攻略小隊：Firestore 權限
 // - 只有 config/access 名單上的 Gmail（或管理員）能讀寫
 // - 名單只有管理員能修改
-// - 正式服用 players / tips / videos，測試服用 test_ 開頭的集合
+// - 正式服用 players / tips / videos / lineups，測試服用 test_ 開頭的集合
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -27,7 +27,7 @@ service cloud.firestore {
 
     match /{coll}/{id} {
       allow read, write: if isMember()
-        && coll in ['players', 'tips', 'videos', 'test_players', 'test_tips', 'test_videos'];
+        && coll in ['players', 'tips', 'videos', 'lineups', 'test_players', 'test_tips', 'test_videos', 'test_lineups'];
     }
   }
 }

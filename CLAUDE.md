@@ -18,7 +18,7 @@
 ## Firestore
 
 - 規則檔 `firebase/firestore.rules`；修改後要到 Firebase 主控台 Firestore → 規則 貼上並發布（可用 Chrome：CodeMirror 6 用 `document.querySelector('.cm-content').cmView.view.dispatch(...)` 換內容）。
-- 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`，測試服加 `test_` 前綴。
+- 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`、`lineups`（陣容試排），測試服加 `test_` 前綴。
 
 ## 「塔塔有更新，幫我抓」
 

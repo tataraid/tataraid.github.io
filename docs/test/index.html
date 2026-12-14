@@ -118,6 +118,38 @@ body.dragging .rz{outline:1px dashed #e2c4a8;outline-offset:-4px}
 .mon .m .pick{position:absolute;top:4px;left:6px;color:var(--accent);font-weight:800}
 .tname{font:inherit;font-size:22px;font-weight:700;border:1px solid transparent;background:transparent;padding:0 6px;border-radius:8px;width:auto;max-width:320px}
 .tname:hover{border-color:var(--line);background:#fff}
+.lgrid{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:12px;align-items:start}
+@media(max-width:1180px){.lgrid{grid-template-columns:1fr}}
+.llist .lrow{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;background:#fff}
+.llist .lrow:hover{border-color:var(--accent)}
+.llist .lrow.on{border:2px solid var(--accent);padding:7px 9px;background:#fdf1ea}
+.ltitle{font-size:18px;font-weight:700;flex:1}
+.lboard{display:grid;gap:6px;max-width:520px;margin:0 auto}
+.lc{aspect-ratio:1;border:1px dashed #cbbfa9;border-radius:10px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf8;cursor:pointer;min-width:0}
+.lc.f{border:1px solid var(--line);background:#fff;cursor:grab}
+.lc.on{border:2px solid var(--accent);background:#fdf1ea}
+.lc.over{outline:2px dashed var(--accent);outline-offset:-3px;background:#fff6ee}
+.lc.first{box-shadow:inset 0 0 0 2px #e8a31766}
+.lc img{width:62%;height:auto;max-height:60%;object-fit:contain;pointer-events:none}
+.lc .nm{font-size:11px;font-weight:600;line-height:1.2;display:flex;gap:2px;align-items:center;max-width:100%;overflow:hidden;white-space:nowrap}
+.lc .pp{position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:700;padding:0 4px;border-radius:4px;color:#fff;cursor:pointer}
+.lc.pl-P1{border:2px solid #4b8fd6;background:#eef5fc}.lc.pl-P1 .pp{background:#4b8fd6}
+.lc.pl-P2{border:2px solid #e07a3a;background:#fdf1ea}.lc.pl-P2 .pp{background:#e07a3a}
+.lc .ln{position:absolute;top:2px;left:5px;font-size:10px;color:var(--sub)}
+.lc .rx{position:absolute;top:1px;right:3px;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;font-size:11px;color:var(--sub);display:none}
+.lc:hover .rx,.lc.on .rx{display:block}
+.lc .rx:hover{background:var(--danger);color:#fff}
+.ldex{position:sticky;top:36px;max-height:calc(100vh - 60px);display:flex;flex-direction:column}
+.ldl{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;overflow:auto;flex:1;min-height:200px;align-content:start}
+.ld{border:1px solid var(--line);border-radius:8px;padding:4px 2px;text-align:center;background:#fff;cursor:grab;user-select:none}
+.ld:hover{border-color:var(--accent)}
+.ld.on{border:2px solid var(--accent);padding:3px 1px;background:#fdf1ea}
+.ld.used{opacity:.45}
+.ld img{width:40px;height:40px;object-fit:contain;pointer-events:none}
+.ld .nm{font-size:11px;font-weight:600;display:flex;gap:2px;align-items:center;justify-content:center;line-height:1.2}
+.ld .sub{font-size:10px;color:var(--sub)}
+.chip.disabled{opacity:.45}
+.warn{color:#c0661c;font-weight:600}
 .it.fold{cursor:pointer}
 .it .chev{color:var(--sub);flex:none;transition:.15s;margin-top:2px}
 .it.open .chev{transform:rotate(90deg)}
@@ -178,7 +210,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.4.2';
+const APP_VERSION='0.5.0';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -215,12 +247,12 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');
 const S={
   view:'players',sub:{},q:{},
   game:null,gameErr:null,
-  data:{players:[],tips:[],videos:[],cats:DEFAULT_CATS.slice(),settings:{base:'',firebase:''},deleted:[]},
+  data:{players:[],tips:[],videos:[],lineups:[],cats:DEFAULT_CATS.slice(),settings:{base:'',firebase:''},deleted:[]},
   access:null,                 // {members:[email], names:{email:name}}
   user:null,auth:'loading',    // loading | signedout | denied | ok | nocloud | error
   authMsg:'',sync:'idle',syncMsg:''
 };
-const COLLS=['players','tips','videos'];
+const COLLS=['players','tips','videos','lineups'];
 function load(){
   try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);Object.assign(S.data,d);for(const c of COLLS)S.data[c]=S.data[c]||[];if(!S.data.cats||!S.data.cats.length)S.data.cats=DEFAULT_CATS.slice();S.data.deleted=S.data.deleted||[]}}catch(e){console.warn('讀取本機快取失敗',e)}
 }
@@ -356,7 +388,7 @@ function migrateOld(){
 }
 
 /* ---------------- 版面 ---------------- */
-const NAV=[['players','玩家'],['tips','攻略與注意事項'],['videos','影片待整理'],['dex','圖鑑'],['refs','陣容參考'],['settings','設定']];
+const NAV=[['players','玩家'],['tips','攻略與注意事項'],['lineups','陣容試排'],['videos','影片待整理'],['dex','圖鑑'],['refs','陣容參考'],['settings','設定']];
 function go(v,sub){S.view=v;S.q.tHold=null;if(sub!==undefined)S.sub[v]=sub;render();window.scrollTo(0,0)}
 function render(){
   const app=$('#app');
@@ -906,6 +938,101 @@ DexTab.know=function(){
 };
 
 /* ----- 陣容參考 ----- */
+/* ---------------- 陣容試排（共用） ---------------- */
+const LMODE={
+  main:{name:'主線',rows:5,cols:5,max:15},
+  boss:{name:'首領挑戰',rows:5,cols:5,max:15},
+  dojo:{name:'道館',rows:4,cols:3,max:5},
+  gold:{name:'海島奪金',rows:5,cols:5,max:15,sides:['進攻','防守'],hint:'5×5 盤面，上陣 15 隻'},
+  horde:{name:'臭潮來襲',rows:6,cols:6,max:20,pp:true,hint:'雙人共用 6×6 盤面，每人最多上場 10 隻（編隊 15 隻中選 10）；點已放的塔塔可切換 P1／P2'}
+};
+const lmodeOf=l=>LMODE[l.mode]||LMODE.main;
+function newCells(mode){const m=LMODE[mode];return m.slots?Array(m.slots).fill(null):Array.from({length:m.rows},()=>Array(m.cols).fill(null))}
+const cid=v=>v?String(v).split('|')[0]:null;const cpl=v=>v&&String(v).endsWith('|P2')?'P2':'P1';
+function lCount(l){return (lmodeOf(l).slots?l.cells:l.cells.flat()).filter(Boolean).length}
+function lFlat(l){return (lmodeOf(l).slots?l.cells:l.cells.flat()).map(cid)}
+function lGet(l,k){if(lmodeOf(l).slots)return l.cells[k];const c=lmodeOf(l).cols;return l.cells[Math.floor(k/c)][k%c]}
+function lSet(l,k,v){if(lmodeOf(l).slots){l.cells[k]=v;return}const c=lmodeOf(l).cols;l.cells[Math.floor(k/c)][k%c]=v}
+
+View.lineups=function(){
+  const mf=S.q.lmF||'';const list=S.data.lineups.filter(l=>!mf||l.mode===mf).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const d=S.q.ld;
+  return topbar('陣容試排',`<button class="primary" onclick="lNew()">＋ 新增陣容</button>`)+
+  `<div class="lgrid">
+   <div class="panel llist"><div class="row" style="margin-bottom:8px;gap:4px"><span class="chip ${!mf?'on':''}" onclick="S.q.lmF='';render()">全部</span>${Object.entries(LMODE).map(([k,m])=>`<span class="chip ${mf===k?'on':''}" onclick="S.q.lmF='${k}';render()">${m.name}</span>`).join('')}</div>
+    ${list.length?list.map(l=>`<div class="lrow ${d&&d.id===l.id?'on':''}" onclick="lOpen('${l.id}')"><b>${esc(l.title||'（未命名）')}</b><div class="muted small">${lmodeOf(l).name}${l.side?'・'+esc(l.side):''}・${lCount(l)} 隻${l.player&&P(l.player)?'・'+esc(P(l.player).name):''}</div><div class="muted small">${esc(who(l.updatedBy||l.createdBy))} ${l.updatedAt?fmtDate(l.updatedAt):''}</div></div>`).join(''):'<div class="empty">還沒有陣容</div>'}</div>
+   ${d?lEditor(d):'<div class="panel empty">從左邊選一個陣容，或按「＋ 新增陣容」</div>'}
+   ${d?lDex(d):'<div></div>'}
+  </div>`;
+};
+function lEditor(d){
+  const m=lmodeOf(d);const saved=S.data.lineups.find(x=>x.id===d.id);const dirty=!saved||JSON.stringify(lPick(saved))!==JSON.stringify(lPick(d));
+  const cell=(k)=>{const raw=lGet(d,k);const id=cid(raw);const t=id&&G.form[id];const pl=m.pp&&t?cpl(raw):'';const sel=S.q.lsel&&S.q.lsel.k===k;
+    return `<div class="lc ${t?'f':''} ${pl?'pl-'+pl:''} ${sel?'on':''} ${m.slots&&k===0?'first':''}" data-k="${k}" ondragover="lOver(event,this)" ondragleave="this.classList.remove('over')" ondrop="lDrop(event,${k})" onclick="lCellTap(${k})" ${t?`draggable="true" ondragstart="lDragCell(event,${k})"`:''}>
+      ${m.slots?`<span class="ln">${k+1}</span>`:''}${pl?`<span class="pp" onclick="event.stopPropagation();lTogglePP(${k})" title="切換 P1／P2">${pl}</span>`:''}${t?`<img src="${img(t.id)}" draggable="false"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div><span class="rx" onclick="event.stopPropagation();lClear(${k})" title="移除">✕</span>`:''}</div>`};
+  const n=m.slots||m.rows*m.cols;
+  return `<div class="panel ledit">
+   <div class="row"><input class="ltitle" value="${esc(d.title)}" placeholder="主題，例如：火系推 36 章" oninput="S.q.ld.title=this.value;lDirtyMark()"></div>
+   <div class="row" style="margin:8px 0">
+    <label class="small muted" style="margin:0">用途</label><select onchange="lMode(this.value)">${Object.entries(LMODE).map(([k,x])=>`<option value="${k}" ${d.mode===k?'selected':''}>${x.name}</option>`).join('')}</select>
+    ${m.sides?`<select onchange="S.q.ld.side=this.value;lDirtyMark()">${m.sides.map(s=>`<option ${d.side===s?'selected':''}>${s}</option>`).join('')}</select>`:''}
+    <label class="small muted" style="margin:0 0 0 8px">玩家</label><select onchange="S.q.ld.player=this.value;render()"><option value="">不指定</option>${S.data.players.map(p=>`<option value="${p.id}" ${d.player===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+    <span style="flex:1"></span><span class="muted small">${m.pp?`P1 <b>${lFlatRaw(d).filter(v=>v&&cpl(v)==='P1').length}</b>／10・P2 <b>${lFlatRaw(d).filter(v=>v&&cpl(v)==='P2').length}</b>／10`:`已放 <b>${lCount(d)}</b>${m.max||m.slots?'／'+(m.max||m.slots):''} 隻`}</span>${m.pp?`<span class="muted small">放入：</span><span class="chip ${(S.q.lpp||'P1')==='P1'?'on':''}" onclick="S.q.lpp='P1';render()">P1</span><span class="chip ${S.q.lpp==='P2'?'on':''}" onclick="S.q.lpp='P2';render()">P2</span>`:''}</div>
+   ${m.hint?`<div class="muted small" style="margin-bottom:6px">${esc(m.hint)}</div>`:''}
+   ${m.slots?'':'<div class="muted small" style="text-align:center">↑ 敵人方向</div>'}
+   <div class="lboard" style="grid-template-columns:repeat(${m.slots?5:m.cols},1fr)">${Array.from({length:n},(_,k)=>cell(k)).join('')}</div>
+   <div class="muted small" style="margin:6px 0">從右邊圖鑑拖進格子（或先點圖鑑的塔塔、再點格子）；格子之間可以拖曳交換；拖回圖鑑或按 ✕ 移除。</div>
+   <label>說明</label><textarea oninput="S.q.ld.note=this.value;lDirtyMark()" placeholder="站位重點、替代塔塔、適用關卡…">${esc(d.note||'')}</textarea>
+   <div class="row" style="margin-top:10px">${saved?`<button class="ghost danger" onclick="lDelete()">刪除陣容</button><button class="ghost" onclick="lCopy()">複製一份</button>`:''}<span style="flex:1"></span><span id="ldirty" class="small ${dirty?'warn':'muted'}">${dirty?'有未儲存的變更':'已儲存'}</span>${saved?`<button onclick="lOpen('${d.id}',true)">還原</button>`:`<button onclick="S.q.ld=null;render()">取消</button>`}<button class="primary" onclick="lSave()">儲存</button></div>
+  </div>`;
+}
+function lDex(d){
+  const q=S.q.ldq||'';const el=S.q.ldEl||'';const p=d.player&&P(d.player);const ownOnly=!!(p&&S.q.ldOwn);
+  const used=new Set(lFlat(d).filter(Boolean).map(famOf));
+  let list=searchForms(q,el);
+  if(ownOnly){const own=new Set(Object.values(p.roster||{}).map(r=>r.form));list=list.filter(t=>own.has(t.id))}
+  return `<div class="panel ldex" ondragover="if(S.q.ldrag&&S.q.ldrag.k!=null){event.preventDefault()}" ondrop="lDropDex(event)">
+   <h3 style="margin:0 0 8px">塔塔圖鑑</h3>
+   <input placeholder="搜尋中文或英文名" value="${esc(q)}" oninput="S.q.ldq=this.value;lDexList()" style="width:100%;margin-bottom:6px">
+   <div class="row" style="gap:4px;margin-bottom:6px"><span class="chip ${!el?'on':''}" onclick="S.q.ldEl='';render()">全部</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.ldEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]}</span>`).join('')}</div>
+   <div class="row" style="gap:4px;margin-bottom:8px"><span class="chip ${!ownOnly?'on':''}" onclick="S.q.ldOwn=false;render()">全部塔塔</span><span class="chip ${ownOnly?'on':''} ${p?'':'disabled'}" onclick="${p?'S.q.ldOwn=true;render()':"toast('先在左邊選玩家')"}" title="${p?'':'要先指定玩家'}">只看${p?esc(p.name)+'的':''}持有</span></div>
+   <div id="ldl" class="ldl">${lDexItems(list,used)}</div></div>`;
+}
+function lDexItems(list,used){const s=S.q.lpick;return list.slice(0,400).map(t=>`<div class="ld ${s===t.id?'on':''} ${used.has(t.family)?'used':''}" draggable="true" ondragstart="lDragDex(event,'${t.id}')" onclick="S.q.lpick=S.q.lpick==='${t.id}'?null:'${t.id}';S.q.lsel=null;render()" title="${esc(t.en)} T${t.tier}"><img loading="lazy" src="${img(t.id)}" draggable="false"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div><div class="sub">T${t.tier}</div></div>`).join('')||'<div class="empty">找不到</div>'}
+function lDexList(){const d=S.q.ld;const box=$('#ldl');if(!d||!box)return;const p=d.player&&P(d.player);let list=searchForms(S.q.ldq||'',S.q.ldEl||'');if(p&&S.q.ldOwn){const own=new Set(Object.values(p.roster||{}).map(r=>r.form));list=list.filter(t=>own.has(t.id))}box.innerHTML=lDexItems(list,new Set(lFlat(d).filter(Boolean).map(famOf)))}
+function lFlatRaw(l){return lmodeOf(l).slots?l.cells:l.cells.flat()}
+function lTogglePP(k){const d=S.q.ld;const v=lGet(d,k);if(!v)return;const to=cpl(v)==='P1'?'P2':'P1';if(lFlatRaw(d).filter(x=>x&&cpl(x)===to).length>=10)return toast(to+' 已經 10 隻');lSet(d,k,cid(v)+(to==='P2'?'|P2':''));render()}
+function lPick(l){return {title:l.title||'',mode:l.mode,side:l.side||'',player:l.player||'',cells:l.cells,note:l.note||''}}
+function lDirtyMark(){const e=$('#ldirty');if(e){e.textContent='有未儲存的變更';e.className='small warn'}}
+function lNew(){S.q.ld={id:uid(),title:'',mode:S.q.lmF||'main',side:'',player:'',cells:newCells(S.q.lmF||'main'),note:''};if(LMODE[S.q.ld.mode].sides)S.q.ld.side=LMODE[S.q.ld.mode].sides[0];S.q.lsel=null;S.q.lpick=null;render();setTimeout(()=>{const i=$('.ltitle');i&&i.focus()},30)}
+function lOpen(id,force){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;S.q.ld=JSON.parse(JSON.stringify(l));S.q.lsel=null;S.q.lpick=null;render()}
+function lMode(mode){const d=S.q.ld;const old=lFlat(d).filter(Boolean);d.mode=mode;d.cells=newCells(mode);const n=LMODE[mode].slots||LMODE[mode].rows*LMODE[mode].cols;
+  // 盡量保留原本的塔塔：依序放回
+  old.slice(0,n).forEach((id,i)=>lSet(d,i,id));d.side=LMODE[mode].sides?(LMODE[mode].sides.includes(d.side)?d.side:LMODE[mode].sides[0]):'';S.q.lsel=null;render()}
+function lPlace(k,id){const d=S.q.ld;const m=lmodeOf(d);
+  if(m.pp){const pl=S.q.lpp||'P1';const cur=lGet(d,k);if((!cur||cpl(cur)!==pl)&&lFlatRaw(d).filter(x=>x&&cpl(x)===pl).length>=10)return toast(pl+' 最多上場 10 隻');id=id+(pl==='P2'?'|P2':'')}
+  else if(!lGet(d,k)&&m.max&&lCount(d)>=m.max)return toast(`${m.name}最多放 ${m.max} 隻`);
+  const dup=m.pp?-1:lFlat(d).findIndex(x=>x&&famOf(x)===famOf(cid(id)));if(dup>=0&&dup!==k)lSet(d,dup,null);   // 同一條進化線只放一隻
+  lSet(d,k,id);render()}
+function lClear(k){lSet(S.q.ld,k,null);S.q.lsel=null;render()}
+function lCellTap(k){const d=S.q.ld;if(!S.q.lpick&&lmodeOf(d).pp&&S.q.lsel&&S.q.lsel.k===k){lTogglePP(k);return}
+  if(S.q.lpick){lPlace(k,S.q.lpick);return}
+  const s=S.q.lsel;
+  if(s&&s.k!==k){const a=lGet(d,s.k),b=lGet(d,k);lSet(d,k,a);lSet(d,s.k,b);S.q.lsel=null;render();return}
+  S.q.lsel=s&&s.k===k?null:(lGet(d,k)?{k}:null);render()}
+function lDragDex(e,id){S.q.ldrag={id};e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text/plain',id)}
+function lDragCell(e,k){S.q.ldrag={k,id:lGet(S.q.ld,k)};S.q.ldrag.raw=true;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(k))}
+function lOver(e,el){if(!S.q.ldrag)return;e.preventDefault();el.classList.add('over')}
+function lDrop(e,k){e.preventDefault();const g=S.q.ldrag;S.q.ldrag=null;if(!g)return;const d=S.q.ld;
+  if(g.k!=null){const b=lGet(d,k);lSet(d,k,g.id);lSet(d,g.k,b);render()}else lPlace(k,g.id)}
+function lDropDex(e){e.preventDefault();const g=S.q.ldrag;S.q.ldrag=null;if(g&&g.k!=null)lClear(g.k)}
+function lSave(){const d=S.q.ld;if(!d.title.trim())return toast('先寫主題');
+  let l=S.data.lineups.find(x=>x.id===d.id);
+  if(!l){l={id:d.id,createdAt:now(),createdBy:me(),_localOnly:true};S.data.lineups.push(l)}
+  Object.assign(l,JSON.parse(JSON.stringify(lPick(d))),{title:d.title.trim()});touch('lineups',l);toast('已儲存');render()}
+function lDelete(){const d=S.q.ld;removeItem('lineups',d.id);S.q.ld=null;toast('已刪除陣容');render()}
+function lCopy(){const d=S.q.ld;S.q.ld=Object.assign(JSON.parse(JSON.stringify(d)),{id:uid(),title:d.title+'（複製）'});toast('已複製，記得儲存');render()}
+
 View.refs=function(){
   if(!S.game)return topbar('陣容參考')+'<div class="panel empty">遊戲資料載入中…</div>';
   const m=S.sub.refs||'main';const F=S.game.formations;let body='';
