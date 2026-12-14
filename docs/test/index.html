@@ -76,8 +76,8 @@ a{color:var(--accent2)}
 .list .it .grow{flex:1;min-width:0}
 .list .it.sel{background:#fdf1ea}
 .list .it.flash{animation:flash 2.4s ease-out}
-.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 270px;gap:12px;align-items:stretch}
-.rgrid.infoclosed{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 34px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 498px 270px;gap:12px;align-items:stretch}
+.rgrid.infoclosed{grid-template-columns:minmax(0,1fr) 498px 34px}
 @media(max-width:1180px){.rgrid,.rgrid.infoclosed{grid-template-columns:1fr}}
 .rleft{display:flex;flex-direction:column;gap:12px;min-width:0}
 .rteams{flex:1;display:flex;flex-direction:column}
@@ -96,6 +96,11 @@ body.dragging .rz{outline:1px dashed #e2c4a8;outline-offset:-4px}
 .rc .qn{position:absolute;top:3px;left:5px;font-size:11px;font-weight:700;color:var(--accent)}
 .rc .rx{position:absolute;top:1px;right:3px;width:18px;height:18px;line-height:18px;border-radius:50%;font-size:11px;color:var(--sub);display:none;cursor:pointer}
 .rc:hover .rx,.rc.on .rx{display:block}
+.rc .rx.left{right:auto;left:3px}
+.rc .fav{position:absolute;top:1px;right:4px;font-size:15px;line-height:18px;color:#cbbfa9;cursor:pointer}
+.rc .fav.on{color:#e8a317}
+.rc .fav:hover{transform:scale(1.2)}
+.rc .favmini{position:absolute;bottom:3px;right:5px;font-size:11px;color:#e8a317}
 .rc .rx:hover{background:var(--danger);color:#fff}
 .rc.add{display:flex;align-items:center;justify-content:center;min-height:86px;border:1px dashed #cbbfa9;color:var(--sub);font-size:22px;cursor:pointer;background:transparent}
 .arrow{color:#b9ad9a}
@@ -173,7 +178,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.4.0';
+const APP_VERSION='0.4.1';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -567,7 +572,7 @@ function rchip(p,fid,src,idx){
   const on=s&&s.pid===p.id&&s.fid===fid&&s.src===src&&s.idx===idx;
   const n=src==='queue'?needInfo(p,fid):null;
   return `<div class="rc ${on?'on':''} ${own?'':'notown'}" draggable="true" data-fid="${fid}" data-src="${src}" data-idx="${idx}" ondragstart="rDrag(event)" ondragend="rDragEnd()" onclick="rTap(event,'${p.id}')" ondblclick="${own?`editRoster('${p.id}','${fid}')`:''}">
-   ${src==='queue'?`<span class="qn">${idx+1}</span>`:''}<span class="rx" title="${src==='roster'?'移除這隻塔塔':'從這區移除'}" onclick="event.stopPropagation();${src==='roster'?`delRoster('${p.id}','${fid}')`:`rRemove('${p.id}','${src}',${idx})`}">✕</span>
+   ${src==='queue'?`<span class="qn">${idx+1}</span>`:''}${src==='roster'?`<span class="fav ${p.roster[fid].fav?'on':''}" title="${p.roster[fid].fav?'取消最愛':'加入最愛（排到最前面）'}" onclick="event.stopPropagation();toggleFav('${p.id}','${fid}')">${p.roster[fid].fav?'★':'☆'}</span>`:(p.roster[fid]&&p.roster[fid].fav?'<span class="favmini">★</span>':'')}<span class="rx ${src==='roster'?'left':''}" title="${src==='roster'?'移除這隻塔塔':'從這區移除'}" onclick="event.stopPropagation();${src==='roster'?`delRoster('${p.id}','${fid}')`:`rRemove('${p.id}','${src}',${idx})`}">✕</span>
    <img src="${img(t.id)}" draggable="false" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div>
    <div class="sub">${own?'T'+t.tier:'未持有'}${p.roster[fid]&&p.roster[fid].glitter?' ✨':''}${n&&n.to?`→T${n.to.tier}`:''}</div></div>`;
 }
@@ -578,7 +583,7 @@ function toggleInfo(){infoOpen=!infoOpen;try{localStorage.setItem('tataSquad.inf
 
 PTab.roster=function(p){
   rst(p);const el=S.q.rEl||'';const c=dojoCalc(p);const pid=p.id;
-  const fams=Object.entries(p.roster).map(([fid,r])=>({fid,t:G.form[r.form]})).filter(x=>x.t&&(!el||x.t.element===el)).sort((a,b)=>ELS.indexOf(a.t.element)-ELS.indexOf(b.t.element)||b.t.tier-a.t.tier);
+  const fams=Object.entries(p.roster).map(([fid,r])=>({fid,t:G.form[r.form]})).filter(x=>x.t&&(!el||(el==='fav'?p.roster[x.fid].fav:x.t.element===el))).sort((a,b)=>(!!p.roster[b.fid].fav-!!p.roster[a.fid].fav)||ELS.indexOf(a.t.element)-ELS.indexOf(b.t.element)||b.t.tier-a.t.tier);
   const trialT=p.trial&&famForm(p,p.trial);
   return `<div class="rgrid ${infoOpen?'':'infoclosed'}">
   <div class="rleft">
@@ -592,9 +597,9 @@ PTab.roster=function(p){
      <div class="teams">${TEAMS.map(([k,l])=>`<div class="team rz" ${zoneAttr(pid,'team:'+k)}><div class="row"><b>${l}</b><span class="muted small">${p.teams[k].length} 隻</span></div><div class="rrow">${p.teams[k].map((fid,i)=>rchip(p,fid,'team:'+k,i)).join('')}${addSlot(pid,'team:'+k,'加入'+l)}</div></div>`).join('')}</div></div>
   </div>
   <div class="panel rz rown" ${zoneAttr(pid,'roster')}><div class="row" style="margin-bottom:8px"><h3 style="margin:0">持有塔塔 <span class="muted small">${Object.keys(p.roster).length} 隻</span></h3><span style="flex:1"></span><button class="primary" onclick="addRoster('${pid}')">＋ 加入塔塔</button></div>
-   <div class="row" style="margin-bottom:10px"><span class="chip ${!el?'on':''}" onclick="S.q.rEl='';render()">全部</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.rEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}</span>`).join('')}</div>
+   <div class="row" style="margin-bottom:10px"><span class="chip ${!el?'on':''}" onclick="S.q.rEl='';render()">全部</span><span class="chip ${el==='fav'?'on':''}" onclick="S.q.rEl='fav';render()">★ 最愛 ${Object.values(p.roster).filter(r=>r.fav).length}</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.rEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}</span>`).join('')}</div>
    ${fams.length?`<div class="rrow">${fams.map(({fid})=>rchip(p,fid,'roster',0)).join('')}</div>`:'<div class="empty">還沒有登記塔塔</div>'}
-   <div class="muted small" style="margin-top:10px">點一下選取、拖到左邊各區；拖回這裡＝從原本那區移除。滑過塔塔按 ✕ 移除，雙擊可編輯型態、閃光、備註。</div></div>
+   <div class="muted small" style="margin-top:10px">點一下選取、拖到左邊各區；拖回這裡＝從原本那區移除。按右上角 ☆ 加入最愛（排到最前面），滑過按左上角 ✕ 移除，雙擊可編輯型態、閃光、備註。</div></div>
   ${infoPanel(p)}
   </div>`;
 };
@@ -645,6 +650,7 @@ function rAdd(pid,zone,title){
   if(zone==='trial')return pickTatari(title+'（選目前的型態）',id=>{if(!id)return;const p=rst(P(pid));const fid=famOf(id);if(!p.roster[fid])p.roster[fid]={form:id};rPlace(pid,fid,'pick',0,zone)});
   pickMulti(title+'（可多選，選目前的型態）',ids=>{const p=rst(P(pid));ids.forEach(id=>{const fid=famOf(id);if(!p.roster[fid])p.roster[fid]={form:id};rPlace(pid,fid,'pick',0,zone,null,true)});touch('players',p);render()});
 }
+function toggleFav(pid,fid){const p=rst(P(pid));const r=p.roster[fid];if(!r)return;r.fav=!r.fav;touch('players',p);render()}
 function ownFam(pid,fid){const p=rst(P(pid));p.roster[fid]={form:famForm(p,fid).id};touch('players',p);render()}
 function trialDone(pid){
   const p=rst(P(pid));const fid=p.trial;const from=famForm(p,fid);const to=nextForm(p,fid);if(!to)return toast('已經是最高階');
@@ -668,7 +674,7 @@ function pickMList(){
   $('#pkl').innerHTML=searchForms(S.q.pk,S.q.pkEl).slice(0,300).map(t=>{const o=own[t.family]&&own[t.family].form===t.id;return monCard(t,`pickMToggle('${t.id}')`,`${S.q.pkSel.has(t.id)?'<span class="pick">✓</span>':''}${o?'<div class="small muted">已持有</div>':''}`).replace('class="m"',`class="m ${S.q.pkSel.has(t.id)?'picked':''}"`)}).join('')||'<div class="empty">找不到符合的塔塔</div>';
   const n=S.q.pkSel.size;$('#pkn').textContent=n?`已選 ${n} 隻`:'點塔塔勾選';const b=$('#pkok');b.disabled=!n;b.textContent=n?`加入 ${n} 隻`:'加入';
 }
-function pickMToggle(id){const s=S.q.pkSel;s.has(id)?s.delete(id):s.add(id);const sc=$('#pkl').scrollTop;pickMList();$('#pkl').scrollTop=sc}
+function pickMToggle(id){const s=S.q.pkSel;if(s.has(id))s.delete(id);else{const f=famOf(id);[...s].forEach(x=>{if(famOf(x)===f)s.delete(x)});s.add(id)}const sc=$('#pkl').scrollTop;pickMList();$('#pkl').scrollTop=sc}
 function pickMDone(){const ids=[...S.q.pkSel];const c=multiCb;closeModal();if(ids.length&&c)c(ids)}
 function editRoster(pid,fid){
   const p=P(pid);const r=p.roster[fid];const fam=G.fam[fid];
