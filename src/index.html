@@ -254,7 +254,7 @@ const S={
 };
 const COLLS=['players','tips','videos','lineups'];
 function load(){
-  try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);Object.assign(S.data,d);for(const c of COLLS)S.data[c]=S.data[c]||[];if(!S.data.cats||!S.data.cats.length)S.data.cats=DEFAULT_CATS.slice();S.data.deleted=S.data.deleted||[]}}catch(e){console.warn('讀取本機快取失敗',e)}
+  try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);Object.assign(S.data,d);for(const c of COLLS)S.data[c]=S.data[c]||[];(S.data.lineups||[]).forEach(l=>{if(Array.isArray(l.cells)&&Array.isArray(l.cells[0]))l.cells=l.cells.flat()});if(!S.data.cats||!S.data.cats.length)S.data.cats=DEFAULT_CATS.slice();S.data.deleted=S.data.deleted||[]}}catch(e){console.warn('讀取本機快取失敗',e)}
 }
 function persist(){try{localStorage.setItem(LS_KEY,JSON.stringify(S.data))}catch(e){}}
 function me(){return S.user?S.user.email:''}
@@ -352,19 +352,31 @@ const Cloud={
   async flush(){
     if(!this.fb||S.auth!=='ok')return;const {F,db}=this.fb;
     const jobs=[...this.dirty.values()];this.dirty.clear();
-    try{
-      for(const j of jobs){
+    // 每一筆各自上傳：一筆失敗不會卡住其他筆（v0.5.2 修正）
+    const bad=[];
+    for(const j of jobs){
+      try{
         const ref=F.doc(db,COL(j.coll),j.id);
         if(j.del){await F.deleteDoc(ref);S.data.deleted=S.data.deleted.filter(x=>!(x.coll===j.coll&&x.id===j.id))}
-        else{const o=S.data[j.coll].find(x=>x.id===j.id);if(o){delete o._localOnly;await F.setDoc(ref,JSON.parse(JSON.stringify(o)))}}
-      }
-      persist();S.sync='ok';S.syncMsg='已同步';
-    }catch(e){jobs.forEach(j=>this.dirty.set(j.coll+'/'+j.id,j));this.fail(e);clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),5000)}
+        else{const o=S.data[j.coll].find(x=>x.id===j.id);if(o){if(j.coll==='lineups'&&typeof lNorm==='function')lNorm(o);delete o._localOnly;await F.setDoc(ref,JSON.parse(JSON.stringify(o)))}}
+      }catch(e){bad.push({j,e})}
+    }
+    persist();
+    if(!bad.length){if(!this.dirty.size){S.sync='ok';S.syncMsg='已同步'}}
+    else{
+      const fatal=['invalid-argument','permission-denied','failed-precondition'];
+      const retry=bad.filter(b=>!fatal.includes(b.e.code));
+      retry.forEach(b=>this.dirty.set(b.j.coll+'/'+b.j.id,b.j));
+      const name=b=>{const o=S.data[b.j.coll].find(x=>x.id===b.j.id);return (o&&(o.name||o.title))||b.j.id};
+      S.sync='err';S.syncMsg=`有 ${bad.length} 筆沒存到雲端：${bad.map(name).slice(0,3).join('、')}（${bad[0].e.code||bad[0].e.message}）`;
+      if(retry.length){clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),5000)}
+    }
     updateSyncBadge();
   },
   fail(e){S.sync='err';S.syncMsg='雲端錯誤：'+(e.code||e.message);updateSyncBadge()},
   async saveAccess(a){const {F,db}=this.fb;await F.setDoc(F.doc(db,'config','access'),a)}
 };
+window.addEventListener('beforeunload',e=>{if(Cloud.dirty.size||S.sync==='busy'){e.preventDefault();e.returnValue=''}});
 function updateSyncBadge(){const b=document.querySelector('.sync');if(b){b.className='sync '+(S.sync==='ok'?'ok':S.sync==='err'?'err':'');b.textContent=S.syncMsg}}
 /* v0.1 雲端舊資料（students 集合）搬到 players，只有管理員會執行 */
 async function migrateCloudStudents(){
