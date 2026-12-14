@@ -357,7 +357,7 @@ function migrateOld(){
 
 /* ---------------- 版面 ---------------- */
 const NAV=[['players','玩家'],['tips','攻略與注意事項'],['videos','影片待整理'],['dex','圖鑑'],['refs','陣容參考'],['settings','設定']];
-function go(v,sub){S.view=v;if(sub!==undefined)S.sub[v]=sub;render();window.scrollTo(0,0)}
+function go(v,sub){S.view=v;S.q.tHold=null;if(sub!==undefined)S.sub[v]=sub;render();window.scrollTo(0,0)}
 function render(){
   const app=$('#app');
   const bar=IS_TEST?`<div class="envbar">測試服 v${APP_VERSION}・資料與正式服分開，可以放心測試</div>`:'';
@@ -736,12 +736,15 @@ function delLog(pid,id){const p=P(pid);p.logs=p.logs.filter(x=>x.id!==id);touch(
 /* ----- 攻略與注意事項 ----- */
 View.tips=function(){
   const cat=S.q.tCat||'';const q=(S.q.tQ||'').toLowerCase();const st=S.q.tSt||'';const sel=S.q.sel;
-  let tips=S.data.tips.filter(t=>(!cat||t.category===cat)&&(!st||(st==='draft'?!!t.draft:!t.draft))&&(!q||(t.title+' '+t.body+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q)));
-  tips.sort((a,b)=>(b.draft?1:0)-(a.draft?1:0)||S.data.cats.indexOf(a.category)-S.data.cats.indexOf(b.category)||PRI.indexOf(a.priority)-PRI.indexOf(b.priority));
+  const fkey=[cat,q,st].join('|');if(S.q.tHold&&S.q.tHold.key!==fkey)S.q.tHold=null;   // 換篩選才重新排序
+  const hold=S.q.tHold;
+  let tips=S.data.tips.filter(t=>(hold&&hold.ids.includes(t.id))||((!cat||t.category===cat)&&(!st||(st==='draft'?!!t.draft:!t.draft))&&(!q||(t.title+' '+t.body+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q))));
+  if(hold)tips.sort((a,b)=>{const ia=hold.ids.indexOf(a.id),ib=hold.ids.indexOf(b.id);return (ia<0?1e9:ia)-(ib<0?1e9:ib)||tipTime(b)-tipTime(a)});
+  else tips.sort((a,b)=>(b.draft?1:0)-(a.draft?1:0)||tipTime(b)-tipTime(a));
   const used=id=>S.data.players.filter(p=>(p.items||[]).some(i=>i.tipId===id)).length;
   const missing=defaultTips().filter(d=>!S.data.tips.some(t=>t.defaultKey===d.key)).length;
   const drafts=S.data.tips.filter(t=>t.draft).length;
-  if(st==='draft'&&!drafts){S.q.tSt='';return View.tips()}
+  if(st==='draft'&&!drafts&&!hold){S.q.tSt='';return View.tips()}
   return topbar('攻略與注意事項',`${missing?`<button onclick="restoreDefaults()">補回預設攻略（${missing}）</button>`:''}<button onclick="S.q.sel=S.q.sel?null:new Set();render()">${sel?'結束選取':'選取多則'}</button><button class="primary" onclick="editTip()">＋ 新增</button>`)+
    `<div class="row" style="margin-bottom:8px"><input placeholder="搜尋標題、內容、標籤" value="${esc(S.q.tQ||'')}" oninput="S.q.tQ=this.value;clearTimeout(window._tq);window._tq=setTimeout(()=>{render();const i=document.querySelector('.main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)" style="min-width:240px">
     ${drafts||st?[['','全部狀態'],['draft','待確認 '+drafts],['ok','已收錄']].map(([k,l])=>`<span class="chip ${st===k?'on':''}" onclick="S.q.tSt='${k}';render()">${l}</span>`).join(''):''}</div>
@@ -750,7 +753,7 @@ View.tips=function(){
    <div class="panel">${tips.length?`<div class="row" style="justify-content:flex-end;margin:-4px 0 4px"><button class="ghost small" onclick="foldAll('tip',${JSON.stringify(tips.map(t=>t.id)).replace(/"/g,"'")})">${tips.every(t=>isOpen('tip',t.id))?'全部收起':'全部展開'}</button></div><div class="list">${tips.map(t=>{const o=!sel&&isOpen('tip',t.id);return `<div id="tip-${t.id}" class="it fold ${o?'open':''} ${sel&&sel.has(t.id)?'sel':''} ${S.q.flash===t.id?'flash':''}" onclick="${sel?`toggleSel('${t.id}')`:`foldTap(event,'tip','${t.id}')`}">
      ${sel?`<input type="checkbox" ${sel.has(t.id)?'checked':''} style="margin-top:4px">`:'<span class="chev">▸</span>'}<span class="tag pri-${t.priority}">${t.priority}</span>
      <div class="grow"><h4>${t.draft?'<span class="tag draft">待確認</span> ':''}${esc(t.title)}</h4>
-     <div class="muted small">${esc(t.category)} ${(t.tags||[]).map(g=>`<span class="tag">${esc(g)}</span>`).join('')} ${t.defaultKey?'・預設':''}${used(t.id)?`・已排進 ${used(t.id)} 位玩家`:''}${t.updatedBy?'・'+esc(who(t.updatedBy))+' 編輯':''}</div>
+     <div class="muted small">${esc(t.category)} ${(t.tags||[]).map(g=>`<span class="tag">${esc(g)}</span>`).join('')} ${t.defaultKey?'・預設':''}${!t.draft&&t.approvedAt?`・${fmtDate(t.approvedAt)} ${esc(who(t.approvedBy))} 確認`:t.draft&&t.createdAt?`・${fmtDate(t.createdAt)} 新增`:''}${used(t.id)?`・已排進 ${used(t.id)} 位玩家`:''}${t.updatedBy?'・'+esc(who(t.updatedBy))+' 編輯':''}</div>
      ${o?`<div class="body" style="margin-top:6px">${md(t.body)}</div>${t.when?`<div class="small muted" style="margin-top:4px">適用時機：${esc(t.when)}</div>`:''}${refsHtml(t.refs)}${srcHtml(t)}
      <div class="row" style="margin-top:10px">${t.draft?`<button class="primary" onclick="approveTip('${t.id}')">確認收錄</button>`:''}<button onclick="assignTip('${t.id}')">排進玩家</button><button class="ghost" onclick="editTip('${t.id}')">編輯</button><button class="ghost danger" onclick="delTip('${t.id}')">刪除</button></div>`:''}</div>
      ${!sel&&!o&&t.draft?`<button class="primary" onclick="approveTip('${t.id}')">確認收錄</button>`:''}</div>`}).join('')}</div>`
@@ -764,12 +767,13 @@ function selAll(on){if(!on){S.q.sel=new Set();return render()}const cat=S.q.tCat
 function detachFromPlayers(ids){for(const p of S.data.players){let ch=false;(p.items||[]).forEach(i=>{if(ids.has(i.tipId)){i.tipId=null;ch=true}});if(ch)touch('players',p)}}
 function delSelected(){const ids=new Set(S.q.sel);confirmBox(`刪除這 ${ids.size} 則？已排進玩家清單的內容會保留下來。預設攻略之後可以再補回。`,()=>{detachFromPlayers(ids);ids.forEach(id=>removeItem('tips',id));S.q.sel=null;toast(`已刪除 ${ids.size} 則`);render()})}
 function delTip(id){confirmBox('刪除這則？已排進玩家清單的內容會保留下來。預設攻略之後可以再補回。',()=>{detachFromPlayers(new Set([id]));removeItem('tips',id);render()})}
+function tipTime(t){return (t.draft?t.createdAt:(t.approvedAt||t.createdAt))||0}
 function approveTip(id){
-  const t=S.data.tips.find(x=>x.id===id);t.draft=false;touch('tips',t);
-  if(S.q.tSt==='draft')S.q.tSt='';           // 離開「待確認」篩選，才看得到剛收錄的這則
-  if(S.q.tCat&&S.q.tCat!==t.category)S.q.tCat='';
-  S.q.open=S.q.open||{};S.q.open['tip:'+id]=true;S.q.flash=id;toast(`已收錄到「${t.category}」分類`);render();
-  requestAnimationFrame(()=>{const el=document.getElementById('tip-'+id);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})});
+  // 先記下目前畫面上的順序，收錄後這則留在原位，換篩選或重新進頁面才重新排序
+  const key=[S.q.tCat||'',(S.q.tQ||'').toLowerCase(),S.q.tSt||''].join('|');
+  if(!S.q.tHold||S.q.tHold.key!==key)S.q.tHold={key,ids:[...document.querySelectorAll('.list .it[id^="tip-"]')].map(e=>e.id.slice(4))};
+  const t=S.data.tips.find(x=>x.id===id);t.draft=false;t.approvedAt=now();t.approvedBy=me();touch('tips',t);
+  const y=window.scrollY;S.q.flash=id;toast(`已收錄到「${t.category}」分類`);render();window.scrollTo(0,y);
   setTimeout(()=>{if(S.q.flash===id)S.q.flash=null},2600);
 }
 function editTip(id){
