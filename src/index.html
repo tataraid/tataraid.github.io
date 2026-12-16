@@ -1052,11 +1052,14 @@ View.refs=function(){
   if(!S.game)return topbar('陣容參考')+'<div class="panel empty">遊戲資料載入中…</div>';
   const m=S.sub.refs||'main';const F=S.game.formations;let body='';
   if(m==='main'){
-    const v=S.q.rStage||'';const mm=v.match(/^(\d+)\s*[-－]\s*(\d+)$/);let res=[];
-    if(mm){const ch=+mm[1],st=+mm[2];res=F.campaign.filter(f=>f.ch===ch&&f.stages[0]<=st&&st<=f.stages[1])}
+    const v=S.q.rStage||'';
+    // 支援：11（整章）、11-33（單關）、11-20~40（範圍）
+    const mm=v.match(/^(\d+)(?:\s*[-－]\s*(\d+)(?:\s*[~～至到-]\s*(\d+))?)?$/);let res=[];
+    if(mm){const ch=+mm[1];const a=mm[2]?+mm[2]:-1e9,b=mm[3]?+mm[3]:(mm[2]?+mm[2]:1e9);
+      res=F.campaign.filter(f=>f.ch===ch&&f.stages[1]>=a&&f.stages[0]<=b).sort((x,y)=>x.stages[0]-y.stages[0]||(x.alt?1:0)-(y.alt?1:0))}
     const chs=[...new Set(F.campaign.map(f=>f.ch))].sort((a,b)=>a-b);
-    body=`<div class="row" style="margin-bottom:10px"><input id="rstage" placeholder="輸入關卡，例如 36-73" value="${esc(v)}" onkeydown="if(event.key==='Enter'){S.q.rStage=this.value.trim();render()}"><button class="primary" onclick="S.q.rStage=$('#rstage').value.trim();render()">查詢</button><span class="muted small">有資料的章節：${chs[0]}～${chs[chs.length-1]}（共 ${chs.length} 章）</span></div>`+
-     (mm?(res.length?refCards(res.map(f=>({board:f.board,title:`${f.ch}-${f.stages[0]}${f.stages[1]!==f.stages[0]?'～'+f.stages[1]:''}`,sub:`來源塔塔等級 ${f.lv||'?'}${f.alt?'・替代陣容':''}`,src:f.src,mode:'main',stage:v}))):'<div class="panel empty">這關還沒有社群陣容</div>'):'');
+    body=`<div class="row" style="margin-bottom:10px"><select onchange="S.q.rStage=this.value;render()"><option value="">選章節</option>${[...new Set(F.campaign.map(f=>f.ch))].sort((a,b)=>a-b).map(c=>`<option value="${c}" ${String(c)===v?'selected':''}>第 ${c} 章（${F.campaign.filter(f=>f.ch===c).length}）</option>`).join('')}</select><input id="rstage" placeholder="11 整章／11-33 單關／11-20~40 範圍" value="${esc(v)}" onkeydown="if(event.key==='Enter'){S.q.rStage=this.value.trim();render()}"><button class="primary" onclick="S.q.rStage=$('#rstage').value.trim();render()">查詢</button><span class="muted small">有資料的章節：${chs[0]}～${chs[chs.length-1]}（共 ${chs.length} 章）</span></div>`+
+     (mm?(res.length?refCards(res.map(f=>({board:f.board,title:`${f.ch}-${f.stages[0]}${f.stages[1]!==f.stages[0]?'～'+f.stages[1]:''}`,sub:`來源塔塔等級 ${f.lv||'?'}${f.alt?'・替代陣容':''}`,src:f.src,mode:'main',stage:v}))):`<div class="panel empty">${mm&&!mm[2]?'這章':'這關'}還沒有社群陣容</div>`):'');
   }else if(m==='dojo'){
     const el=S.q.rdEl||'water',fl=+(S.q.rdFl||1);const res=F.dojo.filter(f=>f.element===el&&f.floor===fl);
     body=`<div class="row" style="margin-bottom:10px">${ELS.map(e=>`<span class="chip ${el===e.toLowerCase()?'on':''}" onclick="S.q.rdEl='${e.toLowerCase()}';render()"><span class="el el-${e}"></span>${EL_ZH[e]}</span>`).join('')}<select onchange="S.q.rdFl=this.value;render()">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${fl===n?'selected':''}>${n} 階</option>`).join('')}</select></div>`+
@@ -1070,8 +1073,11 @@ View.refs=function(){
    <p class="muted small">社群玩家在官方 Discord 分享、經 Critter Formations 整理的通關陣容；作者自行回報，非實機驗證。</p>`+body;
 };
 function refCards(list){S.q.refList=list;return `<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${list.map((r,n)=>`<div class="panel"><b>${esc(r.title)}</b><div class="muted small">${esc(r.sub)}</div>${boardHtml(r.board)}
-   <div class="row">${S.data.players.length?`<button onclick="copyRef(${n})">複製到玩家陣容</button>`:''}${r.src&&String(r.src).startsWith('http')?`<a class="small" href="${esc(r.src)}" target="_blank" rel="noopener">原始貼文</a>`:''}</div></div>`).join('')}</div>`}
-function copyRef(n){const r=S.q.refList[n];modal(`<h2>複製到玩家陣容</h2><label>玩家</label><select id="cr_p" style="width:100%">${S.data.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><div class="actions"><button onclick="closeModal()">取消</button><button class="primary" id="cr_ok">複製並編輯</button></div>`);$('#cr_ok').onclick=()=>{const pid=$('#cr_p').value;closeModal();createLineup(pid,JSON.parse(JSON.stringify(r.board)),{name:r.title,mode:r.mode,stage:r.stage,note:'參考：'+r.title+'（'+r.sub+'）'})}}
+   <div class="row"><button onclick="copyRef(${n})">複製到陣容試排</button>${r.src&&String(r.src).startsWith('http')?`<a class="small" href="${esc(r.src)}" target="_blank" rel="noopener">原始貼文</a>`:''}</div></div>`).join('')}</div>`}
+function copyRef(n){const r=S.q.refList[n];const mode=r.mode==='dojo'?'dojo':r.mode==='boss'?'boss':'main';const M=LMODE[mode];
+  const cells=newCells(mode);(r.board||[]).forEach((row,ri)=>(row||[]).forEach((id,ci)=>{if(id&&ri<M.rows&&ci<M.cols)cells[ri*M.cols+ci]=G.form[id]?id:(G.fam[id]?G.fam[id].forms.slice(-1)[0]:id)}));
+  S.q.ld={id:uid(),title:`${M.name} ${r.title}（參考）`,mode,side:'',player:'',cells,note:`從陣容參考複製：${r.title}${r.sub?'，'+r.sub:''}${r.src&&String(r.src).startsWith('http')?'\n原始貼文：'+r.src:''}`};
+  S.q.lsel=null;S.q.lpick=null;go('lineups','');toast('已複製到陣容試排，調整後記得儲存')}
 
 /* ----- 設定 ----- */
 View.settings=function(){
