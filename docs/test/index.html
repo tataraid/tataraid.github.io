@@ -150,6 +150,18 @@ body.dragging .rz{outline:1px dashed #e2c4a8;outline-offset:-4px}
 .ld .sub{font-size:10px;color:var(--sub)}
 .chip.disabled{opacity:.45}
 .warn{color:#c0661c;font-weight:600}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.rcard{cursor:pointer;padding:10px 12px;transition:border-color .15s,transform .15s}
+.rcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.rmini{display:grid;gap:2px;margin-top:6px}
+.rmini i{aspect-ratio:1;border-radius:4px;background:#fff center/88% no-repeat;border:1px solid var(--line)}
+.rmini i.e{background:#f4efe4;border-color:transparent}
+.modal-bg:has(.refpop){align-items:center}
+.modal:has(.refpop){width:min(560px,100%)}
+.refpop .board{margin:0 auto}
+.refpop .board .c{width:84px;height:84px}
+.refpop .board .c img{width:54px;height:54px}
+.refpop .board .c span{font-size:12px}
 .it.fold{cursor:pointer}
 .it .chev{color:var(--sub);flex:none;transition:.15s;margin-top:2px}
 .it.open .chev{transform:rotate(90deg)}
@@ -210,7 +222,7 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.5.3';
+const APP_VERSION='0.5.4';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -1072,8 +1084,15 @@ View.refs=function(){
   return topbar('陣容參考')+`<div class="tabs">${[['main','主線'],['dojo','道館'],['boss','首領挑戰']].map(([k,t])=>`<button class="tab ${m===k?'on':''}" onclick="go('refs','${k}')">${t}</button>`).join('')}</div>
    <p class="muted small">社群玩家在官方 Discord 分享、經 Critter Formations 整理的通關陣容；作者自行回報，非實機驗證。</p>`+body;
 };
-function refCards(list){S.q.refList=list;return `<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${list.map((r,n)=>`<div class="panel"><b>${esc(r.title)}</b><div class="muted small">${esc(r.sub)}</div>${boardHtml(r.board)}
-   <div class="row"><button onclick="copyRef(${n})">複製到陣容試排</button>${r.src&&String(r.src).startsWith('http')?`<a class="small" href="${esc(r.src)}" target="_blank" rel="noopener">原始貼文</a>`:''}</div></div>`).join('')}</div>`}
+function refCards(list){S.q.refList=list;
+  // 精簡小卡：縮圖只畫頭像，點開才看完整盤面
+  const mini=bd=>`<div class="rmini" style="grid-template-columns:repeat(${(bd&&bd[0]||[]).length},1fr)">${(bd||[]).flat().map(id=>id?`<i style="background-image:url('${G.form[id]?img(id):''}')" title="${esc(formName(id))}"></i>`:'<i class="e"></i>').join('')}</div>`;
+  return `<div class="rcards">${list.map((r,n)=>`<div class="panel rcard" onclick="refOpen(${n})"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(r.title)}</b><span class="muted small">${(r.board||[]).flat().filter(Boolean).length} 隻</span></div><div class="muted small" style="min-height:18px">${esc(r.sub)}</div>${mini(r.board)}</div>`).join('')}</div>`}
+function refOpen(n){const L=S.q.refList;const r=L[n];if(!r)return;
+  modal(`<div class="refpop"><div class="row" style="align-items:center"><button class="ghost" onclick="refOpen(${n-1})" ${n>0?'':'disabled'} title="上一組">←</button><div style="flex:1;text-align:center"><h2 style="margin:0">${esc(r.title)}</h2><div class="muted small">${esc(r.sub)}・第 ${n+1}／${L.length} 組</div></div><button class="ghost" onclick="refOpen(${n+1})" ${n<L.length-1?'':'disabled'} title="下一組">→</button></div>
+   ${boardHtml(r.board)}
+   <div class="actions">${r.src&&String(r.src).startsWith('http')?`<a class="small" style="margin-right:auto" href="${esc(r.src)}" target="_blank" rel="noopener">原始貼文</a>`:''}<button onclick="closeModal()">關閉</button><button class="primary" onclick="closeModal();copyRef(${n})">複製到陣容試排</button></div></div>`);
+  document.onkeydown=e=>{if(!$('#modal')){document.onkeydown=null;return}if(e.key==='ArrowLeft'&&n>0)refOpen(n-1);if(e.key==='ArrowRight'&&n<L.length-1)refOpen(n+1);if(e.key==='Escape')closeModal()}}
 function copyRef(n){const r=S.q.refList[n];const mode=r.mode==='dojo'?'dojo':r.mode==='boss'?'boss':'main';const M=LMODE[mode];
   const cells=newCells(mode);(r.board||[]).forEach((row,ri)=>(row||[]).forEach((id,ci)=>{if(id&&ri<M.rows&&ci<M.cols)cells[ri*M.cols+ci]=G.form[id]?id:(G.fam[id]?G.fam[id].forms.slice(-1)[0]:id)}));
   S.q.ld={id:uid(),title:`${M.name} ${r.title}（參考）`,mode,side:'',player:'',cells,note:`從陣容參考複製：${r.title}${r.sub?'，'+r.sub:''}${r.src&&String(r.src).startsWith('http')?'\n原始貼文：'+r.src:''}`};
