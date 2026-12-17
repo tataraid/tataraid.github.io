@@ -1,5 +1,37 @@
 # 資料更新紀錄
 
+##  2026-12-17T01:41:46+00:00
+
+- tatari: 260
+- families: 70
+- zobos: 66
+- campaignFormations: 1434
+- dojoFormations: 121
+- bossFormations: 16
+- chips: 49
+
+上游 planner: 沒有新提交
+
+手動（12/17）：加入 S5 平衡調整（29 增強、5 削弱，圖鑑可篩選）；記錄 12 月新塔塔 Sharpup→Scrawurst→Sketchund（資料來源尚未收錄）；強度榜仍以 LDShop 12/09 為最新，另記 gacha.gg 12/03、clashcritters T3 12/06 的 S 級。
+
+上游 formations: 沒有新提交
+
+
+##  2026-12-17T01:40:03+00:00
+
+- tatari: 260
+- families: 70
+- zobos: 66
+- campaignFormations: 1434
+- dojoFormations: 121
+- bossFormations: 16
+- chips: 49
+
+上游 planner: 沒有新提交
+
+上游 formations: 沒有新提交
+
+
 ##  2026-12-14T06:20:33+00:00
 
 - tatari: 260

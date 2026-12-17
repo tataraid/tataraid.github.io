@@ -163,6 +163,10 @@ body.dragging .rz{outline:1px dashed #e2c4a8;outline-offset:-4px}
 .refpop .board .c img{width:54px;height:54px}
 .refpop .board .c span{font-size:12px}
 #updbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#2b2620;color:#fff;padding:10px 14px 10px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;display:flex;align-items:center;gap:10px}
+.bal{position:absolute;top:4px;left:4px;font-size:10px;font-weight:700;padding:0 4px;border-radius:4px;line-height:15px;z-index:1}
+.bal-buff{background:#e3f4df;color:#2f7a22}.bal-nerf{background:#fbe3df;color:#b23a2a}
+.m{position:relative}
+.rc .bal{top:auto;bottom:22px;left:2px}
 .it.fold{cursor:pointer}
 .it .chev{color:var(--sub);flex:none;transition:.15s;margin-top:2px}
 .it.open .chev{transform:rotate(90deg)}
@@ -293,9 +297,10 @@ async function loadGame(){
 }
 function setGame(db){
   S.game=db;try{localStorage.setItem('tataSquad.gameCache',JSON.stringify(db))}catch(e){}
-  G.form={};G.fam={};G.zobo={};G.tier={};
+  G.form={};G.fam={};G.zobo={};G.tier={};G.bal={};
   db.tatari.forEach(t=>G.form[t.id]=t);db.families.forEach(f=>G.fam[f.id]=f);db.zobos.forEach(z=>G.zobo[z.id]=z);
   const tl=db.knowledge.tierListTW||{};for(const k of ['T0','T1','T2','T3'])(tl[k]||[]).forEach(id=>G.tier[id]=k);
+  const bs=db.knowledge.balanceS5;if(bs){(bs.buff||[]).forEach(id=>G.bal[id]={k:'buff',note:bs.notes[id]||'',watch:(bs.watch||[]).includes(id)});(bs.nerf||[]).forEach(id=>G.bal[id]={k:'nerf',note:bs.notes[id]||''})}
 }
 const formName=id=>{const t=G.form[id];return t?(t.zh||t.en):id};
 const famOf=id=>G.form[id]?G.form[id].family:id;
@@ -459,7 +464,8 @@ function pickTatari(title,cb,opts={}){
 }
 function pickList(){document.querySelectorAll('#modal .chip[data-el]').forEach(c=>c.classList.toggle('on',c.dataset.el===S.q.pkEl));$('#pkl').innerHTML=searchForms(S.q.pk,S.q.pkEl).slice(0,300).map(t=>monCard(t,`pickDone('${t.id}')`)).join('')||'<div class="empty">找不到符合的塔塔</div>'}
 function pickDone(id){const c=pickCb;closeModal();c&&c(id)}
-function monCard(t,onclick,extra=''){return `<div class="m" onclick="${onclick}">${G.tier[t.family]&&t.tier===1?`<span class="badge">${G.tier[t.family]}</span>`:''}<img loading="lazy" src="${img(t.id)}" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span> ${esc(t.zh||t.en)}</div><div class="en">${esc(t.en)} · T${t.tier}</div>${extra}</div>`}
+const balTag=fid=>{const b=G.bal[fid];return b?`<span class="bal bal-${b.k}" title="S5 ${b.k==='buff'?'增強':'削弱'}：${esc(b.note)}">${b.k==='buff'?(b.watch?'S5↑★':'S5↑'):'S5↓'}</span>`:''};
+function monCard(t,onclick,extra=''){return `<div class="m" onclick="${onclick}">${G.tier[t.family]&&t.tier===1?`<span class="badge">${G.tier[t.family]}</span>`:''}${balTag(t.family)}<img loading="lazy" src="${img(t.id)}" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span> ${esc(t.zh||t.en)}</div><div class="en">${esc(t.en)} · T${t.tier}</div>${extra}</div>`}
 
 /* ---------------- 盤面 ---------------- */
 function boardHtml(board,opts={}){
@@ -622,7 +628,7 @@ function needHtml(p,fid){
    ${n.unlock?`<div class="muted small">解鎖：${esc(n.unlock)}</div>`:''}
    ${n.tasks.length?`<ol>${n.tasks.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div>${esc(n.note||n.text||'')}</div>`}
    ${n.tasks.length&&n.note?`<div class="muted small">${esc(n.note)}</div>`:''}
-   ${r&&r.note?`<div class="muted small">備註：${esc(r.note)}</div>`:''}</div>`;
+   ${G.bal[fid]?`<div class="small" style="margin-top:4px"><b>S5 ${G.bal[fid].k==='buff'?'增強':'削弱'}</b>：${esc(G.bal[fid].note)}</div>`:''}${r&&r.note?`<div class="muted small">備註：${esc(r.note)}</div>`:''}</div>`;
 }
 function rchip(p,fid,src,idx){
   const t=famForm(p,fid);if(!t)return'';const own=!!p.roster[fid];const s=S.q.rsel;
@@ -630,7 +636,7 @@ function rchip(p,fid,src,idx){
   const n=src==='queue'?needInfo(p,fid):null;
   return `<div class="rc ${on?'on':''} ${own?'':'notown'}" draggable="true" data-fid="${fid}" data-src="${src}" data-idx="${idx}" ondragstart="rDrag(event)" ondragend="rDragEnd()" onclick="rTap(event,'${p.id}')" ondblclick="${own?`editRoster('${p.id}','${fid}')`:''}">
    ${src==='queue'?`<span class="qn">${idx+1}</span>`:''}${src==='roster'?`<span class="fav ${p.roster[fid].fav?'on':''}" title="${p.roster[fid].fav?'取消最愛':'加入最愛（排到最前面）'}" onclick="event.stopPropagation();toggleFav('${p.id}','${fid}')">${p.roster[fid].fav?'★':'☆'}</span>`:(p.roster[fid]&&p.roster[fid].fav?'<span class="favmini">★</span>':'')}<span class="rx ${src==='roster'?'left':''}" title="${src==='roster'?'移除這隻塔塔':'從這區移除'}" onclick="event.stopPropagation();${src==='roster'?`delRoster('${p.id}','${fid}')`:`rRemove('${p.id}','${src}',${idx})`}">✕</span>
-   <img src="${img(t.id)}" draggable="false" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div>
+   ${balTag(fid)}<img src="${img(t.id)}" draggable="false" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div>
    <div class="sub">${own?'T'+t.tier:'未持有'}${p.roster[fid]&&p.roster[fid].glitter?' ✨':''}${n&&n.to?`→T${n.to.tier}`:''}</div></div>`;
 }
 const zoneAttr=(pid,z)=>`data-zone="${z}" ondragover="rOver(event,this)" ondragleave="this.classList.remove('over')" ondrop="rDrop(event,'${pid}','${z}')"`;
@@ -913,17 +919,18 @@ View.dex=function(){
 const DexTab={};
 DexTab.tatari=function(){
   const el=S.q.dEl||'',role=S.q.dRole||'',tl=S.q.dTl||'',q=(S.q.dQ||'').toLowerCase();
-  const fams=S.game.families.filter(f=>(!el||f.element===el)&&(!tl||G.tier[f.id]===tl)&&(!role||G.form[f.forms[0]]?.role===role)&&(!q||f.forms.some(id=>{const t=G.form[id];return [t.zh,t.zhAlias,t.en].some(x=>x&&x.toLowerCase().includes(q))})));
+  const fams=S.game.families.filter(f=>(!S.q.dBal||(G.bal[f.id]&&G.bal[f.id].k===S.q.dBal))&&(!el||f.element===el)&&(!tl||G.tier[f.id]===tl)&&(!role||G.form[f.forms[0]]?.role===role)&&(!q||f.forms.some(id=>{const t=G.form[id];return [t.zh,t.zhAlias,t.en].some(x=>x&&x.toLowerCase().includes(q))})));
   return `<div class="row" style="margin-bottom:8px"><input placeholder="搜尋中英文名稱（任一進化型態）" value="${esc(S.q.dQ||'')}" oninput="S.q.dQ=this.value;clearTimeout(window._dq);window._dq=setTimeout(()=>{render();const i=document.querySelector('.main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)" style="min-width:240px">
     <span class="chip ${!el?'on':''}" onclick="S.q.dEl='';render()">全部屬性</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.dEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]}</span>`).join('')}</div>
    <div class="row" style="margin-bottom:12px"><span class="chip ${!role?'on':''}" onclick="S.q.dRole='';render()">全部定位</span>${Object.entries(ROLE_ZH).map(([k,t])=>`<span class="chip ${role===k?'on':''}" onclick="S.q.dRole='${k}';render()">${t}</span>`).join('')}
-    <span style="width:12px"></span><span class="chip ${!tl?'on':''}" onclick="S.q.dTl='';render()">全部強度</span>${['T0','T1','T2','T3'].map(k=>`<span class="chip ${tl===k?'on':''}" onclick="S.q.dTl='${k}';render()">${k}</span>`).join('')}</div>
-   <div class="muted small" style="margin-bottom:8px">${fams.length} 條進化線・強度標記來源：${esc(S.game.knowledge.tierListTW._source)}</div>
+    <span style="width:12px"></span><span class="chip ${!tl?'on':''}" onclick="S.q.dTl='';render()">全部強度</span>${['T0','T1','T2','T3'].map(k=>`<span class="chip ${tl===k?'on':''}" onclick="S.q.dTl='${k}';render()">${k}</span>`).join('')}<span style="width:12px"></span><span class="chip ${S.q.dBal==='buff'?'on':''}" onclick="S.q.dBal=S.q.dBal==='buff'?'':'buff';render()">S5 增強</span><span class="chip ${S.q.dBal==='nerf'?'on':''}" onclick="S.q.dBal=S.q.dBal==='nerf'?'':'nerf';render()">S5 削弱</span></div>
+   <div class="muted small" style="margin-bottom:8px">${fams.length} 條進化線・強度標記來源：${esc(S.game.knowledge.tierListTW._source)}${S.game.knowledge.balanceS5?`・S5↑／S5↓：${esc(S.game.knowledge.balanceS5._source)}（★＝影片作者看好）`:''}</div>
    <div class="mon">${fams.map(f=>monCard(G.form[f.forms[0]],`showFamily('${f.id}')`,`<div class="small muted">${f.maxTier} 階・${ROLE_ZH[G.form[f.forms[0]].role]||''}</div>`)).join('')}</div>`;
 };
 function showFamily(fid){
   const f=G.fam[fid];if(!f)return;const tips=S.data.tips.filter(t=>(t.refs||[]).some(r=>famOf(r)===fid));const lv={level3:'Lv3',level5:'Lv5',level7:'Lv7'};
-  modal(`<div class="row"><h2 style="flex:1"><span class="el el-${f.element}"></span> ${esc(f.zh||f.en)} 進化線 <span class="muted small">${esc(f.en)}・${EL_ZH[f.element]}・${f.rarity==='Common'?'普通（藍，最高 T2）':'稀有'}${G.tier[fid]?'・強度 '+G.tier[fid]:''}</span></h2><button class="ghost" onclick="closeModal()">✕</button></div>
+  const bnote=G.bal[fid]?`<div class="need" style="margin:0 0 10px"><b>S5 ${G.bal[fid].k==='buff'?'增強':'削弱'}</b>：${esc(G.bal[fid].note)}</div>`:'';
+  modal(`<div class="row"><h2 style="flex:1"><span class="el el-${f.element}"></span> ${esc(f.zh||f.en)} 進化線 <span class="muted small">${esc(f.en)}・${EL_ZH[f.element]}・${f.rarity==='Common'?'普通（藍，最高 T2）':'稀有'}${G.tier[fid]?'・強度 '+G.tier[fid]:''}</span></h2><button class="ghost" onclick="closeModal()">✕</button></div>${bnote}
    ${f.forms.map(id=>{const t=G.form[id];return `<div class="row" style="align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><img src="${img(id)}" style="width:64px;height:64px" onerror="this.style.visibility='hidden'">
      <div style="flex:1;min-width:0"><b>T${t.tier} ${esc(t.zh||t.en)}</b>${t.zhAlias?` <span class="muted small">（又名 ${esc(t.zhAlias)}）</span>`:''} <span class="muted small">${esc(t.en)}・${ROLE_ZH[t.role]}・${esc(t.color||'')}</span>
      <div class="body"><b>${esc(t.skill.name)}</b>：${esc(t.skill.text)}</div>

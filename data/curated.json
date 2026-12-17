@@ -747,5 +747,129 @@
     }
   ],
   "_defaultTipsNote": "預設攻略：工具「注意事項」頁的「補回預設攻略」會列出還沒加入的項目（依 key 判斷）。修改內容請改這裡，再重建資料庫。",
-  "evoTrialsSource": "clashofcritters.wiki.gg 各塔塔頁面「Evolution Trial」段落（2026-12-14 抓取）"
+  "evoTrialsSource": "clashofcritters.wiki.gg 各塔塔頁面「Evolution Trial」段落（2026-12-14 抓取）",
+  "balanceS5": {
+    "_source": "【微笑】S5臭潮強度大洗牌！30多隻塔塔平衡調整全面解析（2026-12-17 先行服資訊整理，以遊戲內公告為準）",
+    "nerf": [
+      "manteeny",
+      "dewgrub",
+      "flameow",
+      "poakie",
+      "dolphie"
+    ],
+    "buff": [
+      "popa",
+      "blueflick",
+      "tindercub",
+      "kittazap",
+      "lollama",
+      "wattail",
+      "waddledo",
+      "sackling",
+      "zappur",
+      "goonbug",
+      "voltkit",
+      "pandaroo",
+      "sparkeet",
+      "souphog",
+      "shardsnail",
+      "lullelly",
+      "cactobud",
+      "fumekit",
+      "dumbopus",
+      "drilleroo",
+      "blowfin",
+      "hootlet",
+      "momopo",
+      "snowcub",
+      "budboo",
+      "ringtail",
+      "cavyzap",
+      "roost",
+      "bonobean"
+    ],
+    "watch": [
+      "blueflick",
+      "tindercub",
+      "kittazap",
+      "lollama",
+      "wattail"
+    ],
+    "notes": {
+      "manteeny": "傷害降低、治療係數提高，更適合當前排，仍可用",
+      "dewgrub": "傷害降低、輔助增強，總輸出約少 15%，仍是必帶",
+      "flameow": "自身傷害降低，增益效果不變，影響不大",
+      "poakie": "進階 2 持續時間 4→2 秒，控場與傷害都變差，可能被擠出前排",
+      "dolphie": "生命加成 4%→8%，但 5 級異常傷害每層 4%→3%，實際偏削弱",
+      "popa": "（列在調整但其實增強）治療、召喚物繼承、大招增傷 70%→80%，持續 21 秒、冷卻縮短",
+      "blueflick": "5 級技能傷害約 +20%、機率提高，推關很有幫助",
+      "tindercub": "烈焰爆發傷害係數 300、7 級火焰掌 710→800，T2 就有傷害",
+      "kittazap": "能量上限 300→400、400→500，觸發率提高",
+      "lollama": "傷害係數 300→400，增傷冷卻 6→4 秒，可能是黑馬",
+      "wattail": "對我方易傷 20%→5%、治療提高、電系攻防加成 18→20",
+      "waddledo": "三個技能都增強，冰雕血量 16%→24%、持續 5→8 秒",
+      "sackling": "2 級傷害 300→400、困住機率 45%→60%，有護盾",
+      "zappur": "7 級傷害 350→400（多數人只放 1 級，影響小）",
+      "goonbug": "3、5 級增強，但前後搖仍長",
+      "voltkit": "3、5 級傷害提高",
+      "pandaroo": "7 級觸發次數與持續時間小幅提升（T4 才有感）",
+      "sparkeet": "3、5 級傷害提高，7 級增益只縮冷卻",
+      "souphog": "治療係數全面提高，對手是微光螢",
+      "shardsnail": "三個技能傷害提高、召喚水晶繼承血量提高",
+      "lullelly": "3、5 級傷害小幅提高",
+      "cactobud": "傷害小幅提高",
+      "fumekit": "傷害與臭氣攻防加成持續時間提高",
+      "dumbopus": "傷害小幅提高",
+      "drilleroo": "傷害係數、機率、護盾提高，但射程短",
+      "blowfin": "再次增強，但競爭對手強",
+      "hootlet": "只加傷害，需 T4 吃滿",
+      "momopo": "有增強（作者不看好）",
+      "snowcub": "只加自身傷害，7 級可樂防禦加成沒變",
+      "budboo": "好幾季來首次增強：傷害係數 60→70",
+      "ringtail": "荊棘增傷持續 +5 秒、進階 1 反擊增攻 8→10 秒",
+      "cavyzap": "傷害小幅提高",
+      "roost": "5、7 級增強，7 級觸發間隔少 2 秒（「火雞」推測為此線）",
+      "bonobean": "三個技能傷害提高、召喚香蕉防禦與血量提高，但會換位打亂節奏"
+    },
+    "unknown": "「熱芯腸」也有增強（7 級變身繼承 100%、最長 40 秒、可驅散首領特性），但資料庫還沒有這隻"
+  },
+  "newTatari": [
+    {
+      "line": "Sharpup → Scrawurst → Sketchund",
+      "element": "Rock",
+      "role": "DPS",
+      "note": "12 月新塔塔（PocketGamer 12/3 列為 A、clashcritters 12/6 T3 列為 B）；中文名、T4、進化條件、圖片尚未有資料來源收錄",
+      "source": "clashofcritters.wiki.gg Tatari 頁"
+    }
+  ],
+  "tierListOthers": [
+    {
+      "_source": "gacha.gg Clash of Critters tier list（2026-12-03）",
+      "S": [
+        "cheerling",
+        "dewgrub",
+        "frugling",
+        "hootlet",
+        "manteeny",
+        "punchimp",
+        "voltfawn",
+        "maskfry"
+      ]
+    },
+    {
+      "_source": "clashcritters.com T3 tier list（2026-12-06）",
+      "S": [
+        "hyphoria",
+        "charflutter",
+        "tideon",
+        "waveflutter",
+        "serrabloom",
+        "blitzmane",
+        "cheerspring",
+        "dreadclaw",
+        "rockzilla",
+        "rockong"
+      ]
+    }
+  ]
 }
