@@ -90,6 +90,7 @@ def tr_sentence(s):
       # 處理 (x2000 boards)/(boards x2000) 兩種位置：把成對的 None 合併
       if '{1}' in out and len(g)==4:g=[g[0] or g[1],g[2] or g[3]]
       if 'Treasure' in rx and len(g)==3:g=[g[0],g[1] or g[2]]
+      if 'shield' in rx and len(g)==2:g=[g[0] or g[1]]
       return re.sub(r'\{(\w+)\}',rep,out)
   return None
 out={};bad=[]
