@@ -18,7 +18,7 @@
 ## Firestore
 
 - 規則檔 `firebase/firestore.rules`；修改後要到 Firebase 主控台 Firestore → 規則 貼上並發布（可用 Chrome：CodeMirror 6 用 `document.querySelector('.cm-content').cmView.view.dispatch(...)` 換內容）。
-- 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`、`lineups`（陣容試排），測試服加 `test_` 前綴。
+- 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`（含追蹤頻道 id='channels'）、`lineups`（陣容試排），測試服加 `test_` 前綴。
 
 ## 「塔塔有更新，幫我抓」
 
@@ -29,16 +29,26 @@
 
 ## 「整理影片」
 
-1. 用使用者的 Chrome 開工具（正式服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `S.data.videos.filter(v=>v.status!=='done')`。
-2. 逐支在新分頁開 YouTube。實測可行的取字幕方法（2026-12-11 驗證）：
-   - 中文影片常只有「英文（自動產生）」字幕，內容其實是中文語音的英譯，可用；直接 fetch 字幕檔會回空（被擋），轉錄稿按鈕也常不存在。
-   - 用 javascript_tool：在 `#movie_player` 掛 MutationObserver 收集 `.ytp-caption-segment` 文字與 `video.currentTime`，影片靜音、`playbackRate=4` 播放；`timeupdate` 時在結尾前 3 秒自動 pause（避免自動播下一支）。5 分鐘影片約 75 秒跑完。
-   - 結束後去重（後一句以前一句開頭就丟掉前一句），寫進頁面上一個全螢幕 `<article>`，用 get_page_text 一次讀出。
-   - 沒有任何字幕：seek 到各時間點截圖看畫面，並在摘要註明「無字幕，依畫面整理」。
-   - 播放清單／頻道：先把影片網址全部加進清單。
-3. 字幕是英譯時，把名詞轉回台版中文（塔塔用資料庫中文名，活動與道具名照遊戲內用語，不確定就在文末註明）；摘要用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標出時間點（例如 5:30）。
-4. 在工具頁面內新增攻略：建立 `{id:uid(),title,body,category,priority,tags,refs,video,videoTitle,draft:true,createdAt:now(),createdBy:me(),_localOnly:true}` 推進 `S.data.tips` 後呼叫 `touch('tips',t)`；把影片 `status:'done'`、`tipIds:[...]` 後 `touch('videos',v)`；最後 `render()`。
-5. 回報整理了哪些影片、各寫成哪幾則（都標「待確認」，由懂的玩家確認後收錄）。
+1. 用使用者的 Chrome 開工具（測試服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `vids().filter(v=>vStage(v)==='todo')`。
+2. 逐支在新分頁開影片取字幕。
+   - YouTube（2026-12-11 驗證）：中文影片常只有「英文（自動產生）」字幕（中文語音的英譯），可用；直接 fetch 字幕檔會回空，轉錄稿按鈕常不存在。在 `#movie_player` 掛 MutationObserver 收集 `.ytp-caption-segment` 文字與 `video.currentTime`，影片靜音、`playbackRate=4` 播放，結尾前 3 秒自動 pause。分頁要在前景。結束後去重，寫進全螢幕 `<article>` 用 get_page_text 讀。
+   - B 站（2026-12-18 驗證）：`window.__INITIAL_STATE__.videoData` 取 bvid、cid → fetch `https://api.bilibili.com/x/player/wbi/v2?bvid=..&cid=..`（credentials:'include'）→ `subtitle.subtitles[0].subtitle_url`（補 https:）→ `body[].from/content`。b23.tv 短網址會轉址。
+   - 沒有任何字幕：seek 到各時間點截圖看畫面（canvas drawImage 影片畫格可放大），註明「無字幕，依畫面整理」。
+3. 字幕是英譯或簡中時，名詞轉回台版中文（塔塔用資料庫中文名，活動與道具照遊戲內用語，不確定就在文末註明）；用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標時間點（例如 5:30）。
+4. **不要直接寫進攻略**。整理結果寫在影片上：`v.notes=[{id:uid(),title,body,category,priority,tags,refs,createdBy:me()}]`，`v.status='review'`，`touch('videos',v)`，`render()`。使用者在「影片待整理 → 整理完・待過濾」看過後按「送到攻略」才會進攻略庫（vSend）。
+5. 陣容類影片可另外在陣容試排新增陣容（說明欄寫來源網址、「社群玩家分享，非官方」、站位依影片畫面整理）。
+6. 回報整理了哪些影片、各寫成哪幾則（在「整理完・待過濾」）。
+
+## 「更新追蹤頻道」（排程平日 8:00、週六日 23:00，也可手動要求）
+
+1. 頻道清單在工具裡：`chDoc().list`（videos 集合中 id='channels' 那筆），每個 `{url,name,platform,any,since,lastSeen}`。使用者在「影片待整理 → 追蹤頻道」增刪。
+2. 讀最新影片（用 Chrome，同一個新分頁）：
+   - YouTube：開 `https://www.youtube.com/@handle/videos` 取 `meta[itemprop=identifier]` 得 channel_id，在 youtube.com 頁面內 `fetch('/feeds/videos.xml?channel_id=..')`，用正規式取 `<yt:videoId>`、`<title>`、`<published>`（DOMParser 會被 TrustedHTML 擋；WebFetch 被 robots 擋）。
+   - B 站：開 `https://space.bilibili.com/<mid>/upload/video`，等 3～4 秒，讀 `.upload-video-card`（`a[href*="/video/BV"]` 取 BV 號、`.bili-video-card__title` 取標題、副標含「x小時前／x天前／12月14日」）。
+3. 只看發布日期 ≥ 該頻道 `since` 的影片；已在 `vids()` 裡的（比對 YouTube 影片 id 或 BV 號，網址格式可能不同）跳過。
+4. 篩選：`any` 不是 true 的頻道，標題要含「塔塔冒險隊」或「塔塔冒险队」；有賽季（S5、S6…）、奪金/夺金、人機/人机 一定收；其他由 Claude 判斷是否為攻略（養成、陣容、活動、試煉、強度、平衡、通關…都算；劇情短劇、抽卡開箱、純娛樂不收）。寧可多收。
+5. 收進來的加成影片：`{id:uid(),url,title,channel:name,publishedAt,auto:true,status:'todo',createdAt:now(),createdBy:me(),_localOnly:true}` → `touch('videos',v)`；更新頻道 `lastSeen`（最新看到的影片日期）與 `chDoc().lastRun=now()`，`touch('videos',chDoc())`。
+6. 接著照「整理影片」把待整理的都整理到「整理完・待過濾」。回報新增哪些、跳過哪些（附原因）。
 
 ## 「處理推薦請求」（AI 推薦養成順序）
 

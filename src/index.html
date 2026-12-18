@@ -232,6 +232,13 @@ table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-a
   .board .c{width:48px;height:48px}.board .c img{width:32px;height:32px}
 }
 
+.vcard{margin-bottom:12px}
+.vnotes{margin-top:8px;border-top:1px solid var(--line)}
+.vcard .grow,.chpanel .grow{flex:1}
+.vnote,.chpanel .it{display:flex;gap:8px;align-items:flex-start}
+.vnote{padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}.vnote:last-child{border-bottom:0}
+.vnote .chev,.chpanel .chev{color:var(--sub);flex:none;display:inline-flex;margin-top:3px;transition:transform .15s ease-out}.vnote.open .chev,.chpanel .it.open .chev{transform:rotate(90deg)}.vnote.sent{opacity:.6}
+.chpanel .chrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 /* ---- polish pass 0.8.1：安靜的外框、一個強調色、線條圖示、4px 節奏 ---- */
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 .envbar{background:#efe3c8;color:#6b5a3a;font-weight:500;font-size:12px;padding:4px 8px;border-bottom:1px solid #e2d3b0}
@@ -479,7 +486,7 @@ function render(){
   const app=$('#app');
   const bar=IS_TEST?`<div class="envbar">測試服 v${APP_VERSION}・資料與正式服分開，可以放心測試</div>`:'';
   if(S.auth!=='ok'){app.innerHTML=bar+gateHtml();return}
-  const counts={players:S.data.players.length,tips:S.data.tips.length,videos:S.data.videos.filter(v=>v.status!=='done').length};
+  const counts={players:S.data.players.length,tips:S.data.tips.length,videos:vids().filter(v=>vStage(v)!=='done').length};
   const navHtml=()=>NAV.map(([k,t])=>`<button class="nav ${S.view===k?'on':''}" onclick="go('${k}','')">${t}${counts[k]?`<span class="n">${counts[k]}</span>`:''}</button>`).join('');
   app.innerHTML=bar+`<div class="app">
     <aside class="side"><div class="brand">塔塔冒險隊<small>攻略小隊${IS_TEST?'・測試服':''}</small></div>${navHtml()}
@@ -1006,22 +1013,60 @@ function addDefaults(list){
 }
 
 /* ----- 影片待整理 ----- */
+/* 影片：待整理 → 整理完・待過濾（v.notes）→ 送到攻略；追蹤頻道存在 videos 集合裡 id='channels' 的一筆 */
+const isChDoc=v=>v.kind==='channels';
+const vids=()=>S.data.videos.filter(v=>!isChDoc(v));
+const chDoc=()=>S.data.videos.find(isChDoc);
+const vStage=v=>v.status==='done'?'done':v.status==='review'?'review':'todo';
+const VTABS=[['todo','待整理'],['review','整理完・待過濾'],['done','已處理'],['all','全部']];
 View.videos=function(){
-  const f=S.q.vF||'todo';const vs=S.data.videos.filter(v=>f==='all'||(f==='done'?v.status==='done':v.status!=='done')).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const f=S.q.vF||'todo';const all=vids();const cnt=k=>all.filter(v=>vStage(v)===k).length;
+  const vs=all.filter(v=>f==='all'||vStage(v)===f).sort((a,b)=>(b.publishedAt||b.createdAt||0)-(a.publishedAt||a.createdAt||0));
   return topbar('影片待整理',`<button class="primary" onclick="editVideo()">＋ 新增影片</button>`)+
-   `<p class="muted small">看到好的攻略影片就貼進來。跟 Claude 說「整理影片」，它會逐支看完、寫成「待確認」的攻略放進攻略庫。</p>
-   <div class="row" style="margin-bottom:10px">${[['todo','待整理'],['done','已整理'],['all','全部']].map(([k,t])=>`<span class="chip ${f===k?'on':''}" onclick="S.q.vF='${k}';render()">${t} ${k==='todo'?S.data.videos.filter(v=>v.status!=='done').length:''}</span>`).join('')}</div>
-   <div class="panel">${vs.length?`<div class="list">${vs.map(v=>`<div class="it"><div class="grow"><h4><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.url)}</a></h4>
-     <div class="muted small">${esc(who(v.createdBy))} 貼的・${fmtDate(v.createdAt)}${v.status==='done'?'・已整理':''}${v.category?'・'+esc(v.category):''}</div>${v.note?`<div class="body">${md(v.note)}</div>`:''}
-     ${v.tipIds&&v.tipIds.length?`<div class="small">整理成：${v.tipIds.map(id=>{const t=S.data.tips.find(x=>x.id===id);return t?esc(t.title):''}).filter(Boolean).join('、')}</div>`:''}</div>
-     <div class="row" style="flex-direction:column;align-items:stretch"><button class="ghost" onclick="editVideo('${v.id}')">編輯</button><button class="ghost danger" onclick="confirmBox('刪除這支影片？',()=>{removeItem('videos','${v.id}');render()})">刪除</button></div></div>`).join('')}</div>`:'<div class="empty">目前沒有影片</div>'}</div>`;
+   `<p class="muted small">貼進來的影片和追蹤頻道的新片會先放在「待整理」。Claude 整理後放到「整理完・待過濾」，你看過、刪掉不要的，再按「送到攻略」才會進攻略庫。</p>
+   ${chPanel()}
+   <div class="row" style="margin:12px 0 8px">${VTABS.map(([k,t])=>`<span class="chip ${f===k?'on':''}" onclick="S.q.vF='${k}';render()">${t}${k!=='all'&&cnt(k)?` <span class="muted">${cnt(k)}</span>`:''}</span>`).join('')}</div>
+   ${vs.length?vs.map(v=>vCard(v)).join(''):`<div class="panel empty">${f==='review'?'沒有等你過濾的整理結果':f==='todo'?'沒有待整理的影片':'目前沒有影片'}</div>`}`;
 };
+function vCard(v){const st=vStage(v);const notes=(v.notes||[]).filter(n=>n.state!=='dropped');const left=notes.filter(n=>n.state!=='sent');
+  const meta=[v.channel?esc(v.channel):esc(who(v.createdBy))+' 貼的',v.publishedAt?'發布 '+fmtDate(v.publishedAt):'加入 '+fmtDate(v.createdAt),v.auto?'自動追蹤':'',v.category?esc(v.category):''].filter(Boolean).join('・');
+  return `<div class="panel vcard"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow" style="min-width:0"><h4 style="margin:0 0 4px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.url)}</a></h4>
+    <div class="muted small">${meta}${st==='review'?`・<b style="color:var(--accent)">${left.length} 則待過濾</b>`:''}</div>${v.note?`<div class="small" style="margin-top:4px">${md(v.note)}</div>`:''}</div>
+    <div class="row" style="flex:none;gap:4px">${st==='review'&&left.length?`<button onclick="vSendAll('${v.id}')">全部送到攻略</button>`:''}<button class="ghost" onclick="editVideo('${v.id}')">編輯</button><button class="ghost danger" onclick="confirmBox('刪除這支影片和它的整理結果？',()=>{removeItem('videos','${v.id}');render()})">刪除</button></div></div>
+   ${notes.length?`<div class="vnotes">${notes.map(n=>vNote(v,n)).join('')}</div>`:''}
+   ${v.tipIds&&v.tipIds.length&&!notes.length?`<div class="small muted" style="margin-top:6px">整理成：${v.tipIds.map(id=>{const t=S.data.tips.find(x=>x.id===id);return t?esc(t.title):''}).filter(Boolean).join('、')}</div>`:''}</div>`}
+function vNote(v,n){const op=isOpen('vn',n.id);const sent=n.state==='sent';
+  return `<div class="it vnote ${op?'open':''} ${sent?'sent':''}" onclick="foldTap(event,'vn','${n.id}')"><span class="chev">${I('right')}</span><div class="grow" style="min-width:0">
+    <div class="row" style="gap:6px"><b>${esc(n.title)}</b>${n.category?`<span class="pill">${esc(n.category)}</span>`:''}${sent?'<span class="pill">已送到攻略</span>':''}</div>
+    ${op?`<div class="body">${md(n.body||'')}${(n.refs||[]).length?`<div class="small muted" style="margin-top:6px">相關塔塔：${n.refs.map(r=>esc(G.form[r]?G.form[r].zh:r)).join('、')}</div>`:''}</div>`:''}</div>
+    ${sent?'':`<div class="row" style="flex:none;gap:4px"><button class="primary" onclick="vSend('${v.id}','${n.id}')">送到攻略</button><button class="ghost" onclick="vEditNote('${v.id}','${n.id}')">編輯</button><button class="ghost danger" onclick="vDrop('${v.id}','${n.id}')" title="刪掉這則">刪掉</button></div>`}</div>`}
+function vFinish(v){const left=(v.notes||[]).filter(n=>!n.state);if(!left.length&&v.status==='review')v.status='done'}
+function vSend(vid,nid,quiet){const v=S.data.videos.find(x=>x.id===vid);const n=v&&(v.notes||[]).find(x=>x.id===nid);if(!n||n.state)return;
+  const t={id:uid(),title:n.title,body:n.body||'',category:n.category||'',priority:n.priority||'中',tags:n.tags||[],refs:n.refs||[],video:v.url,videoTitle:v.title||'',draft:false,createdAt:now(),createdBy:n.createdBy||me(),approvedAt:now(),approvedBy:me(),_localOnly:true};
+  S.data.tips.push(t);touch('tips',t);n.state='sent';n.tipId=t.id;v.tipIds=[...(v.tipIds||[]),t.id];vFinish(v);touch('videos',v);if(!quiet){toast('已送到攻略');render()}}
+function vSendAll(vid){const v=S.data.videos.find(x=>x.id===vid);(v.notes||[]).filter(n=>!n.state).forEach(n=>vSend(vid,n.id,true));toast('已全部送到攻略');render()}
+function vDrop(vid,nid){const v=S.data.videos.find(x=>x.id===vid);const n=(v.notes||[]).find(x=>x.id===nid);n.state='dropped';vFinish(v);touch('videos',v);render()}
+function vEditNote(vid,nid){const v=S.data.videos.find(x=>x.id===vid);const n=(v.notes||[]).find(x=>x.id===nid);
+  modal(`<h2>編輯整理結果</h2><div class="form"><div class="full"><label>標題</label><input id="vn_t" value="${esc(n.title)}"></div>
+   <div><label>分類</label><select id="vn_c">${S.data.cats.map(c=>`<option ${n.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+   <div class="full"><label>內容</label><textarea id="vn_b" style="min-height:260px">${esc(n.body||'')}</textarea></div></div>
+   <div class="actions"><button onclick="closeModal()">取消</button><button class="primary" onclick="(function(){const v=S.data.videos.find(x=>x.id==='${vid}');const n=v.notes.find(x=>x.id==='${nid}');n.title=$('#vn_t').value.trim()||n.title;n.category=$('#vn_c').value;n.body=$('#vn_b').value;touch('videos',v);closeModal();render()})()">儲存</button></div>`)}
+/* 追蹤頻道 */
+function chPanel(){const d=chDoc();const list=d?d.list||[]:[];const op=isOpen('ch','x');
+  return `<div class="panel chpanel"><div class="it ${op?'open':''}" style="border:0;padding:0;cursor:pointer" onclick="foldTap(event,'ch','x')"><span class="chev">${I('right')}</span><div class="grow"><b>追蹤頻道</b> <span class="muted small">${list.length} 個・排程平日 8:00、週六日 23:00 檢查新片${d&&d.lastRun?'・上次檢查 '+new Date(d.lastRun).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''}</span></div></div>
+   ${op?`<div class="body" style="margin-top:8px">${list.map((c,i)=>`<div class="chrow"><span class="pill">${c.platform==='bilibili'?'B 站':'YouTube'}</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name||c.url)}</a><span class="muted small">${c.any?'不限標題':'標題要有「塔塔冒險隊」'}${c.lastSeen?'・最後看到 '+esc(c.lastSeen):''}</span><span style="flex:1"></span><span class="rx2" onclick="chRemove(${i})" title="停止追蹤" aria-label="停止追蹤">${I('x')}</span></div>`).join('')||'<div class="muted small">還沒有追蹤頻道</div>'}
+    <div class="row" style="margin-top:8px"><input id="ch_url" placeholder="頻道網址（YouTube 或 B 站）" style="flex:2;min-width:220px"><input id="ch_name" placeholder="名稱" style="flex:1;min-width:100px"><label class="row small" style="margin:0;gap:4px"><input type="checkbox" id="ch_any">不限標題</label><button onclick="chAdd()">加入</button></div>
+    <div class="small muted" style="margin-top:8px">篩選規則：標題要有「塔塔冒險隊／塔塔冒险队」（勾「不限標題」的頻道除外）；有賽季（S5、S6…）、奪金、人機等字眼一定收，其他由 Claude 判斷是不是攻略。寧可多收，不要的在「整理完・待過濾」刪掉。</div></div>`:''}</div>`}
+function chSave(list){let d=chDoc();if(!d){d={id:'channels',kind:'channels',list:[],createdAt:now(),createdBy:me(),_localOnly:true};S.data.videos.push(d)}d.list=list;touch('videos',d);render()}
+function chAdd(){const url=$('#ch_url').value.trim();if(!url)return toast('請貼頻道網址');const d=chDoc();const list=d?[...d.list]:[];
+  if(list.some(c=>c.url===url))return toast('已經在追蹤了');list.push({id:uid(),url,name:$('#ch_name').value.trim(),platform:/bilibili/.test(url)?'bilibili':'youtube',any:$('#ch_any').checked,since:twDay()});chSave(list);toast('已加入追蹤')}
+function chRemove(i){const d=chDoc();const list=[...d.list];list.splice(i,1);chSave(list)}
 function editVideo(id){
   const v=id?S.data.videos.find(x=>x.id===id):{url:'',title:'',note:'',category:''};
   modal(`<h2>${id?'編輯影片':'新增影片'}</h2><div class="form"><div class="full"><label>影片網址（可一次貼多行，每行一支）</label><textarea id="v_url" style="min-height:70px" ${id?'':'placeholder="https://www.youtube.com/watch?v=...\nhttps://youtu.be/..."'}>${esc(v.url)}</textarea></div>
    <div><label>標題（選填）</label><input id="v_title" value="${esc(v.title||'')}"></div><div><label>預計分類（選填）</label><select id="v_cat"><option value="">（讓 Claude 判斷）</option>${S.data.cats.map(c=>`<option ${v.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
    <div class="full"><label>備註（例如：重點看 5:30 之後的淘金陣容）</label><textarea id="v_note" style="min-height:60px">${esc(v.note||'')}</textarea></div>
-   ${id?`<div><label>狀態</label><select id="v_st"><option value="todo" ${v.status!=='done'?'selected':''}>待整理</option><option value="done" ${v.status==='done'?'selected':''}>已整理</option></select></div>`:''}</div>
+   ${id?`<div><label>狀態</label><select id="v_st"><option value="todo" ${vStage(v)==='todo'?'selected':''}>待整理</option><option value="review" ${vStage(v)==='review'?'selected':''}>整理完・待過濾</option><option value="done" ${vStage(v)==='done'?'selected':''}>已處理</option></select></div>`:''}</div>
    <div class="actions"><button onclick="closeModal()">取消</button><button class="primary" onclick="saveVideo('${id||''}')">儲存</button></div>`);
 }
 function saveVideo(id){
