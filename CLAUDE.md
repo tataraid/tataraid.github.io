@@ -17,7 +17,7 @@
 
 ## Firestore
 
-- 規則檔 `firebase/firestore.rules`；修改後要到 Firebase 主控台 Firestore → 規則 貼上並發布（可用 Chrome：CodeMirror 6 用 `document.querySelector('.cm-content').cmView.view.dispatch(...)` 換內容）。
+- 規則檔 `firebase/firestore.rules`（含 requests、prefs 的版本已於 2026-12-18 17:26 發布）；修改後要到 Firebase 主控台（網址 `/project/tata-guide/firestore/databases/-default-/security/rules`，發布後約 1～2 分鐘才生效） Firestore → 規則 貼上並發布（可用 Chrome：CodeMirror 6 用 `document.querySelector('.cm-content').cmView.view.dispatch(...)` 換內容）。
 - `requests/{email}`＝加入申請（本人送出 pending，管理員在「設定 → 小隊名單」按同意後寫進 config/access 並建立或接上玩家卡；只有管理員能同意）；`prefs/{email}`＝個人主題與頁面背景（只有本人讀寫）。兩者測試服、正式服共用。申請人的暱稱與信箱是外部輸入：畫面一律 esc()，不要放進 onclick 字串（用 data-e）。
 - 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`（含追蹤頻道 id='channels'）、`lineups`（陣容試排），測試服加 `test_` 前綴。
 
