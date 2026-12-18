@@ -121,6 +121,122 @@ def stamp_added(campaign, dojo, boss, committed):
     json.dump(dict(sorted(log.items())), open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return {} if first else dict(new)
 
+def apply_tatadex(db, prev_trials):
+    """用 data/tatadex.json（tatadex.org 整理）補齊／覆蓋：中文技能、臭潮技能、食物、餵養、進化條件、新塔塔。
+    名字維持台版譯名（zh），tatadex 的國服譯名放進 zhAlias。"""
+    path = os.path.join(HERE, "tatadex.json")
+    if not os.path.exists(path):
+        return prev_trials, []
+    tdx = json.load(open(path, encoding="utf-8"))
+    T, E = tdx["tatari"], tdx.get("evolutions", {})
+    fix = lambda s: s.replace("巖", "岩").replace("慄", "栗") if isinstance(s, str) else s
+    same = {"sizribb": "sizzribb"}          # tatadex 拼法不同
+    byid = {t["id"]: t for t in db["tatari"]}
+    # 新塔塔（我們的資料來源還沒有的）
+    added = []
+    zh2slug = {}
+    for slug, d in T.items():
+        zh2slug.setdefault(fix(d.get("zhCN") or ""), slug)
+    # tatadex 沒有英文 slug 的（pet-xx-x）用中文名或「同進化線＋同階」對回我們的 id
+    name2id = {}
+    for t in db["tatari"]:
+        for n in [t.get("zh")] + (t.get("zhAlias") or "").split("、"):
+            if n:
+                name2id.setdefault(n, t["id"])
+    for slug, d in T.items():
+        if slug in byid or slug in same:
+            continue
+        hit = name2id.get(fix(d.get("zhCN") or ""))
+        if not hit:
+            fam_hit = next((byid[name2id[fix(n)]]["family"] for n in d.get("chainCN", []) if fix(n) in name2id), None)
+            if fam_hit and d.get("tier"):
+                hit = next((t["id"] for t in db["tatari"] if t["family"] == fam_hit and t["tier"] == d["tier"]), None)
+        if hit:
+            same[slug] = hit
+    for slug, d in T.items():
+        sid = same.get(slug, slug)
+        if sid in byid or not d.get("element"):
+            continue
+        chain = [same.get(zh2slug.get(fix(n)), zh2slug.get(fix(n))) for n in d.get("chainCN", [])]
+        fam = chain[0] if chain and chain[0] else sid
+        rec = {"id": sid, "zh": fix(d.get("zhCN")), "zhAlias": None, "en": d.get("en") or "", "element": d["element"],
+               "role": d.get("role"), "tier": d.get("tier") or (chain.index(sid) + 1 if sid in chain else 1),
+               "rarity": d.get("rarity") or "Rare", "color": None, "family": fam, "line": [c for c in chain if c],
+               "skill": {"name": "", "text": ""}, "skillTypes": [], "description": None, "wiki": None, "fromTatadex": True}
+        db["tatari"].append(rec); byid[sid] = rec; added.append(sid)
+    fams = {f["id"]: f for f in db["families"]}
+    for sid in added:
+        r = byid[sid]
+        f = fams.get(r["family"])
+        if not f:
+            f = {"id": r["family"], "zh": byid.get(r["family"], r)["zh"], "en": byid.get(r["family"], r)["en"], "element": r["element"],
+                 "rarity": r["rarity"], "maxTier": 0, "forms": [], "hordeSkills": {}, "fromTatadex": True}
+            fams[f["id"]] = f; db["families"].append(f)
+        if sid not in f["forms"]:
+            f["forms"].append(sid)
+    for f in db["families"]:
+        if f.get("fromTatadex"):
+            f["forms"].sort(key=lambda x: byid[x]["tier"]); f["maxTier"] = max(byid[x]["tier"] for x in f["forms"])
+            for x in f["forms"]:
+                byid[x]["line"] = f["forms"]
+    # 合併欄位
+    mismatch = []
+    for slug, d in T.items():
+        r = byid.get(same.get(slug, slug))
+        if r and d.get("tier") and r["tier"] != d["tier"]:
+            # 英文 slug 對應不同（例：rockwu／rockong），改用中文名對
+            alt = name2id.get(fix(d.get("zhCN") or ""))
+            mismatch.append("%s（tatadex T%s %s）→ %s" % (slug, d["tier"], fix(d.get("zhCN")), alt))
+            r = byid.get(alt) if alt and byid.get(alt, {}).get("tier") == d["tier"] else None
+        if not r:
+            continue
+        zcn = fix(d.get("zhCN"))
+        if zcn and zcn != r.get("zh"):
+            al = [a for a in (r.get("zhAlias") or "").split("、") if a]
+            if zcn not in al:
+                al.append(zcn)
+            r["zhAlias"] = "、".join(al)
+        if d.get("skill"):
+            r["skillZh"] = {k: fix(v) if isinstance(v, str) else [{"name": fix(e["name"]), "text": fix(e["text"])} for e in v] for k, v in d["skill"].items()}
+        if d.get("desc"):
+            r["descZh"] = fix(d["desc"])
+        if d.get("foods"):
+            r["foods"] = [fix(x) for x in d["foods"]]
+        if d.get("feeding"):
+            r["feeding"] = d["feeding"]
+        r["tdx"] = {"verified": d.get("verified"), "checked": d.get("checked"), "url": "https://tatadex.org/zh-hant/tatari/%s/" % slug}
+        f = fams.get(r["family"])
+        if f and d.get("horde") and not f.get("hordeSkillsZh"):
+            f["hordeSkillsZh"] = {lv: {"name": fix(v["name"]), "text": fix(v["text"]), "effects": [{"name": fix(e["name"]), "text": fix(e["text"])} for e in v.get("effects", [])]} for lv, v in d["horde"].items()}
+    # 進化條件：tatadex 進化線頁（有星數與核驗）> tatadex 塔塔頁「下一階段進化條件」> 舊資料
+    trials = dict(prev_trials)
+    for fid, ev in E.items():
+        f = fams.get(fid)
+        if not f:
+            continue
+        for st in ev.get("steps", []):
+            a, b = st["from"] - 1, st["to"] - 1
+            if b >= len(f["forms"]):
+                continue
+            cur = f["forms"][a]
+            trials[cur] = {"to": f["forms"][b], "unlock": ("%d 星" % st["stars"]) if st.get("stars") else (prev_trials.get(cur, {}).get("unlock") or ""),
+                           "tasks": [fix(x) for x in st["tasks"]], "verified": st.get("verified"), "source": "tatadex 進化線（核驗 %s）" % ev.get("checked", "")}
+    for slug, d in T.items():
+        r = byid.get(same.get(slug, slug))
+        if r and d.get("tier") and r["tier"] != d["tier"]:
+            alt = name2id.get(fix(d.get("zhCN") or ""))
+            r = byid.get(alt) if alt and byid.get(alt, {}).get("tier") == d["tier"] else None
+        if not r or r["id"] in trials and trials[r["id"]].get("source", "").startswith("tatadex 進化線"):
+            continue
+        line = r.get("line") or []
+        if d.get("nextTrial") and r["id"] in line and line.index(r["id"]) + 1 < len(line):
+            trials[r["id"]] = {"to": line[line.index(r["id"]) + 1], "unlock": prev_trials.get(r["id"], {}).get("unlock") or "",
+                               "tasks": [fix(x) for x in d["nextTrial"]], "verified": d.get("verified"), "source": "tatadex 塔塔頁"}
+    db["sources"]["tatadex"] = {"url": tdx["source"], "fetchedAt": tdx.get("fetchedAt"),
+                                "note": "中文技能、臭潮技能、食物、餵養、進化條件、新塔塔取自 tatadex（其資料引用 wiki.gg／Fandom CC BY-SA 與遊戲客戶端）；塔塔名字維持台版譯名"}
+    db["warnings"]["tatadexIdMismatch"] = mismatch
+    return trials, added
+
 
 def build(src, out, prev_path):
     planner, p_meta = sync_repo(src, "planner")
@@ -236,6 +352,10 @@ def build(src, out, prev_path):
         "newFormations": updates,
         "warnings": {"missingZh": missing_zh, "tierListUnknownIds": bad_tier},
     }
+    trials, added = apply_tatadex(db, db["knowledge"]["evoTrials"])
+    db["knowledge"]["evoTrials"] = trials
+    db["counts"]["tatari"], db["counts"]["families"] = len(db["tatari"]), len(db["families"])
+    db["warnings"]["tatadexAdded"] = added
     db["dataVersion"] = db["builtAt"][:10].replace("-", "") + "-" + p_meta["commit"][:7] + f_meta["commit"][:7]
     ddir = os.path.join(out, "data")
     os.makedirs(ddir, exist_ok=True)

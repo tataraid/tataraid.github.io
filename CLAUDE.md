@@ -21,12 +21,18 @@
 - `requests/{email}`＝加入申請（本人送出 pending，管理員在「設定 → 小隊名單」按同意後寫進 config/access 並建立或接上玩家卡；只有管理員能同意）；`prefs/{email}`＝個人主題與頁面背景（只有本人讀寫）。兩者測試服、正式服共用。申請人的暱稱與信箱是外部輸入：畫面一律 esc()，不要放進 onclick 字串（用 data-e）。
 - 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`（含追蹤頻道 id='channels'）、`lineups`（陣容試排），測試服加 `test_` 前綴。
 
-## 「塔塔有更新，幫我抓」
+## 資料庫每週更新（「塔塔有更新，幫我抓」也是這個流程）
 
-1. `python3 data/build_db.py`（上游 clone 到 repo 外 `../_upstream`；缺 Pillow 就 `pip install pillow --break-system-packages`）。
-2. 讀 `docs/data/changes.md`：缺中文名 → 用 Chrome 開 https://stageguidehub.com/zh-TW/ ，抓 `/assets/main-*.js`，正規式 `([\w-]+):\{name:\`([^\`]+)\`` 取 `slug=中文名`，補進 `data/zh_names.txt`（別名在 `#aliases`：`slug~別名`），再建置一次。
-3. 攻略知識類變動寫進 `data/curated.json`；進化試煉條件：wiki 各塔塔頁「Evolution Trial」英文原文存在 `data/wiki_trials_en.json`（用 Chrome 逐頁抓），`python3 data/trials_zh.py` 規則翻成 `data/evo_trials.json`（對不上的句子會印 UNMATCHED，要補規則），build_db 會放進 knowledge.evoTrials；賽季平衡調整在 `balanceS5`（buff/nerf/watch/notes，以進化線 T1 id 為鍵，圖鑑與持有塔塔會顯示 S5↑／S5↓，新賽季換成新的 key 並改 src 讀取處）；資料來源還沒收錄的新塔塔記在 `newTatari`；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
-4. 摘要給使用者確認後再 commit/push。
+資料來源以 **TataDex（https://tatadex.org/zh-hant/）** 為主：中文技能、臭潮技能、食物、餵養、進化條件（含星數與核驗）、新塔塔。
+塔塔**名字維持工具現有的台版譯名**（使用者 2026-12-18 決定）；tatadex 的國服譯名轉繁體後放進 zhAlias 當別名。
+圖片、技能數值、射程、陣容參考仍來自上游 repo（tatadex 註明遊戲圖片不另授權，不從 tatadex 抓圖）。
+
+1. 雲端工作區連不到 tatadex.org，用使用者的 Chrome：開 https://tatadex.org/zh-hant/tatari/ ，javascript_tool 貼上 `tools/tatadex_scrape.js` 全文執行（只抓公開頁，不碰 robots 禁止的 /api/；約 5 分鐘）。
+2. 輪詢 `window._tdx.done`；完成後看 `window._tdx.chunks.length` 與 `window._tdx.errors`。每段：`window._tdxShow(i)` 後在同一個 browser_batch 連呼叫 get_page_text 三次（輸出夠大才會存成檔案，不會塞進對話）。
+3. `python3 data/tatadex_import.py <各輸出檔>` → `python3 data/tatadex_parse.py` → `python3 data/build_db.py`（上游同時更新；缺套件：`pip install opencc-python-reimplemented pillow --break-system-packages`）。
+4. 檢查 `docs/data/changes.md` 與 tata_db.json 的 `warnings`：`tatadexAdded`（新塔塔，沒有圖片）、`tatadexIdMismatch`（英文 slug 對不上的，例：rockwu／rockong 在 tatadex 對調，已改用中文名對）。新塔塔若有台版名，補進 `data/zh_names.txt`。
+5. 賽季平衡（balanceS5）、強度榜（tierListTW 等）、攻略類知識仍在 `data/curated.json` 人工維護；tatadex 的強度榜頁也會抓下來（pages），有新的可參考。
+6. 資料檔 `docs/data/tata_db.json` 測試服與正式服共用，commit/push 後兩邊都會更新；回報新增／變動的塔塔與進化條件。
 
 ## 「更新陣容資料」（主線／道館／首領挑戰，排程每次檢查都做，也可手動要求）
 

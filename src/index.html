@@ -874,7 +874,7 @@ function needInfo(p,fid){
   const cur=famForm(p,fid);const t=nextForm(p,fid);const K=S.game.knowledge||{};const ev=K.evolution||{};
   if(!t)return {to:null,trial:false,tasks:[],text:'已經是最高階'};
   const e=(K.evoTrials||{})[cur.id];
-  if(e)return {to:t,trial:e.tasks.length>0,unlock:e.unlock,tasks:e.tasks,note:e.note||''};
+  if(e)return {to:t,trial:e.tasks.length>0,unlock:e.unlock,tasks:e.tasks,note:[e.note,e.source?(e.verified===false?'待核驗・':'')+e.source:''].filter(Boolean).join('；')};
   return {to:t,trial:false,tasks:[],text:(t.tier===2?ev.T2:t.tier===3?ev.T3:ev.T4)||'以遊戲內為準'};
 }
 function needHtml(p,fid){
@@ -1319,12 +1319,14 @@ function showFamily(fid){
   modal(`<div class="row"><h2 style="flex:1"><span class="el el-${f.element}"></span> ${esc(f.zh||f.en)} 進化線 <span class="muted small">${esc(f.en)}・${EL_ZH[f.element]}・${f.rarity==='Common'?'普通（藍，最高 T2）':'稀有'}${G.tier[fid]?'・強度 '+G.tier[fid]:''}</span></h2><button class="ghost" onclick="closeModal()" aria-label="關閉">${I('x')}</button></div>${bnote}
    ${f.forms.map(id=>{const t=G.form[id];return `<div class="row" style="align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><img src="${img(id)}" style="width:64px;height:64px" onerror="this.style.visibility='hidden'">
      <div style="flex:1;min-width:0"><b>T${t.tier} ${esc(t.zh||t.en)}</b>${t.zhAlias?` <span class="muted small">（又名 ${esc(t.zhAlias)}）</span>`:''} <span class="muted small">${esc(t.en)}・${ROLE_ZH[t.role]}・${esc(t.color||'')}</span>
-     <div class="body"><b>${esc(t.skill.name)}</b>：${esc(t.skill.text)}</div>
+     ${t.skillZh?`<div class="body"><b>${esc(t.skillZh.name)}</b>：${esc(t.skillZh.text)}${(t.skillZh.effects||[]).length?`<div class="muted small">${t.skillZh.effects.map(e=>esc(e.name+'：'+e.text)).join('<br>')}</div>`:''}</div>`:`<div class="body"><b>${esc(t.skill.name)}</b>：${esc(t.skill.text)}</div>`}
+     ${t.foods?`<div class="small muted">可餵食物：${t.foods.map(esc).join('、')}</div>`:''}
+     ${t.skillZh&&t.skill.name?`<details class="small"><summary class="muted">英文原文</summary>${esc(t.skill.name)}：${esc(t.skill.text)}</details>`:''}
      ${t.skillNumbers?`<details class="small"><summary class="muted">技能數值</summary><table class="t">${t.skillNumbers.sections.map(sec=>(sec.heading?`<tr><th colspan="2">${esc(sec.heading)}${sec.text?` <span class="muted">${esc(sec.text)}</span>`:''}</th></tr>`:'')+(sec.rows||[]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')).join('')}${t.skillNumbers.arenaFactor?`<tr><td>淘金／競技場係數</td><td>${esc(t.skillNumbers.arenaFactor)}</td></tr>`:''}</table></details>`:''}</div></div>`}).join('')}
    <h3>臭潮來襲技能 <span class="muted small">（整條進化線共用）</span></h3>
-   <table class="t">${Object.entries(f.hordeSkills||{}).map(([k,v])=>`<tr><td style="width:50px"><b>${lv[k]||k}</b></td><td><b>${esc(v.name)}</b>：${esc(v.text)}${v.numbers?`<div class="muted small">${v.numbers.map(r=>esc(r[0]+' '+r[1])).join('・')}</div>`:''}</td></tr>`).join('')}</table>
+   <table class="t">${['level3','level5','level7'].filter(k=>(f.hordeSkillsZh||{})[k]||(f.hordeSkills||{})[k]).map(k=>{const z=(f.hordeSkillsZh||{})[k],v=(f.hordeSkills||{})[k]||{};return `<tr><td style="width:50px"><b>${lv[k]||k}</b></td><td><b>${esc(z?z.name:v.name)}</b>：${esc(z?z.text:v.text)}${z&&(z.effects||[]).length?`<div class="muted small">${z.effects.map(e=>esc(e.name+'：'+e.text)).join('<br>')}</div>`:''}${v.numbers?`<div class="muted small">${v.numbers.map(r=>esc(r[0]+' '+r[1])).join('・')}</div>`:''}</td></tr>`}).join('')}</table>
    ${tips.length?`<h3>相關消息</h3>${tips.map(t=>`<div><span class="tag pri-${t.priority}">${t.priority}</span> ${esc(t.title)}</div>`).join('')}`:''}
-   <p class="muted small">技能說明為英文原文（來源：Clash of Critters Wiki）。</p>
+   <p class="muted small">中文技能、食物、進化條件來源：<a href="https://tatadex.org/zh-hant/" target="_blank" rel="noopener">TataDex</a>（國服用語，名字以工具台版譯名為準）；數值為 Clash of Critters Wiki 英文資料。</p>
    <div class="actions">${S.data.players.length?`<select id="toP">${S.data.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button onclick="addFamToP('${fid}')">加入玩家持有塔塔</button>`:''}<button class="primary" onclick="closeModal()">關閉</button></div>`);
 }
 function addFamToP(fid){const p=P($('#toP').value);p.roster=p.roster||{};if(!p.roster[fid])p.roster[fid]={form:G.fam[fid].forms[0]};touch('players',p);toast('已加入 '+p.name)}
