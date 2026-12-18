@@ -258,6 +258,10 @@ zapuni=萌角獸
 zapup=電嘟狗
 zenscarab=施課郎
 zorrock=怪盜千面
+pet-74-1=熱芯腸
+pet-74-2=不尋腸
+pet-74-3=長腸探長
+pet-74-4=嗅天神犬
 #aliases
 armavolve~穿星鑽神
 capobeetle~酷甲蟲

@@ -128,6 +128,7 @@ def apply_tatadex(db, prev_trials):
     if not os.path.exists(path):
         return prev_trials, []
     tdx = json.load(open(path, encoding="utf-8"))
+    zh_tw = load_zh()[0]                    # 台版譯名（data/zh_names.txt）優先
     T, E = tdx["tatari"], tdx.get("evolutions", {})
     fix = lambda s: s.replace("巖", "岩").replace("慄", "栗") if isinstance(s, str) else s
     same = {"sizribb": "sizzribb"}          # tatadex 拼法不同
@@ -159,7 +160,8 @@ def apply_tatadex(db, prev_trials):
             continue
         chain = [same.get(zh2slug.get(fix(n)), zh2slug.get(fix(n))) for n in d.get("chainCN", [])]
         fam = chain[0] if chain and chain[0] else sid
-        rec = {"id": sid, "zh": fix(d.get("zhCN")), "zhAlias": None, "en": d.get("en") or "", "element": d["element"],
+        tw = zh_tw.get(sid)
+        rec = {"id": sid, "zh": tw or fix(d.get("zhCN")), "zhAlias": fix(d.get("zhCN")) if tw and tw != fix(d.get("zhCN")) else None, "en": d.get("en") or "", "element": d["element"],
                "role": d.get("role"), "tier": d.get("tier") or (chain.index(sid) + 1 if sid in chain else 1),
                "rarity": d.get("rarity") or "Rare", "color": None, "family": fam, "line": [c for c in chain if c],
                "skill": {"name": "", "text": ""}, "skillTypes": [], "description": None, "wiki": None, "fromTatadex": True}
