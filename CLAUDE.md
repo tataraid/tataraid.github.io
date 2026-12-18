@@ -40,6 +40,13 @@
 4. 在工具頁面內新增攻略：建立 `{id:uid(),title,body,category,priority,tags,refs,video,videoTitle,draft:true,createdAt:now(),createdBy:me(),_localOnly:true}` 推進 `S.data.tips` 後呼叫 `touch('tips',t)`；把影片 `status:'done'`、`tipIds:[...]` 後 `touch('videos',v)`；最後 `render()`。
 5. 回報整理了哪些影片、各寫成哪幾則（都標「待確認」，由懂的玩家確認後收錄）。
 
+## 「處理推薦請求」（AI 推薦養成順序）
+
+1. 用使用者的 Chrome 開測試服（或指定的服），javascript_tool 讀 `S.data.players.filter(p=>p.aiReq&&p.aiReq.status==='pending')`，每位用 `aiPack(p)` 取得打包文字（持有、試煉、準備養成、餵食、陣容、玩家等級、主線進度，以及目標與補充說明）。使用者也可能直接把「複製打包資料」的文字貼進對話。
+2. 依目標（綜合／主線／道館／奪金／臭潮／首領）推薦，參考：`knowledge` 的 tierList、balanceS5、evoTrials、陣容參考統計、已收錄攻略、陣容試排裡的社群陣容。區分玩法，不要把暫定當確定。
+3. 寫回：`p.aiRecs.push({id:uid(),title,basis,source:'Claude ' + 日期,conf:'high'|'mid'|'low',createdAt:now(),createdBy:me(),items:[{fid:T1家族id,to:目標階,reason}]})`，`p.aiReq.status='done'`，`touch('players',p)`，`render()`。items 是物件陣列（Firestore 不能巢狀陣列）。
+4. 回報每位寫了哪幾份推薦、主要依據與不確定處。
+
 ## 原則
 
 - 不要把玩家資料寫進 repo；`tata_db.json` 的 `id` 是英文 slug，不要改名。
