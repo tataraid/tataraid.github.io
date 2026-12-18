@@ -31,7 +31,9 @@
 
 1. 用使用者的 Chrome 開工具（測試服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `vids().filter(v=>vStage(v)==='todo')`。
 2. 逐支在新分頁開影片取字幕。
-   - YouTube（2026-12-11 驗證）：中文影片常只有「英文（自動產生）」字幕（中文語音的英譯），可用；直接 fetch 字幕檔會回空，轉錄稿按鈕常不存在。在 `#movie_player` 掛 MutationObserver 收集 `.ytp-caption-segment` 文字與 `video.currentTime`，影片靜音、`playbackRate=4` 播放，結尾前 3 秒自動 pause。分頁要在前景。結束後去重，寫進全螢幕 `<article>` 用 get_page_text 讀。
+   - **全程靜音**：使用者不想聽到影片聲音。開始前在 YouTube 分頁執行播放器 `mute()`（會記住設定，之後換頁也靜音），每支影片載入後立刻 `video.muted=true` 並在取完字幕後 `pause()`；全部讀完再 `unMute()` 恢復，並清掉暫存。
+   - YouTube（2026-12-18 驗證，不用播放）：直接 fetch 字幕檔會回空，要攔截播放器自己的請求。影片頁載入 3 秒後，攔截 `XMLHttpRequest`／`fetch` 中網址含 `timedtext` 的回應，再對播放器 `unloadModule('captions')`→`loadModule('captions')`→`setOption('captions','track', 中文優先的軌)`，約 1～3 秒就拿到 json3（`events[].segs[].utf8`、`tStartMs`）。一般影片的播放器是 `#movie_player`；Shorts 網址會轉到 `/shorts/`，播放器是 `#shorts-player`，方法一樣。多支影片時把結果存在 youtube.com 的 localStorage，最後一次寫進 `<article>` 用 get_page_text 讀出，讀完刪掉。
+   - 舊方法（備用）：MutationObserver 收 `.ytp-caption-segment`、`playbackRate=4` 播放，會漏句子。
    - B 站（2026-12-18 驗證）：`window.__INITIAL_STATE__.videoData` 取 bvid、cid → fetch `https://api.bilibili.com/x/player/wbi/v2?bvid=..&cid=..`（credentials:'include'）→ `subtitle.subtitles[0].subtitle_url`（補 https:）→ `body[].from/content`。b23.tv 短網址會轉址。
    - 沒有任何字幕：seek 到各時間點截圖看畫面（canvas drawImage 影片畫格可放大），註明「無字幕，依畫面整理」。
 3. 字幕是英譯或簡中時，名詞轉回台版中文（塔塔用資料庫中文名，活動與道具照遊戲內用語，不確定就在文末註明）；用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標時間點（例如 5:30）。
