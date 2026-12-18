@@ -1,5 +1,22 @@
 # 資料更新紀錄
 
+##  2026-12-18T02:55:18+00:00
+
+- tatari: 260
+- families: 70
+- zobos: 66
+- campaignFormations: 1434
+- dojoFormations: 121
+- bossFormations: 16
+- chips: 49
+
+上游 planner: 沒有新提交
+
+上游 formations: 沒有新提交
+
+手動（12/18）：補上每組陣容第一次出現的日期（回溯上游 10/25 起的紀錄）；首領挑戰補中文名「路霸」。
+
+
 ##  2026-12-18T00:48:35+00:00
 
 - tatari: 260

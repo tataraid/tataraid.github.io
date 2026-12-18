@@ -61,6 +61,67 @@ def load_zh():
     return names, aliases, zobo
 
 
+def read_formations(forms):
+    """讀上游 formations repo，回傳 (主線, 道館, 首領) 三個清單。"""
+    campaign = []
+    for f in sorted(glob.glob(os.path.join(forms, "**", "stage-*", "reviewed-formations.json"), recursive=True),
+                    key=lambda p: int(p.split("stage-")[1].split(os.sep)[0])):
+        ch = int(f.split("stage-")[1].split(os.sep)[0])
+        for r in json.load(open(f, encoding="utf-8")):
+            if not r.get("selected_for_website"):
+                continue
+            stages = r.get("website_stage_numbers") or list(range(r["stage_start"], r["stage_end"] + 1))
+            campaign.append({"ch": ch, "stages": [min(stages), max(stages)], "lv": r.get("tatari_level"),
+                             "board": r["board"], "alt": bool(r.get("alternative")),
+                             "src": r.get("source_message_url") or r.get("source_message_id")})
+    dojo = []
+    for r in json.load(open(os.path.join(forms, "dojo", "reviewed-dojo-formations.json"), encoding="utf-8")):
+        if not r.get("selected_for_website"):
+            continue
+        s = r.get("website_stage_numbers") or []
+        dojo.append({"element": r["element"], "floor": r["floor"], "stages": [min(s), max(s)] if s else None,
+                     "board": r["board"], "alt": bool(r.get("alternative")), "by": r.get("display_name"),
+                     "posted": r.get("posted_at"), "src": r.get("source_message_url")})
+    boss = []
+    for r in json.load(open(os.path.join(forms, "boss", "reviewed-boss-formations.json"), encoding="utf-8")):
+        if not r.get("selected_for_website", True):
+            continue
+        boss.append({"boss": r.get("boss"), "mode": r.get("mode"), "difficulty": r.get("difficulty"),
+                     "endlessDamage": r.get("endless_damage"), "lv": r.get("tatari_level"),
+                     "board": r["board"], "by": r.get("display_name"), "posted": r.get("posted_at"),
+                     "src": r.get("source_message_url")})
+    return campaign, dojo, boss
+
+
+def fkey(kind, f):
+    """一組陣容的識別碼：用來判斷是不是新出現的。"""
+    if kind == "main":
+        return f"main|{f['ch']}|{f['src']}|{f['stages'][0]}"
+    if kind == "dojo":
+        return f"dojo|{f['element']}|{f['floor']}|{f['src']}|{(f['stages'] or [0])[0]}"
+    return f"boss|{f['boss']}|{f['mode']}|{f['difficulty']}|{f['src']}"
+
+
+def stamp_added(campaign, dojo, boss, committed):
+    """把每組陣容第一次出現的日期記在 data/formation_dates.json，近 60 天內的寫進 added 欄（工具用來標「新」與列進最新消息）。"""
+    path = os.path.join(HERE, "formation_dates.json")
+    log = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    today = committed[:10]
+    first = not log
+    cut = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
+    new = collections.Counter()
+    for kind, lst in (("main", campaign), ("dojo", dojo), ("boss", boss)):
+        for f in lst:
+            k = fkey(kind, f)
+            if k not in log:
+                log[k] = "" if first else today
+                new[kind] += 1
+            if log[k] and log[k] >= cut:
+                f["added"] = log[k]
+    json.dump(dict(sorted(log.items())), open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return {} if first else dict(new)
+
+
 def build(src, out, prev_path):
     planner, p_meta = sync_repo(src, "planner")
     forms, f_meta = sync_repo(src, "formations")
@@ -142,36 +203,9 @@ def build(src, out, prev_path):
                           "element": zz.get("type"), "boss": True, "seasonPreview": True})
     chips = pd("chips.json")
 
-    # 社群陣容
-    def board(b):
-        return b
-    campaign = []
-    for f in sorted(glob.glob(os.path.join(forms, "stage-*", "reviewed-formations.json")),
-                    key=lambda p: int(p.split("stage-")[1].split(os.sep)[0])):
-        ch = int(f.split("stage-")[1].split(os.sep)[0])
-        for r in json.load(open(f, encoding="utf-8")):
-            if not r.get("selected_for_website"):
-                continue
-            stages = r.get("website_stage_numbers") or list(range(r["stage_start"], r["stage_end"] + 1))
-            campaign.append({"ch": ch, "stages": [min(stages), max(stages)], "lv": r.get("tatari_level"),
-                             "board": board(r["board"]), "alt": bool(r.get("alternative")),
-                             "src": r.get("source_message_url") or r.get("source_message_id")})
-    dojo = []
-    for r in json.load(open(os.path.join(forms, "dojo", "reviewed-dojo-formations.json"), encoding="utf-8")):
-        if not r.get("selected_for_website"):
-            continue
-        s = r.get("website_stage_numbers") or []
-        dojo.append({"element": r["element"], "floor": r["floor"], "stages": [min(s), max(s)] if s else None,
-                     "board": r["board"], "alt": bool(r.get("alternative")), "by": r.get("display_name"),
-                     "posted": r.get("posted_at"), "src": r.get("source_message_url")})
-    boss = []
-    for r in json.load(open(os.path.join(forms, "boss", "reviewed-boss-formations.json"), encoding="utf-8")):
-        if not r.get("selected_for_website", True):
-            continue
-        boss.append({"boss": r.get("boss"), "mode": r.get("mode"), "difficulty": r.get("difficulty"),
-                     "endlessDamage": r.get("endless_damage"), "lv": r.get("tatari_level"),
-                     "board": r["board"], "by": r.get("display_name"), "posted": r.get("posted_at"),
-                     "src": r.get("source_message_url")})
+    # 社群陣容（主線／道館／首領挑戰）＋每組第一次出現的日期
+    campaign, dojo, boss = read_formations(forms)
+    updates = stamp_added(campaign, dojo, boss, f_meta["committed"])
 
     known = {t["id"] for t in tatari}
     bad_tier = {k: [s for s in v if s not in known] for k, v in cur["tierListTW"].items() if k.startswith("T")}
@@ -199,6 +233,7 @@ def build(src, out, prev_path):
                   "chips": chips},
         "formations": {"boardNote": "board[列][欄]，第 0 列最靠近敵人；主線／首領 5×5，道館 4×3。值為塔塔 id。",
                        "campaign": campaign, "dojo": dojo, "boss": boss},
+        "newFormations": updates,
         "warnings": {"missingZh": missing_zh, "tierListUnknownIds": bad_tier},
     }
     db["dataVersion"] = db["builtAt"][:10].replace("-", "") + "-" + p_meta["commit"][:7] + f_meta["commit"][:7]
@@ -249,6 +284,9 @@ def diff(prev_path, db):
         pv = prev["counts"].get(k) if prev else None
         mark = "" if pv in (None, v) else f"（上一版 {pv}，{'+' if v - pv > 0 else ''}{v - pv}）"
         lines.append(f"- {k}: {v}{mark}")
+    nf = db.get("newFormations") or {}
+    if nf:
+        lines.append("\n## 新增陣容：" + "、".join(f"{n} {nf[k]} 組" for k, n in (("main", "主線"), ("dojo", "道館"), ("boss", "首領挑戰")) if nf.get(k)))
     if prev:
         for key, label in (("tatari", "塔塔"), ("zobos", "殭屍／首領")):
             old = {x["id"]: x for x in prev[key]}

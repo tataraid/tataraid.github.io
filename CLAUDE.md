@@ -18,6 +18,7 @@
 ## Firestore
 
 - 規則檔 `firebase/firestore.rules`；修改後要到 Firebase 主控台 Firestore → 規則 貼上並發布（可用 Chrome：CodeMirror 6 用 `document.querySelector('.cm-content').cmView.view.dispatch(...)` 換內容）。
+- `requests/{email}`＝加入申請（本人送出 pending，管理員在「設定 → 小隊名單」按同意後寫進 config/access 並建立或接上玩家卡；只有管理員能同意）；`prefs/{email}`＝個人主題與頁面背景（只有本人讀寫）。兩者測試服、正式服共用。申請人的暱稱與信箱是外部輸入：畫面一律 esc()，不要放進 onclick 字串（用 data-e）。
 - 集合：`config/access`（members、names，只有管理員可寫）、`players`、`tips`、`videos`（含追蹤頻道 id='channels'）、`lineups`（陣容試排），測試服加 `test_` 前綴。
 
 ## 「塔塔有更新，幫我抓」
@@ -26,6 +27,13 @@
 2. 讀 `docs/data/changes.md`：缺中文名 → 用 Chrome 開 https://stageguidehub.com/zh-TW/ ，抓 `/assets/main-*.js`，正規式 `([\w-]+):\{name:\`([^\`]+)\`` 取 `slug=中文名`，補進 `data/zh_names.txt`（別名在 `#aliases`：`slug~別名`），再建置一次。
 3. 攻略知識類變動寫進 `data/curated.json`；進化試煉條件：wiki 各塔塔頁「Evolution Trial」英文原文存在 `data/wiki_trials_en.json`（用 Chrome 逐頁抓），`python3 data/trials_zh.py` 規則翻成 `data/evo_trials.json`（對不上的句子會印 UNMATCHED，要補規則），build_db 會放進 knowledge.evoTrials；賽季平衡調整在 `balanceS5`（buff/nerf/watch/notes，以進化線 T1 id 為鍵，圖鑑與持有塔塔會顯示 S5↑／S5↓，新賽季換成新的 key 並改 src 讀取處）；資料來源還沒收錄的新塔塔記在 `newTatari`；預設攻略在 `defaultTips`（每則有固定 `key`，工具用它判斷「補回預設攻略」）。
 4. 摘要給使用者確認後再 commit/push。
+
+## 「更新陣容資料」（主線／道館／首領挑戰，排程每次檢查都做，也可手動要求）
+
+1. `git pull` 後執行 `python3 data/build_db.py`（上游 clone 到 `../_upstream`）。上游 formations 有新提交就會帶進新陣容；每組第一次出現的日期記在 `data/formation_dates.json`，近 60 天的寫進陣容的 `added` 欄。
+2. 看輸出的「新增陣容」。工具會自動在側欄標「新 N」（7 天內）、在「最新消息」列出「主線陣容更新：新增 N 組」（21 天內），不用另外寫攻略。
+3. 檢查：三類陣容總數沒有大減（任一類比上一版少 10% 以上就不要推，回報使用者）、沒有「缺中文名稱」警告（有就回報，資料照推）、`tata_db.json` 能正常解析。
+4. 有新增或變動才 commit＋push，只加 `data/formation_dates.json`、`docs/data/`、`docs/img/`；沒有變動就 `git checkout docs/data` 還原，不要留空的紀錄。這一步不改 src、不部署版本、不推正式服。
 
 ## 「整理影片」
 
@@ -37,9 +45,9 @@
    - B 站（2026-12-18 驗證）：`window.__INITIAL_STATE__.videoData` 取 bvid、cid → fetch `https://api.bilibili.com/x/player/wbi/v2?bvid=..&cid=..`（credentials:'include'）→ `subtitle.subtitles[0].subtitle_url`（補 https:）→ `body[].from/content`。b23.tv 短網址會轉址。
    - 沒有任何字幕：seek 到各時間點截圖看畫面（canvas drawImage 影片畫格可放大），註明「無字幕，依畫面整理」。
 3. 字幕是英譯或簡中時，名詞轉回台版中文（塔塔用資料庫中文名，活動與道具照遊戲內用語，不確定就在文末註明）；用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標時間點（例如 5:30）。
-4. **不要直接寫進攻略**。整理結果寫在影片上：`v.notes=[{id:uid(),title,body,category,priority,tags,refs,createdBy:me()}]`，`v.status='review'`，`touch('videos',v)`，`render()`。使用者在「影片待整理 → 整理完・待過濾」看過後按「送到攻略」才會進攻略庫（vSend）。
+4. **不要直接寫進最新消息（原「攻略與注意事項」，資料集合仍是 tips）**。整理結果寫在影片上：`v.notes=[{id:uid(),title,body,category,priority,tags,refs,createdBy:me()}]`，`v.status='review'`，`touch('videos',v)`，`render()`。使用者在「影片待整理 → 整理完・待過濾」看過後按「送到最新消息」才會進去（vSend）。
 5. 陣容類影片可另外在陣容試排新增陣容（說明欄寫來源網址、「社群玩家分享，非官方」、站位依影片畫面整理）。
-6. 回報整理了哪些影片、各寫成哪幾則（在「整理完・待過濾」）。
+6. 回報整理了哪些影片、各寫成哪幾則（在「待過濾」）。
 
 ## 「更新追蹤頻道」（排程平日 8:00、週六日 23:00，也可手動要求）
 
@@ -50,7 +58,7 @@
 3. 只看發布日期 ≥ 該頻道 `since` 的影片；已在 `vids()` 裡的（比對 YouTube 影片 id 或 BV 號，網址格式可能不同）跳過。
 4. 篩選：`any` 不是 true 的頻道，標題要含「塔塔冒險隊」或「塔塔冒险队」；有賽季（S5、S6…）、奪金/夺金、人機/人机 一定收；其他由 Claude 判斷是否為攻略（養成、陣容、活動、試煉、強度、平衡、通關…都算；劇情短劇、抽卡開箱、純娛樂不收）。寧可多收。
 5. 收進來的加成影片：`{id:uid(),url,title,channel:name,publishedAt,auto:true,status:'todo',createdAt:now(),createdBy:me(),_localOnly:true}` → `touch('videos',v)`；更新頻道 `lastSeen`（最新看到的影片日期）與 `chDoc().lastRun=now()`，`touch('videos',chDoc())`。
-6. 接著照「整理影片」把待整理的都整理到「整理完・待過濾」。回報新增哪些、跳過哪些（附原因）。
+6. 接著照「整理影片」把待整理的都整理到「待過濾」。回報新增哪些、跳過哪些（附原因）。
 
 ## 「處理推薦請求」（AI 推薦養成順序）
 
@@ -58,6 +66,13 @@
 2. 依目標（綜合／主線／道館／奪金／臭潮／首領）推薦，參考：`knowledge` 的 tierList、balanceS5、evoTrials、陣容參考統計、已收錄攻略、陣容試排裡的社群陣容。區分玩法，不要把暫定當確定。
 3. 寫回：`p.aiRecs.push({id:uid(),title,basis,source:'Claude ' + 日期,conf:'high'|'mid'|'low',createdAt:now(),createdBy:me(),items:[{fid:T1家族id,to:目標階,reason}]})`，`p.aiReq.status='done'`，`touch('players',p)`，`render()`。items 是物件陣列（Firestore 不能巢狀陣列）。
 4. 回報每位寫了哪幾份推薦、主要依據與不確定處。
+
+## 介面（v0.10 起）
+
+- 左側分三組：小隊（玩家、陣容試排）、攻略（最新消息、主線陣容、道館陣容、首領挑戰、影片待整理）、資料（圖鑑）。
+- 玩家列表一人一塊，T4／T3／T2 三欄等寬、每欄固定 18 格（`SLOT`），超過顯示 +N；新增塔塔不可以改變版面。
+- 顏色一律用 `:root` 變數（淺色與 `data-theme=dark` 黑金各一組），不要寫死色碼；黑金取自 ark_raid 的 arkgold。
+- 陣容參考不比對玩家持有（使用者決定：同一隻就能用，沒過是練度問題）。
 
 ## 原則
 

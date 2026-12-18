@@ -1,7 +1,7 @@
 rules_version = '2';
 // 塔塔冒險隊 攻略小隊：Firestore 權限
 // - 只有 config/access 名單上的 Gmail（或管理員）能讀寫
-// - 名單只有管理員能修改
+// - 名單只有管理員能修改；不在名單上的人登入後只能送出加入申請（requests）
 // - 正式服用 players / tips / videos / lineups，測試服用 test_ 開頭的集合
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -23,6 +23,24 @@ service cloud.firestore {
     // v0.1 舊資料：只讓管理員讀取並搬到 players 後刪除
     match /students/{id} {
       allow read, delete: if isAdmin();
+    }
+
+    // 加入申請：本人只能送出／更新自己的「待審核」申請，管理員才能改成同意或拒絕
+    match /requests/{email} {
+      allow read: if isAdmin() || (signedIn() && myEmail() == email);
+      allow create, update: if isAdmin() || (signedIn() && myEmail() == email
+        && request.resource.data.keys().hasOnly(['name', 'email', 'status', 'at'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.email == email
+        && request.resource.data.at is number
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20);
+      allow delete: if isAdmin();
+    }
+
+    // 個人外觀（主題、頁面背景）：只有本人能讀寫
+    match /prefs/{email} {
+      allow read, write: if isMember() && myEmail() == email;
     }
 
     match /{coll}/{id} {
