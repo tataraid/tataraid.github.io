@@ -1,5 +1,37 @@
 # 資料更新紀錄
 
+##  2026-12-21T14:52:16+00:00
+
+- tatari: 264
+- families: 71
+- zobos: 66
+- campaignFormations: 1887
+- dojoFormations: 121
+- bossFormations: 16
+- chips: 49
+
+上游 planner: 沒有新提交
+
+上游 formations: 沒有新提交
+
+
+##  2026-12-21T14:52:06+00:00
+
+- tatari: 264
+- families: 71
+- zobos: 66
+- campaignFormations: 1887（上一版 1434，+453）
+- dojoFormations: 121
+- bossFormations: 16
+- chips: 49
+
+## 新增陣容：主線 453 組
+
+上游 planner: 沒有新提交
+
+上游 formations: 沒有新提交
+
+
 ##  2026-12-21T01:19:08+00:00
 
 - tatari: 264

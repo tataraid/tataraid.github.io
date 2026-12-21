@@ -1465,7 +1465,7 @@ const refTitle=(k,f)=>k==='main'?`${f.ch}-${f.stages[0]}${f.stages[1]!==f.stages
   :`${bossName(f.boss)}・${f.mode==='endless'?'無盡':'難度 '+(f.difficulty??'?')}`;
 const bossName=id=>{const z=S.game.zobos.find(z=>z.bossChallenge&&z.bossChallenge[0]===id);return S.game.bossChallengeZh[id]||(z&&z.zh)||id};
 function refItem(k,f){const t=refTitle(k,f);
-  const sub=k==='main'?`塔塔等級 ${f.lv||'未填'}${f.alt?'・替代陣容':''}`:k==='dojo'?`${f.by?'作者 '+f.by:''}${f.alt?'・替代陣容':''}`:`塔塔等級 ${f.lv||'未填'}${f.endlessDamage?'・傷害 '+f.endlessDamage:''}${f.by?'・'+f.by:''}`;
+  const sub=k==='main'?`塔塔等級 ${f.lv||'未填'}${f.alt?'・替代陣容':''}${f.unreviewed?'・未審核':''}`:k==='dojo'?`${f.by?'作者 '+f.by:''}${f.alt?'・替代陣容':''}`:`塔塔等級 ${f.lv||'未填'}${f.endlessDamage?'・傷害 '+f.endlessDamage:''}${f.by?'・'+f.by:''}`;
   return {board:f.board,title:t,sub,src:f.src,mode:k,added:f.added}}
 const refNote=k=>{const d=S.game.sources&&S.game.sources.formations;return `<p class="muted small" style="margin-top:20px">社群玩家在官方 Discord 回報、經 Critter Formations 整理，非實機驗證${d&&d.committed?`・來源更新到 ${fmtMD(Date.parse(d.committed))}`:''}</p>`};
 const newSeg=k=>{const n=refList(k).filter(f=>f.added&&f.added>=dayAgo(21)).length;return n?segBtn(S.q['rNew'+k],'最近新增',`S.q.rNew${k}=!S.q.rNew${k};render()`,n):''};

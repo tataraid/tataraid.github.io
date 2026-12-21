@@ -67,12 +67,26 @@ def read_formations(forms):
     for f in sorted(glob.glob(os.path.join(forms, "**", "stage-*", "reviewed-formations.json"), recursive=True),
                     key=lambda p: int(p.split("stage-")[1].split(os.sep)[0])):
         ch = int(f.split("stage-")[1].split(os.sep)[0])
-        for r in json.load(open(f, encoding="utf-8")):
+        rows = json.load(open(f, encoding="utf-8"))
+        covered = set()
+        for r in rows:
             if not r.get("selected_for_website"):
                 continue
             stages = r.get("website_stage_numbers") or list(range(r["stage_start"], r["stage_end"] + 1))
+            covered |= set(stages)
             campaign.append({"ch": ch, "stages": [min(stages), max(stages)], "lv": r.get("tatari_level"),
                              "board": r["board"], "alt": bool(r.get("alternative")),
+                             "src": r.get("source_message_url") or r.get("source_message_id")})
+        # 上游還沒審核的玩家回報：只補「審核過的陣容沒有涵蓋到」的關卡，標 unreviewed
+        for r in rows:
+            if r.get("selected_for_website") or not r.get("board") or r.get("needs_review"):
+                continue
+            stages = [x for x in range(r["stage_start"], r["stage_end"] + 1) if x not in covered]
+            if not stages or not any(c for row in r["board"] for c in row):
+                continue
+            covered |= set(stages)
+            campaign.append({"ch": ch, "stages": [min(stages), max(stages)], "lv": r.get("tatari_level"),
+                             "board": r["board"], "alt": False, "unreviewed": True,
                              "src": r.get("source_message_url") or r.get("source_message_id")})
     dojo = []
     for r in json.load(open(os.path.join(forms, "dojo", "reviewed-dojo-formations.json"), encoding="utf-8")):
@@ -90,6 +104,7 @@ def read_formations(forms):
                      "endlessDamage": r.get("endless_damage"), "lv": r.get("tatari_level"),
                      "board": r["board"], "by": r.get("display_name"), "posted": r.get("posted_at"),
                      "src": r.get("source_message_url")})
+    campaign.sort(key=lambda f: (f["ch"], f["stages"][0], f.get("alt", False)))
     return campaign, dojo, boss
 
 
