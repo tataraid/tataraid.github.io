@@ -181,18 +181,28 @@ def apply_tatadex(db, prev_trials):
             f["forms"].sort(key=lambda x: byid[x]["tier"]); f["maxTier"] = max(byid[x]["tier"] for x in f["forms"])
             for x in f["forms"]:
                 byid[x]["line"] = f["forms"]
+    def alt_of(r, d):
+        """英文 slug 對到不同階時：先用中文名，對不到（tatadex 改譯名）就用同進化線＋同階。"""
+        alt = name2id.get(fix(d.get("zhCN") or ""))
+        if alt:
+            return alt
+        return next((t["id"] for t in db["tatari"] if t["family"] == r["family"] and t["tier"] == d["tier"]), None)
+
     # 合併欄位
     mismatch = []
+    cn2tw = {}                              # tatadex 國服譯名 → 台版譯名（進化條件文字裡的塔塔名用）
     for slug, d in T.items():
         r = byid.get(same.get(slug, slug))
         if r and d.get("tier") and r["tier"] != d["tier"]:
             # 英文 slug 對應不同（例：rockwu／rockong），改用中文名對
-            alt = name2id.get(fix(d.get("zhCN") or ""))
+            alt = alt_of(r, d)
             mismatch.append("%s（tatadex T%s %s）→ %s" % (slug, d["tier"], fix(d.get("zhCN")), alt))
             r = byid.get(alt) if alt and byid.get(alt, {}).get("tier") == d["tier"] else None
         if not r:
             continue
         zcn = fix(d.get("zhCN"))
+        if zcn and r.get("zh") and zcn != r["zh"]:
+            cn2tw[zcn] = r["zh"]
         if zcn and zcn != r.get("zh"):
             al = [a for a in (r.get("zhAlias") or "").split("、") if a]
             if zcn not in al:
@@ -211,6 +221,14 @@ def apply_tatadex(db, prev_trials):
         if f and d.get("horde") and not f.get("hordeSkillsZh"):
             f["hordeSkillsZh"] = {lv: {"name": fix(v["name"]), "text": fix(v["text"]), "effects": [{"name": fix(e["name"]), "text": fix(e["text"])} for e in v.get("effects", [])]} for lv, v in d["horde"].items()}
     # 進化條件：tatadex 進化線頁（有星數與核驗）> tatadex 塔塔頁「下一階段進化條件」> 舊資料
+    names = sorted(cn2tw, key=len, reverse=True)
+    def tw_task(x):
+        x = fix(x)
+        for i, n in enumerate(names):          # 先換成佔位字，避免台版名又被較短的國服名誤換
+            x = x.replace(n, "\0%d\0" % i)
+        for i, n in enumerate(names):
+            x = x.replace("\0%d\0" % i, cn2tw[n])
+        return x
     trials = dict(prev_trials)
     for fid, ev in E.items():
         f = fams.get(fid)
@@ -222,18 +240,18 @@ def apply_tatadex(db, prev_trials):
                 continue
             cur = f["forms"][a]
             trials[cur] = {"to": f["forms"][b], "unlock": ("%d 星" % st["stars"]) if st.get("stars") else (prev_trials.get(cur, {}).get("unlock") or ""),
-                           "tasks": [fix(x) for x in st["tasks"]], "verified": st.get("verified"), "source": "tatadex 進化線（核驗 %s）" % ev.get("checked", "")}
+                           "tasks": [tw_task(x) for x in st["tasks"]], "verified": st.get("verified"), "source": "tatadex 進化線（核驗 %s）" % ev.get("checked", "")}
     for slug, d in T.items():
         r = byid.get(same.get(slug, slug))
         if r and d.get("tier") and r["tier"] != d["tier"]:
-            alt = name2id.get(fix(d.get("zhCN") or ""))
+            alt = alt_of(r, d)
             r = byid.get(alt) if alt and byid.get(alt, {}).get("tier") == d["tier"] else None
         if not r or r["id"] in trials and trials[r["id"]].get("source", "").startswith("tatadex 進化線"):
             continue
         line = r.get("line") or []
         if d.get("nextTrial") and r["id"] in line and line.index(r["id"]) + 1 < len(line):
             trials[r["id"]] = {"to": line[line.index(r["id"]) + 1], "unlock": prev_trials.get(r["id"], {}).get("unlock") or "",
-                               "tasks": [fix(x) for x in d["nextTrial"]], "verified": d.get("verified"), "source": "tatadex 塔塔頁"}
+                               "tasks": [tw_task(x) for x in d["nextTrial"]], "verified": d.get("verified"), "source": "tatadex 塔塔頁"}
     db["sources"]["tatadex"] = {"url": tdx["source"], "fetchedAt": tdx.get("fetchedAt"),
                                 "note": "中文技能、臭潮技能、食物、餵養、進化條件、新塔塔取自 tatadex（其資料引用 wiki.gg／Fandom CC BY-SA 與遊戲客戶端）；塔塔名字維持台版譯名"}
     db["warnings"]["tatadexIdMismatch"] = mismatch

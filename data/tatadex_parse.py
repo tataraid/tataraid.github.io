@@ -11,7 +11,11 @@ from opencc import OpenCC
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "tatadex_raw")
 cc = OpenCC("s2tw")
-T = lambda s: cc.convert(s) if s else s
+T = lambda s: re.sub(r"(\d)只", r"\1隻", cc.convert(s)) if s else s   # 量詞「隻」（OpenCC 不會轉）
+# 2026-12 起 tatadex 的 /zh-hant/ 頁面改成伺服器端直接輸出繁體（標籤也變成「下一階段進化條件」「可餵食物」等），
+# 先一律轉回簡體再用原本的簡體標籤解析，輸出時再由 T() 轉成台灣繁體；舊的簡體原文轉了也不變。
+t2s = OpenCC("t2s")
+S = lambda s: t2s.convert(s) if s else s
 
 EL = {"火": "Fire", "水": "Water", "草": "Grass", "岩": "Rock", "电": "Lightning", "電": "Lightning"}
 ROLE = {"输出": "Damage", "輸出": "Damage", "坦克": "Tank", "守护": "Guardian", "守護": "Guardian",
@@ -49,8 +53,8 @@ def paras(seg):
 
 
 def parse_tatari(slug, r):
-    L = lines(r["text"])
-    m = re.match(r"(.+?)（(.*?)）", r.get("title", ""))
+    L = lines(S(r["text"]))
+    m = re.match(r"(.+?)（(.*?)）", S(r.get("title", "")))
     d = {"id": slug, "zhCN": T(m.group(1)) if m else None, "en": m.group(2) if m and m.group(2) else None}
     # 狀態行：已核验 / 待核验 · 日期或版本
     st = next((x for x in L if re.match(r"(已核|待核)", x)), "")
@@ -121,7 +125,7 @@ def parse_tatari(slug, r):
 
 
 def parse_evo(fid, r):
-    L = lines(r["text"])
+    L = lines(S(r["text"]))
     d = {"family": fid, "steps": []}
     v = next((k for k, x in enumerate(L) if x == "最後核驗" or x == "最后核验"), None)
     d["checked"] = L[v + 1] if v is not None and v + 1 < len(L) else ""
@@ -140,6 +144,13 @@ def parse_evo(fid, r):
             continue
         if x.endswith("進化至") or x.endswith("进化至"):
             cur["fromName"] = T(x[:-3]); continue
+        if x.endswith("→"):                       # 2026-12 新版：「微光萤 →」下一行是目標
+            cur["fromName"] = T(x[:-1].strip()); continue
+        if x in ("完成以下所有任务", "完成以下任意任务"):
+            continue
+        x = re.sub(r"\s*活动详情 ↗", "", x).strip()
+        if not x:
+            continue
         if x in ("已核驗", "已核验", "待核驗", "待核验"):
             cur["verified"] = x.startswith("已"); continue
         m = re.match(r"達到 (\d+) 星後解锁|达到 (\d+) 星后解锁", x)
@@ -147,7 +158,7 @@ def parse_evo(fid, r):
             cur["stars"] = int(m.group(1) or m.group(2)); continue
         if not cur["toName"] and cur["verified"] is None:
             cur["toName"] = T(x); continue
-        if x.startswith("限時活動使用活動道具數量") or x.startswith("限时活动使用活动道具数量"):
+        if x in ("限時活動使用活動道具數量", "限时活动使用活动道具数量"):   # 舊版單獨一行的標題；新版整句是任務內容
             continue
         if re.match(r"(相關|相关|继续|繼續|關聯|关联|常見|常见)", x):
             break

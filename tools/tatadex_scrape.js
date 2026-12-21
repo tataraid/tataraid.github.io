@@ -39,9 +39,10 @@
     const first = new Set();
     for (const [p, r] of Object.entries(S.tatari)) {
       const slug = p.split('/').filter(Boolean).pop();
-      const k = r.text.indexOf('进化链\n1 阶\n');   // 頁首也有「1 阶」，要從進化鏈那段找
-      if (k < 0) continue;
-      const t1 = r.text.slice(k + '进化链\n1 阶\n'.length).split('\n')[0].trim();
+      // 頁首也有「1 阶」，要從進化鏈那段找（2026-12 起繁中頁標題是「進化鏈」，簡繁都試）
+      const m = r.text.match(/(?:进化链|進化鏈)\n1 [阶階]\n([^\n]*)/);
+      if (!m) continue;
+      const t1 = m[1].trim();
       if (r.title.startsWith(t1 + '（')) first.add(slug);
     }
     const pages = [...first].map(s => '/zh-hant/evolutions/' + s + '/').concat(
