@@ -297,6 +297,7 @@ button.ghost .ic,.nav .ic{vertical-align:-3px}
 .side{color:var(--ink);padding:20px 12px;gap:2px;border-right:1px solid var(--line);overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 8px;font-size:17px;line-height:1.3;color:var(--ink)}
 .brand img{width:36px;height:36px;object-fit:contain}
+button.brand{width:100%;flex:none;border:0;background:transparent;text-align:left;border-radius:8px;cursor:pointer}button.brand:hover{color:var(--accent)}
 .brand small{color:var(--sub)}
 .navg{font-size:12px;color:var(--sub);padding:14px 12px 4px}
 .nav{align-items:center;justify-content:flex-start;gap:10px;height:36px;padding:0 12px;font-size:14px;color:var(--side-ink)}
@@ -670,7 +671,7 @@ function render(){
   const sc=['.side','.ldl','.rinfo','.mdg .mlist'].map(q=>[q,$(q)?.scrollTop||0]);const rd=$('.mdg .read');const rdKeep=rd?[rd.dataset.k||'',rd.scrollTop]:null;
   const bot=[['players','玩家','users'],['tips','消息','news'],['lineups','試排','grid'],['dex','圖鑑','paw']];
   app.innerHTML=`<div class="app">
-    <aside class="side"><div class="brand"><img src="${img('azurion')}" alt=""><span>塔塔冒險隊<small>攻略小隊${IS_TEST?'・測試服':''}</small></span></div>
+    <aside class="side"><button class="brand" title="回首頁" aria-label="塔塔冒險隊，回首頁" onclick="go('players','')"><img src="${img('azurion')}" alt=""><span>塔塔冒險隊<small>攻略小隊${IS_TEST?'・測試服':''}</small></span></button>
       ${NAV.map(([g,it])=>`<div class="navg">${g}</div>${it.map(x=>navBtn(x,c)).join('')}`).join('')}
       <div class="gap"></div>${navSettings()}
       <div class="foot"><span>${esc(who(me()))}</span><span class="ver">v${APP_VERSION}</span><span class="sync ${S.sync==='ok'?'ok':S.sync==='err'?'err':''}">${esc(S.syncMsg)}</span></div></aside>
