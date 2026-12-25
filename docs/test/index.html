@@ -453,7 +453,7 @@ select option{background:var(--panel);color:var(--ink)}
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.10.4';
+const APP_VERSION='0.10.5';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -940,7 +940,7 @@ function aiPanel(p){const pid=p.id;const req=p.aiReq&&p.aiReq.status==='pending'
   return `<div class="panel aipanel"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">AI 推薦養成順序 <span class="muted small">${p.aiRecs.length} 份・參考用，可自行增減</span></h3><span style="flex:1"></span>
     <button class="ghost" onclick="aiExport('${pid}')" title="把持有塔塔打包成文字，貼給 Claude">複製打包資料</button><button onclick="aiAsk('${pid}')">＋ 請 AI 推薦</button></div>
    ${req?`<div class="aireq small">已送出推薦請求：<b>${esc(aiGoalName(req.goal))}</b>${req.note?'・'+esc(req.note):''}（${new Date(req.at).toLocaleDateString()}），等管理員請 Claude 處理 <a onclick="aiCancel('${pid}')">取消</a></div>`:''}
-   ${p.aiRecs.length?p.aiRecs.map((r,ri)=>{const op=isOpen('ai',r.id);return `<div class="aicard ${op?'open':''}"><div class="aihead" onclick="foldTap(event,'ai','${r.id}')"><span class="caret">${I(op?'down':'right')}</span><b>${esc(r.title)}</b>
+   ${p.aiRecs.length?p.aiRecs.map((r,ri)=>[r,ri]).sort((a,b)=>(b[0].createdAt||0)-(a[0].createdAt||0)||b[1]-a[1]).map(([r,ri])=>{const op=isOpen('ai',r.id);return `<div class="aicard ${op?'open':''}"><div class="aihead" onclick="foldTap(event,'ai','${r.id}')"><span class="caret">${I(op?'down':'right')}</span><b>${esc(r.title)}</b>
       ${r.conf?`<span class="pill ${r.conf==='low'?'warnp':''}">${AI_CONF[r.conf]||esc(r.conf)}</span>`:''}<span class="muted small">${r.items.length} 隻・${esc(r.source||'')}${r.createdAt?'・'+new Date(r.createdAt).toLocaleDateString():''}</span>
       ${op?'':`<span class="aimini">${r.items.slice(0,8).map(it=>{const t=famForm(p,it.fid);return t?`<img src="${img(t.id)}" title="${esc(t.zh)}">`:''}).join('')}</span>`}</div>
      ${op?`<div class="body">${r.basis?`<div class="small muted" style="margin:4px 0 8px;white-space:pre-wrap">${esc(r.basis)}</div>`:''}

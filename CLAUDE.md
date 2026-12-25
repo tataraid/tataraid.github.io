@@ -73,6 +73,7 @@
 2. 依目標（綜合／主線／道館／奪金／臭潮／首領）推薦，參考：`knowledge` 的 tierList、balanceS5、evoTrials、陣容參考統計、已收錄攻略、陣容試排裡的社群陣容。區分玩法，不要把暫定當確定。
 3. 寫回：`p.aiRecs.push({id:uid(),title,basis,source:'Claude ' + 日期,conf:'high'|'mid'|'low',createdAt:now(),createdBy:me(),items:[{fid:T1家族id,to:目標階,reason}]})`，`p.aiReq.status='done'`，`touch('players',p)`，`render()`。items 是物件陣列（Firestore 不能巢狀陣列）。
 4. 回報每位寫了哪幾份推薦、主要依據與不確定處。
+5. 推薦區依 createdAt 倒序（新的在最上面，使用者 2026-12-25 要求）。同主題有新推薦時新增一份，不要覆蓋舊的，舊標題前加「（舊）」；刪除由使用者決定。
 
 ## 介面（v0.10 起）
 
