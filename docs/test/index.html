@@ -337,6 +337,11 @@ button.ghost .ic,.nav .ic{vertical-align:-3px}
 /* 左清單右內文 */
 .mdg{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:16px;align-items:stretch;min-height:0}
 .mdg>.mlist,.mdg>.read{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+/* 捲軸：細、暗色，滑過才稍微變亮 */
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--sub)}
+::-webkit-scrollbar-corner{background:transparent}
 .mlist{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
 .mlist .gh{font-size:13px;color:var(--sub);padding:10px 12px 4px;display:flex;gap:6px;align-items:baseline}.mlist .gh.hot{color:var(--accent)}
 .mrow{display:flex;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 12px;font-size:14px;line-height:22px;color:var(--ink);cursor:pointer;align-items:flex-start;margin:0}
@@ -448,7 +453,7 @@ select option{background:var(--panel);color:var(--ink)}
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.10.3';
+const APP_VERSION='0.10.4';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
