@@ -335,7 +335,8 @@ button.ghost .ic,.nav .ic{vertical-align:-3px}
 .t4 .slots i.f{border-color:var(--t4)}.t3 .slots i.f{border-color:var(--t3)}.t2 .slots i.f{border-color:var(--t2)}
 .slots img{width:88%;height:88%;object-fit:contain}
 /* 左清單右內文 */
-.mdg{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:16px;align-items:start}
+.mdg{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:16px;align-items:stretch;min-height:0}
+.mdg>.mlist,.mdg>.read{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .mlist{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
 .mlist .gh{font-size:13px;color:var(--sub);padding:10px 12px 4px;display:flex;gap:6px;align-items:baseline}.mlist .gh.hot{color:var(--accent)}
 .mrow{display:flex;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 12px;font-size:14px;line-height:22px;color:var(--ink);cursor:pointer;align-items:flex-start;margin:0}
@@ -407,7 +408,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 select option{background:var(--panel);color:var(--ink)}
 @media(max-width:1180px){.lgrid{grid-template-columns:1fr}.dexg{grid-template-columns:1fr}.dside{display:none}}
 @media(max-width:1000px){
-  .mdg{grid-template-columns:1fr}.mdg .read{display:none}
+  .mdg{grid-template-columns:1fr;height:auto!important}.mdg>.mlist,.mdg>.read{overflow:visible}.mdg .read{display:none}
   .mdg.open .mlist{display:none}.mdg.open .read{display:block}.read .back{display:inline-flex;margin:-8px 0 12px -8px}
   .prow{grid-template-columns:1fr;gap:16px;padding:16px}
   .prow .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.prow .who .ntag{margin:0}.prow .who .muted{margin-left:auto}
@@ -650,7 +651,7 @@ function migrateOld(){
 }
 
 /* ---------------- 版面 ---------------- */
-const NAV=[['小隊',[['players','玩家','users'],['lineups','陣容試排','grid']]],['攻略',[['tips','最新消息','news'],['rmain','主線陣容','flag'],['rdojo','道館陣容','dojo'],['rboss','首領挑戰','crown'],['videos','影片待整理','film']]],['資料',[['dex','圖鑑','paw']]]];
+const NAV=[['小隊',[['players','玩家','users'],['lineups','陣容試排','grid']]],['影片',[['tips','最新消息','news'],['videos','影片待整理','film']]],['攻略',[['rmain','主線陣容','flag'],['rdojo','道館陣容','dojo'],['rboss','首領挑戰','crown']]],['資料',[['dex','圖鑑','paw']]]];
 function go(v,sub){S.view=v;S.q.tHold=null;S.q.mOpen=false;if(sub!==undefined)S.sub[v]=sub;closeModal();render();window.scrollTo(0,0)}
 function navCounts(){const nw=k=>{const n=freshRefs(k).length;return n?`新 ${n}`:''};
   return {players:S.data.players.length,lineups:S.data.lineups.length,tips:S.data.tips.length+lineupNews().length,videos:vids().filter(v=>vStage(v)!=='done').length,rmain:nw('main'),rdojo:nw('dojo'),rboss:nw('boss')}}
@@ -661,7 +662,7 @@ function render(){
   const app=$('#app');
   if(S.auth!=='ok'){const n=$('#g_name');const keep=n&&n.value;app.innerHTML=gateHtml();const m=$('#g_name');if(m&&keep)m.value=keep;Prefs.paint();return}
   const c=navCounts();
-  const sc=['.side','.ldl','.rinfo'].map(q=>[q,$(q)?.scrollTop||0]);
+  const sc=['.side','.ldl','.rinfo','.mdg .mlist'].map(q=>[q,$(q)?.scrollTop||0]);const rd=$('.mdg .read');const rdKeep=rd?[rd.dataset.k||'',rd.scrollTop]:null;
   const bot=[['players','玩家','users'],['tips','消息','news'],['lineups','試排','grid'],['dex','圖鑑','paw']];
   app.innerHTML=`<div class="app">
     <aside class="side"><div class="brand"><img src="${img('azurion')}" alt=""><span>塔塔冒險隊<small>攻略小隊${IS_TEST?'・測試服':''}</small></span></div>
@@ -673,9 +674,14 @@ function render(){
       ${View[S.view]?View[S.view]():''}
     </main>
     <nav class="botnav">${bot.map(([k,t,ic])=>`<button class="${S.view===k?'on':''}" onclick="go('${k}','')">${I(ic)}${t}</button>`).join('')}<button class="${bot.some(b=>b[0]===S.view)?'':'on'}" onclick="moreMenu()">${I('more')}${S.reqs.length?`更多 ${S.reqs.length}`:'更多'}</button></nav></div>`;
-  sc.forEach(([q,y])=>{const e=$(q);if(e&&y)e.scrollTop=y});
+  fitMdg();sc.forEach(([q,y])=>{const e=$(q);if(e&&y)e.scrollTop=y});
+  {const r=$('.mdg .read');if(r&&rdKeep&&rdKeep[0]&&rdKeep[0]===(r.dataset.k||''))r.scrollTop=rdKeep[1]}
   Prefs.paint();
 }
+/* 左右兩欄（最新消息、影片待整理）：桌機版鎖在視窗高度內，各自在框內捲動 */
+function fitMdg(){const g=$('.mdg');if(!g)return;if(innerWidth<=1000){g.style.height='';return}
+  const top=g.getBoundingClientRect().top+scrollY;let h=Math.max(360,innerHeight-top-16);g.style.height=h+'px';
+  const over=document.documentElement.scrollHeight-innerHeight;if(over>0)g.style.height=Math.max(360,h-over)+'px'}   // 扣掉底部留白，整頁不再捲動
 function gateHtml(){
   let inner='';const trio=`<div class="trio"><img src="${img('waveflutter')}" alt=""><img src="${img('azurion')}" alt=""><img src="${img('serrabloom')}" alt=""></div>`;
   const head=(t,sub)=>`<h1>${t}</h1><p class="muted" style="margin:0 0 20px">${sub}</p>`;
@@ -1153,11 +1159,11 @@ const backBtn=()=>`<button class="ghost back" onclick="S.q.mOpen=false;render()"
 function refTiles(refs){const l=(refs||[]).filter(id=>G.form[id]);return l.length?`<div class="rtiles">${l.map(id=>`<button class="rtile" onclick="showFamily('${famOf(id)}')"><img src="${img(id)}" alt="">${esc(formName(id))}</button>`).join('')}</div>`:''}
 function tipRead(t){const used=S.data.players.filter(p=>(p.items||[]).some(i=>i.tipId===t.id)).length;
   const meta=[esc(t.category||''),'優先度 '+t.priority,t.draft?'待確認・'+fmtMD(t.createdAt)+' 新增':fmtMD(tipTime(t))+(t.approvedBy?' '+esc(who(t.approvedBy))+' 收錄':''),t.defaultKey?'預設攻略':'',used?`已排進 ${used} 位玩家`:''].filter(Boolean).join('・');
-  return `<article class="read">${backBtn()}<div class="muted small">${meta}</div><h2>${esc(t.title)}</h2>${refTiles(t.refs)||'<div style="height:16px"></div>'}<div class="body">${md(t.body)}</div>
+  return `<article class="read" data-k="${esc(t.id)}">${backBtn()}<div class="muted small">${meta}</div><h2>${esc(t.title)}</h2>${refTiles(t.refs)||'<div style="height:16px"></div>'}<div class="body">${md(t.body)}</div>
    ${t.when?`<p class="muted small" style="margin:16px 0 0">適用時機：${esc(t.when)}</p>`:''}${(t.tags||[]).length?`<div style="margin-top:12px">${t.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`:''}${srcHtml(t)}
    <div class="acts">${t.draft?`<button class="primary" onclick="approveTip('${t.id}')">確認收錄</button>`:''}<button onclick="assignTip('${t.id}')">排進玩家</button><button class="ghost" onclick="editTip('${t.id}')">編輯</button><span style="flex:1"></span><button class="ghost danger" onclick="delTip('${t.id}')">刪除</button></div></article>`}
 function updRead(u){const [view,name]=REFK[u.kind];const l=u.list.map(f=>refItem(u.kind,f));
-  return `<article class="read">${backBtn()}<div class="muted small">資料更新・${fmtMD(u.ts)}・社群玩家回報，非實機驗證</div><h2>${name}新增 ${u.list.length} 組</h2><div style="height:16px"></div>${refCards(l)}
+  return `<article class="read" data-k="${esc(u.id)}">${backBtn()}<div class="muted small">資料更新・${fmtMD(u.ts)}・社群玩家回報，非實機驗證</div><h2>${name}新增 ${u.list.length} 組</h2><div style="height:16px"></div>${refCards(l)}
    <div class="acts"><button onclick="go('${view}')">看全部${name}</button></div></article>`}
 function isOpen(k,id){return !!(S.q.open&&S.q.open[k+':'+id])}
 function foldTap(e,k,id){if(e.target.closest('button,a,select,input,textarea,.pill,.body'))return;S.q.open=S.q.open||{};S.q.open[k+':'+id]=!S.q.open[k+':'+id];render()}
@@ -1242,7 +1248,7 @@ View.videos=function(){
 };
 function vRead(v){const st=vStage(v);const notes=(v.notes||[]).filter(n=>n.state!=='dropped');const left=notes.filter(n=>n.state!=='sent');
   const meta=[v.channel?esc(v.channel):esc(who(v.createdBy))+' 貼的',(v.publishedAt?'發布 ':'加入 ')+fmtMD(v.publishedAt||v.createdAt),v.auto?'自動追蹤':'',v.category?esc(v.category):''].filter(Boolean).join('・');
-  return `<article class="read">${backBtn()}<div class="muted small">${meta}</div><h2 style="font-size:17px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.url)}</a></h2>${v.note?`<div class="small" style="margin-top:8px">${md(v.note)}</div>`:''}
+  return `<article class="read" data-k="${esc(v.id)}">${backBtn()}<div class="muted small">${meta}</div><h2 style="font-size:17px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.url)}</a></h2>${v.note?`<div class="small" style="margin-top:8px">${md(v.note)}</div>`:''}
    ${st==='todo'?'<p class="muted" style="margin:20px 0 0">還沒整理，下次排程會處理</p>':''}
    ${notes.map(n=>{const sent=n.state==='sent';return `<section class="vn"><div class="muted small">${esc(n.category||'')}${n.priority?'・優先度 '+n.priority:''}${sent?'・已送到最新消息':''}</div><h3>${esc(n.title)}</h3>${refTiles(n.refs)||'<div style="height:8px"></div>'}<div class="body">${md(n.body||'')}</div>
      ${sent?'':`<div class="row" style="margin-top:16px"><button class="primary" onclick="vSend('${v.id}','${n.id}')">送到最新消息</button><button onclick="vDrop('${v.id}','${n.id}')">不要這則</button><button class="ghost" onclick="vEditNote('${v.id}','${n.id}')">編輯</button></div>`}</section>`}).join('')}
@@ -1606,7 +1612,7 @@ const Prefs={
   clear(){this.d.bg=null;this.save();render()},
   set(m,k,v){const b=this.d.bg;if(!b)return;if(m)b[m][k]=v;else b[k]=v;this.paint();this.save()}
 };
-window.addEventListener('resize',()=>{cancelAnimationFrame(Prefs.r);Prefs.r=requestAnimationFrame(()=>Prefs.paint())});
+window.addEventListener('resize',()=>{cancelAnimationFrame(Prefs.r);Prefs.r=requestAnimationFrame(()=>{Prefs.paint();fitMdg()})});
 {let g=null;
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.bgpv');const bg=Prefs.d.bg;if(!b||!bg)return;e.preventDefault();const m=b.dataset.m,p=bg[m];const s=Math.max(b.clientWidth/bg.w,b.clientHeight/bg.h)*p.zoom;
    g={m,sx:e.clientX,sy:e.clientY,x:p.x,y:p.y,ox:b.clientWidth-bg.w*s,oy:b.clientHeight-bg.h*s}});
