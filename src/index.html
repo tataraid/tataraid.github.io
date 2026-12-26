@@ -343,6 +343,27 @@ button.brand{width:100%;flex:none;border:0;background:transparent;text-align:lef
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--sub)}
 ::-webkit-scrollbar-corner{background:transparent}
+/* 活動規劃 */
+.evcal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.evc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;font-size:12px;color:var(--sub);background:var(--panel);min-width:0}
+.evc b{font-size:14px;font-weight:500;color:var(--ink)}.evc .ic{width:20px;height:20px}.evc .hot{color:var(--accent)}
+.evc.guess{border-style:dashed}.evc.on{border:1px solid var(--accent);background:var(--raise)}.evc.on .ic{color:var(--accent)}
+.evx{gap:6px;margin-bottom:12px}.evx .chip{color:var(--ink)}.evx .chip .ic{width:16px;height:16px}
+.evtip{display:grid;gap:8px;margin-bottom:12px;line-height:1.6}
+.evi{display:inline-flex;gap:4px;align-items:center;vertical-align:-3px;font-size:12px}.evi>span{display:inline-flex;align-items:center}.evi .ic{width:16px;height:16px;color:var(--accent)}.evi .q{color:var(--sub)}.evi .q .ic{color:var(--sub)}
+.evsec{margin-bottom:12px}.evsec summary{cursor:pointer}
+.evrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.evsec summary+.evrow{margin-top:12px}
+.evpic{padding:0;border:0;background:transparent;width:48px;height:48px}.evpic img{width:48px;height:48px;object-fit:contain}
+.evm{min-width:0;display:grid;gap:4px;justify-items:start}
+.evact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.evnext{max-width:300px;text-align:right}
+.stin{margin:0;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}.stin input{width:56px;padding:4px 6px;text-align:center}
+.evst{font-size:12px;color:var(--sub);min-width:64px}.evst.ok{color:var(--accent);font-weight:500}
+.evb{display:inline-flex;gap:4px;align-items:center}
+.evc2{display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.refp{display:inline-flex;align-items:center;gap:6px;white-space:normal;padding:3px 10px}.refp img{width:22px;height:22px;object-fit:contain}
+@media(max-width:1000px){.evcal{grid-template-columns:repeat(3,minmax(0,1fr))}.evrow{grid-template-columns:48px minmax(0,1fr);align-items:start}.evact{grid-column:1/-1;justify-content:flex-start}.evnext{max-width:none;text-align:left}}
+@media(max-width:480px){.evcal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mlist{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
 .mlist .gh{font-size:13px;color:var(--sub);padding:10px 12px 4px;display:flex;gap:6px;align-items:baseline}.mlist .gh.hot{color:var(--accent)}
 .mrow{display:flex;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 12px;font-size:14px;line-height:22px;color:var(--ink);cursor:pointer;align-items:flex-start;margin:0}
@@ -723,14 +744,18 @@ function stackPick(title,cb,opts){const keep=$('#modal');if(keep){keep.style.dis
 /* ---------------- 塔塔選擇器 ---------------- */
 let pickCb=null;
 function pickTatari(title,cb,opts={}){
-  pickCb=cb;S.q.pk='';S.q.pkEl=opts.el||'';
+  pickCb=cb;S.q.pk='';S.q.pkEl=opts.el||'';S.q.pkEv=opts.ev?{k:'',pid:opts.pid||'',mine:!!(opts.pid&&Object.keys((P(opts.pid)||{}).roster||{}).length)}:null;
   modal(`<h2>${esc(title)}</h2><div class="row" style="margin-bottom:10px"><input id="pkq" placeholder="搜尋中文或英文名稱" style="flex:1" oninput="S.q.pk=this.value;pickList()"> ${ELS.map(e=>`<span class="chip" data-el="${e}" onclick="S.q.pkEl=S.q.pkEl==='${e}'?'':'${e}';pickList()"><span class="el el-${e}"></span>${EL_ZH[e]}</span>`).join('')}
-    ${opts.allowEmpty?'<button onclick="pickDone(null)">清空這格</button>':''}</div><div id="pkl" class="mon" style="max-height:60vh;overflow:auto"></div>`);
+    ${opts.allowEmpty?'<button onclick="pickDone(null)">清空這格</button>':''}</div>${S.q.pkEv?'<div id="pkev"></div>':''}<div id="pkl" class="mon" style="max-height:${S.q.pkEv?52:60}vh;overflow:auto"></div>`);
   pickList();
 }
-function pickList(){document.querySelectorAll('#modal .chip[data-el]').forEach(c=>c.classList.toggle('on',c.dataset.el===S.q.pkEl));$('#pkl').innerHTML=searchForms(S.q.pk,S.q.pkEl).slice(0,300).map(t=>monCard(t,`pickDone('${t.id}')`)).join('')||'<div class="empty">找不到符合的塔塔</div>'}
+function pickEvBar(){const b=$('#pkev'),e=S.q.pkEv;if(!b||!e)return;const L=calList(6);
+  b.innerHTML=`<div class="muted small" style="margin-bottom:6px">進化需求：點圖示只看這個活動能推進的塔塔</div><div class="row evx">${ROT.concat(EVX.filter(x=>x!=='other')).map(k=>{const x=L.find(y=>y.k===k);return `<button class="chip ${e.k===k?'on':''}" aria-pressed="${e.k===k}" onclick="S.q.pkEv.k=S.q.pkEv.k==='${k}'?'':'${k}';pickList()">${I(EV[k][1])}${EV[k][0]}${x?` <span class="num">${x.now?'進行中':calRange(x)}</span>`:''}</button>`}).join('')}</div>${e.pid&&Object.keys((P(e.pid)||{}).roster||{}).length?`<label class="row small" style="margin:0 0 10px;color:var(--ink)"><input type="checkbox" ${e.mine?'checked':''} onchange="S.q.pkEv.mine=this.checked;pickList()"> 只看 ${esc(P(e.pid).name)} 目前的型態</label>`:''}`}
+function pickList(){document.querySelectorAll('#modal .chip[data-el]').forEach(c=>c.classList.toggle('on',c.dataset.el===S.q.pkEl));const e=S.q.pkEv;let l=searchForms(S.q.pk,S.q.pkEl);
+  if(e){pickEvBar();const ro=e.mine?((P(e.pid)||{}).roster||{}):null;if(ro)l=l.filter(t=>ro[t.family]&&ro[t.family].form===t.id);if(e.k)l=l.filter(t=>evHas(evNeed(t.id),e.k))}
+  $('#pkl').innerHTML=l.slice(0,300).map(t=>{const n=e?evNeed(t.id):null;return monCard(t,`pickDone('${t.id}')`,n?`<div class="evc2">${evIcons(n)}<span class="small muted">${n.star?n.star+' 星':''}</span></div>`:'')}).join('')||'<div class="empty">找不到符合的塔塔</div>'}
 function pickDone(id){const c=pickCb;closeModal();c&&c(id)}
-const ICONS={users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5c2.2.7 3.5 2.8 3.5 5.500"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h4"/>',grid:'<path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',paw:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11.500c-3 0-5 3-5 5 0 1.500 1 2.500 2.500 2.500h5c1.500 0 2.500-1 2.500-2.500 0-2-2-5-5-5z"/>',flag:'<path d="M5 21V4h13l-3 4.500 3 4.500H5"/>',dojo:'<path d="M3 8c6 0 7-2 9-4 2 2 3 4 9 4M6 8v12M18 8v12M3 20h18M10 20v-6h4v6"/>',crown:'<path d="m4 8 4 4 4-7 4 7 4-4-1.500 11h-13z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',right:'<path d="m9 18 6-6-6-6"/>',down:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 18-6-6 6-6"/>',back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',fwd:'<path d="M5 12h14M12 5l7 7-7 7"/>',check:'<path d="M20 6 9 17l-5-5"/>',play:'<path d="m7 4 13 8-13 8z"/>'};
+const ICONS={sprout:'<path d="M12 14V9M12 9c0-3 2-5 6-5 0 3.500-2 5-6 5zM12 11c0-2.500-2-4-5.500-4 0 3 2 4 5.500 4zM5 17c1.500-2 4-3 7-3s5.500 1 7 3c0 2-3 3.500-7 3.500S5 19 5 17z"/>',hook:'<circle cx="15" cy="5" r="2"/><path d="M15 7v8a4.500 4.500 0 0 1-9 0v-3l3 3"/>',pick:'<path d="M4 9c4-5 10-6 15-3-3 0-5 .5-7 2M12.500 8.500 5 20M10.500 7.500l4 3"/>',boat:'<path d="M3 14h18l-2.500 5h-13zM12 14V4l6 7h-6"/>',torch:'<path d="M9.500 12h5l-1 9h-3zM12 3c3 3 3.500 4.500 3.500 6 0 1.500-1 3-3.500 3s-3.500-1.500-3.500-3c0-1.500 2-2.500 3.500-6z"/>',coin:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="5"/>',bolt:'<path d="M13 3 6 13.500h5L10 21l8-11h-5.500z"/>',marble:'<circle cx="12" cy="12" r="8.500"/><path d="M8 7.500c4 0 7 3 7.500 8.500"/>',wave:'<path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/>',meat:'<path d="M9.500 14.500c-3-3-1-9 4-10.500 4-1 7.500 2.500 6.500 6.500-1.500 5-7.500 7-10.500 4zM9.500 14.500 6 18M6 18c-2-1-3.500.5-2.500 2 .5.700 1.500 1 2 .5.500.5 1 1 1.500.5 1-1 .5-2.500-1-3z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5c2.2.7 3.5 2.8 3.5 5.500"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h4"/>',grid:'<path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',paw:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11.500c-3 0-5 3-5 5 0 1.500 1 2.500 2.500 2.500h5c1.500 0 2.500-1 2.500-2.500 0-2-2-5-5-5z"/>',flag:'<path d="M5 21V4h13l-3 4.500 3 4.500H5"/>',dojo:'<path d="M3 8c6 0 7-2 9-4 2 2 3 4 9 4M6 8v12M18 8v12M3 20h18M10 20v-6h4v6"/>',crown:'<path d="m4 8 4 4 4-7 4 7 4-4-1.500 11h-13z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',right:'<path d="m9 18 6-6-6-6"/>',down:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 18-6-6 6-6"/>',back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',fwd:'<path d="M5 12h14M12 5l7 7-7 7"/>',check:'<path d="M20 6 9 17l-5-5"/>',play:'<path d="m7 4 13 8-13 8z"/>'};
 const I=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 const balTag=fid=>{const b=G.bal[fid];return b?`<span class="bal bal-${b.k}" title="S5 ${b.k==='buff'?'增強':'削弱'}：${esc(b.note)}">${b.k==='buff'?(b.watch?'S5↑★':'S5↑'):'S5↓'}</span>`:''};
 function monCard(t,onclick,extra=''){return `<div class="m" onclick="${onclick}">${G.tier[t.family]&&t.tier===1?`<span class="badge">${G.tier[t.family]}</span>`:''}${balTag(t.family)}<img loading="lazy" src="${img(t.id)}" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span> ${esc(t.zh||t.en)}</div><div class="en">${esc(t.en)} · T${t.tier}</div>${extra}</div>`}
@@ -745,8 +770,11 @@ function boardHtml(board,opts={}){
   }).join('')).join('')}</div>`;
 }
 const emptyBoard=(r,c)=>Array.from({length:r},()=>Array(c).fill(null));
-function refsHtml(refs){if(!refs||!refs.length)return'';return `<div class="row small" style="margin-top:6px">${refs.map(id=>G.form[id]?`<span class="pill" style="cursor:pointer" onclick="showFamily('${famOf(id)}')"><img src="${img(id)}" style="width:18px;height:18px;vertical-align:-4px" onerror="this.remove()"> ${esc(formName(id))}</span>`:'').join('')}</div>`}
-function drawRefs(){const b=$('#refbox');if(!b)return;b.innerHTML=S.q.editRefs.map((id,n)=>`<span class="pill">${esc(formName(id))} <a href="javascript:void 0" onclick="S.q.editRefs.splice(${n},1);drawRefs()">×</a></span>`).join('')+`<button class="ghost" onclick="stackPick('選擇相關塔塔',id=>{if(id&&!S.q.editRefs.includes(id))S.q.editRefs.push(id);drawRefs()})">＋ 加塔塔</button>`}
+function refsHtml(refs){if(!refs||!refs.length)return'';return `<div class="row small" style="margin-top:6px">${refs.map(id=>G.form[id]?`<span class="pill" style="cursor:pointer" onclick="showFamily('${famOf(id)}')"><img src="${img(id)}" style="width:18px;height:18px;vertical-align:-4px" onerror="this.remove()"> ${esc(formName(id))} ${evIcons(evNeed(id))}</span>`:'').join('')}</div>`}
+function drawRefs(){const b=$('#refbox');if(!b)return;const pid=S.q.refPid||'';b.innerHTML=S.q.editRefs.map((id,n)=>{const e=evNeed(id);return `<span class="pill refp"><img src="${img(id)}" alt="" onerror="this.remove()">${esc(formName(id))}${e?` → T${e.to.tier} ${evIcons(e)}${e.star?`<span class="muted">${e.star} 星</span>`:''}`:''} <a href="javascript:void 0" aria-label="移除 ${esc(formName(id))}" onclick="S.q.editRefs.splice(${n},1);drawRefs()">×</a></span>`}).join('')+`<button class="ghost" type="button" onclick="stackPick('選擇相關塔塔',refAdd,{ev:true,pid:'${pid}'})">＋ 加塔塔</button>`}
+/* 加入相關塔塔；規劃表單的期限空白時，帶入最近一場能推進的活動結束日（待確認的對應不帶） */
+function refAdd(id){if(id&&!S.q.editRefs.includes(id))S.q.editRefs.push(id);drawRefs();const d=$('#i_due');const n=id&&evNeed(id);if(!d||d.value.trim()||!n)return;
+  const c=n.evs.filter(x=>!x.q&&ROT.includes(x.k)).map(x=>calNext(x.k)).filter(Boolean).sort((a,b)=>a.end-b.end)[0];if(c){d.value=dTxt(c.end);toast(`期限帶入${EV[c.k][0]}結束日 ${dTxt(c.end)}${c.guess?'（推算）':''}，可以自己改`)}}
 function srcHtml(t){return t.video?`<div class="small" style="margin-top:4px">${I('play')} 來源影片：<a href="${esc(t.video)}" target="_blank" rel="noopener">${esc(t.videoTitle||t.video)}</a></div>`:(t.source?`<div class="small muted" style="margin-top:4px">資料來源：${esc(t.source)}</div>`:'')}
 
 /* =========================================================
@@ -788,8 +816,8 @@ function savePlayer(id){
 function delPlayer(id){closeModal();confirmBox('刪除這位玩家和他的所有資料？其他人也會看不到。',()=>{removeItem('players',id);go('players','')})}
 
 function playerView(p){
-  let tab=S.sub.ptab||'roster';if(!['roster','items','logs'].includes(tab))tab='roster';
-  const tabs=[['roster','持有塔塔'],['items','養成規劃'],['logs','記錄']];
+  let tab=S.sub.ptab||'roster';if(!['roster','events','items','logs'].includes(tab))tab='roster';
+  const tabs=[['roster','持有塔塔'],['events','活動規劃'],['items','養成規劃'],['logs','記錄']];
   return topbar(`<button class="ghost" onclick="go('players','')" title="回玩家列表" aria-label="回玩家列表">${I('back')}</button><input class="tname" value="${esc(p.name)}" title="點一下修改名字" onchange="renamePlayer('${p.id}',this.value)" onkeydown="if(event.key==='Enter')this.blur()">${p.gameName?` <span class="muted small">${esc(p.gameName)}</span>`:''}`,
     `<label class="row small" style="margin:0;color:var(--sub)">玩家等級 <input type="number" min="1" style="width:84px" value="${esc(playerLv(p))}" placeholder="例如 520" onchange="setProg('${p.id}','playerLv',this.value);render()"></label><button class="ghost" onclick="editPlayer('${p.id}')">其他設定</button>`)+
    `<div class="tabs">${tabs.map(([k,t])=>`<button class="tab ${tab===k?'on':''}" onclick="S.sub.ptab='${k}';render()">${t}</button>`).join('')}</div>`+PTab[tab](p);
@@ -823,6 +851,105 @@ function dojoCalc(p){
   return res;
 }
 
+/* =========================================================
+   活動規劃：活動日曆（全隊共用，videos 集合 id='calendar'）＋進化任務對應活動
+   ========================================================= */
+const ROT=['farm','fish','camp','raft','ruins','hunt'];   // 輪換順序：遊戲截圖（圍獵→農場→釣魚→尋寶）＋TataDex（漂流→遺蹟）
+const EV={farm:['神奇農場','sprout'],fish:['釣魚大賽','hook'],camp:['營地尋寶','pick'],raft:['漂流大賽','boat'],ruins:['遺蹟探險','torch'],hunt:['圍獵臭臭','coin'],
+  gold:['海島奪金','bolt'],marble:['彈珠','marble'],horde:['臭潮來襲','wave'],boss:['首領挑戰','crown'],push:['推關','flag'],other:['其他','more'],feed:['餵養','meat']};
+const EVX=['gold','marble','horde','boss','push','other'];
+const EV_DEF={cur:'farm',end:'2026-12-28',days:3};
+/* 一條任務 → [{k:活動, q:true 表示待確認}] */
+function evOfTask(t){const o=[];const add=(k,q)=>o.push({k,q:!!q});
+  if(/餵養|投餵/.test(t))return [{k:'feed',q:false}];
+  if(/彈珠/.test(t))add('marble');
+  if(/神奇農場/.test(t))add('farm');if(/釣魚/.test(t))add('fish');if(/營地尋寶/.test(t))add('camp');if(/遺蹟|遺跡/.test(t))add('ruins');if(/圍獵/.test(t))add('hunt');
+  if(/漂流/.test(t))add('raft');else if(/限時活動使用活動道具/.test(t))add('raft',true);
+  if(/奪金|能量飲料/.test(t)&&!/彈珠/.test(t))add('gold');
+  if(/臭潮/.test(t))add('horde');if(/首領/.test(t))add('boss');if(/推關|推進\s*\d+\s*關|推\d+關|通過第/.test(t))add('push');
+  return o.length?o:[{k:'other',q:false}]}
+/* 某個型態升下一階的需求 */
+function evNeed(formId){const f=G.form[formId];if(!f)return null;const fam=G.fam[f.family];const i=fam?fam.forms.indexOf(formId):-1;const to=fam&&G.form[fam.forms[i+1]];if(!to)return null;
+  const e=((S.game.knowledge||{}).evoTrials||{})[formId];const m=String(e&&e.unlock||'').match(/\d+/);
+  const none=e&&(e.tasks||[]).some(t=>/無額外/.test(t));const tasks=e?(e.tasks||[]).filter(t=>!/無額外/.test(t)):[];
+  const evs=[];tasks.forEach(t=>evOfTask(t).forEach(x=>{const h=evs.find(y=>y.k===x.k);if(!h)evs.push(x);else if(!x.q)h.q=false}));
+  return {to,star:m?+m[0]:null,tasks,evs,none:!!none,lack:!tasks.length&&!none}}
+const evHas=(n,k)=>!!n&&(n.evs.some(x=>x.k===k)||(k==='other'&&!n.evs.length));
+function evIcons(n){if(!n)return'';if(n.lack)return '<span class="evi muted">任務資料不足</span>';
+  return `<span class="evi">${n.evs.map(x=>`<span title="${EV[x.k][0]}${x.q?'（待確認）':''}" class="${x.q?'q':''}">${I(EV[x.k][1])}${x.q?'?':''}</span>`).join('')}</span>`}
+/* 日曆 */
+const calDoc=()=>S.data.videos.find(v=>v.kind==='calendar');
+const calCfg=()=>{const d=calDoc();return d&&ROT.includes(d.cur)&&/^\d{4}-\d\d-\d\d$/.test(d.end)?{cur:d.cur,end:d.end,days:+d.days||3}:EV_DEF};
+const dNum=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+const dTxt=n=>{const d=new Date(n*864e5);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()};
+const dIso=n=>new Date(n*864e5).toISOString().slice(0,10);
+/* 從今天算起的 n 場；離校正點超過 2 場的標「推算」（遊戲只看得到目前＋後兩場） */
+function calList(n=6){const c=calCfg();const today=dNum(twDay());const e0=dNum(c.end);const i0=ROT.indexOf(c.cur);const first=Math.ceil((today-e0)/c.days);
+  return Array.from({length:n},(_,j)=>{const o=first+j;const end=e0+o*c.days;return {k:ROT[(((i0+o)%6)+6)%6],start:end-c.days+1,end,now:end-c.days+1<=today&&today<=end,guess:o<0||o>2,wait:end-c.days+1-today,left:end-today}})}
+const calNext=k=>calList(7).find(x=>x.k===k)||null;
+const calRange=x=>dTxt(x.start)+'–'+dTxt(x.end);
+const calWhen=x=>x.now?(x.left?`進行中，剩 ${x.left} 天`:'進行中，今天結束'):calRange(x);
+function calEdit(){const c=calCfg();
+  modal(`<h2>校正活動日曆</h2><p class="muted small" style="margin-top:0">照遊戲裡「進行中」的那一格填就好，後面會自動推算。全隊共用，一個人改大家都會更新。</p><div class="form">
+    <div><label for="cal_c">現在進行的活動</label><select id="cal_c">${ROT.map(k=>`<option value="${k}" ${calList(1)[0].k===k?'selected':''}>${EV[k][0]}</option>`).join('')}</select></div>
+    <div><label for="cal_e">結束日期</label><input type="date" id="cal_e" value="${dIso(calList(1)[0].end)}"></div>
+    <div><label for="cal_d">每場幾天</label><input type="number" id="cal_d" min="1" max="14" value="${c.days}"></div></div>
+    <div class="actions"><button onclick="closeModal()">取消</button><button class="primary" onclick="calSave()">儲存</button></div>`)}
+function calSave(){const end=$('#cal_e').value,days=+$('#cal_d').value;if(!/^\d{4}-\d\d-\d\d$/.test(end))return toast('請填結束日期');if(!(days>=1&&days<=14))return toast('天數要在 1～14 之間');
+  if(dNum(end)<dNum(twDay()))return toast('結束日期已經過了，請填進行中的活動');
+  let d=calDoc();if(!d){d={id:'calendar',kind:'calendar',createdAt:now(),createdBy:me(),_localOnly:true};S.data.videos.push(d)}
+  d.cur=$('#cal_c').value;d.end=end;d.days=days;touch('videos',d);closeModal();toast('活動日曆已更新');render()}
+
+/* 玩家頁「活動規劃」：看活動 → 看星數 → 照推薦順序 */
+function evRank(p){const r=(p.aiRecs||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];const m={};if(r)r.items.forEach((x,i)=>{m[x.fid]=i+1});return m}
+/* 還差幾星：null＝沒填 */
+function starGap(p,fid,n){const s=(p.stars||{})[fid];return n.star==null||s==null?null:Math.max(0,n.star-s)}
+function starSet(pid,fid,v){const p=rst(P(pid));const n=evNeed(famForm(p,fid).id);p.stars=p.stars||{};v=String(v).trim();
+  if(v===''||!n||n.star==null)delete p.stars[fid];else{const g=Math.min(n.star,Math.max(0,Math.round(+v)));if(isNaN(g)){render();return toast('請填數字')}p.stars[fid]=n.star-g}
+  touch('players',p);const e=document.querySelector(`[data-st="${fid}"]`);if(e){const g=n?starGap(p,fid,n):null;e.textContent=g==null?'未填星數':g?'差 '+g+' 星':'星數夠了';e.className='evst '+(g===0?'ok':g>0?'lk':'')}starRe()}
+/* 連續填星數時先不重排，離開輸入框後才重新排序，避免游標跳掉或按鈕按空 */
+let starT=0;function starRe(){clearTimeout(starT);starT=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('.stin'))return;if(S.view==='players'&&S.sub.ptab==='events'&&!$('#modal'))render()},400)}
+function evGroups(p,k){const rank=evRank(p);const now_=[],later=[],none=[];
+  for(const fid in G.fam){const own=!!p.roster[fid];const forms=G.fam[fid].forms;const cur=famForm(p,fid);if(!cur)continue;
+    const n=evNeed(cur.id);const n2=forms[1]?evNeed(forms[1]):null;const row={fid,cur,n,n2,rank:rank[fid]||999,gap:own&&n?starGap(p,fid,n):null};
+    if(!own){if(evHas(n,k)||(n2&&evHas(n2,k)))none.push(row);continue}
+    if(n&&evHas(n,k))now_.push(row);
+    else if(cur.tier===1&&n2&&evHas(n2,k))later.push(row)}
+  const b=r=>r.gap===0?0:r.gap==null?1:r.gap<=3?2:3;
+  const by=(a,c)=>b(a)-b(c)||a.rank-c.rank||c.cur.tier-a.cur.tier||(a.n.star||0)-(c.n.star||0);
+  now_.sort((a,c)=>by(a,c)||0);later.sort((a,c)=>a.rank-c.rank);none.sort((a,c)=>a.rank-c.rank);
+  return {now:now_,later,none}}
+function evTaskFor(n,k){const t=n.tasks.filter(x=>evOfTask(x).some(y=>y.k===k));return t.length?t:n.tasks}
+function evRow(p,r,k,mode){const pid=p.id;const n=mode==='later'?r.n2:r.n&&evHas(r.n,k)?r.n:(r.n2||r.n);const from=mode==='later'||n!==r.n?G.form[G.fam[r.fid].forms[1]]:r.cur;
+  const others=n.tasks.filter(x=>!evTaskFor(n,k).includes(x)&&!/餵養|投餵/.test(x));
+  const act=mode==='now'?`<label class="stin small">差 <input type="number" min="0" max="${n.star||36}" inputmode="numeric" value="${r.gap==null?'':r.gap}" placeholder="?" ${n.star==null?'disabled':''} aria-label="${esc(r.cur.zh)} 還差幾星" onchange="starSet('${pid}','${r.fid}',this.value)" onblur="starRe()"> 星</label>
+     <span data-st="${r.fid}" class="evst ${r.gap===0?'ok':r.gap>0?'lk':''}">${n.star==null?'不看星數':r.gap===0?'星數夠了':r.gap==null?'未填星數':'差 '+r.gap+' 星'}</span>
+     <span class="evb">${p.trial===r.fid?'<span class="ntag">試煉中</span>':`<button onclick="evTrial('${pid}','${r.fid}')">放進試煉</button>`}<button class="ghost" onclick="evPlan('${pid}','${r.fid}','${k}')">加入養成規劃</button></span>`
+   :mode==='later'?`<span class="small muted evnext">先升 T2：${r.n.star?r.n.star+' 星':''}${r.n.tasks.length?'，'+r.n.tasks.map(esc).join('；'):r.n.lack?'，任務資料不足':''}</span>`:'<span class="small muted evnext">還沒有這隻</span>';
+  return `<div class="evrow"><button class="evpic" onclick="showFamily('${r.fid}')" title="看圖鑑"><img loading="lazy" src="${img(r.cur.id)}" alt="" onerror="this.style.visibility='hidden'"></button>
+    <div class="evm"><div><b>${esc(from.zh||from.en)}</b> → T${n.to.tier} ${r.rank<999?`<span class="ntag">推薦第 ${r.rank}</span>`:''}</div>${evIcons(n)}
+     <div class="small muted">${n.star?n.star+' 星・':''}${n.none?'只看星數，沒有任務':n.lack?'任務資料不足，請看遊戲內':evTaskFor(n,k).map(esc).join('；')}${others.length?`<br>另外還要：${others.map(esc).join('；')}`:''}</div></div>
+    <div class="evact">${act}</div></div>`}
+function evTrial(pid,fid){const p=rst(P(pid));const go_=()=>rPlace(pid,fid,'pick',0,'trial',null,false);
+  if(p.trial&&p.trial!==fid)confirmBox(`試煉中目前是「${formName(famForm(p,p.trial).id)}」，要換成「${formName(famForm(p,fid).id)}」嗎？`,go_,'換過去');else go_()}
+function evDue(k){const x=ROT.includes(k)?calNext(k):null;return x?dTxt(x.end):''}
+function evPlan(pid,fid,k){const p=rst(P(pid));const c=famForm(p,fid);const n=evNeed(c.id);p.items=p.items||[];const title=`${formName(c.id)} → ${formName(n.to.id)}：${EV[k][0]}`;
+  if(p.items.some(i=>i.title===title&&i.status!=='done'))return toast('養成規劃裡已經有這項');
+  p.items.push({aid:uid(),status:'todo',assignedAt:now(),createdBy:me(),order:p.items.length,title,category:S.data.cats.includes('養成')?'養成':(S.data.cats.includes('其他')?'其他':S.data.cats[0]||''),priority:'中',due:evDue(k),body:(n.star?`需要 ${n.star} 星\n`:'')+n.tasks.map(t=>'- '+t).join('\n'),note:'',refs:[c.id],updatedAt:now()});
+  touch('players',p);toast('已加入養成規劃');render()}
+PTab.events=function(p){rst(p);if(!S.game)return '<div class="panel empty">資料載入中…</div>';const pid=p.id;
+  const L=calList(6);const k=EV[S.q.evK]?S.q.evK:L[0].k;const g=evGroups(p,k);const slot=L.find(x=>x.k===k);
+  const cnt=x=>evGroups(p,x).now.length;const q=k==='raft';
+  const trialN=p.trial&&famForm(p,p.trial)?evNeed(famForm(p,p.trial).id):null;const best=g.now.find(r=>r.gap===0&&r.rank<999)||g.now.find(r=>r.gap===0);
+  const sec=(t,sub,rows,mode,open)=>rows.length||mode==='now'?`<details class="panel evsec" ${(S.q['evo_'+mode]??open)?'open':''} ontoggle="S.q['evo_${mode}']=this.open"><summary><b>${t}</b> <span class="num">${rows.length} 隻</span> <span class="muted small">${sub}</span></summary>${rows.map(r=>evRow(p,r,k,mode)).join('')||'<div class="empty">這個活動目前沒有能推進的塔塔</div>'}</details>`:'';
+  return `<div class="row" style="margin-bottom:8px"><h3 style="margin:0">活動日曆 <span class="muted small">全隊共用・虛線是推算的日期</span></h3><span style="flex:1"></span><button class="ghost" onclick="calEdit()">校正活動</button></div>
+   <div class="evcal">${L.map(x=>`<button class="evc ${k===x.k?'on':''} ${x.guess?'guess':''}" aria-pressed="${k===x.k}" onclick="S.q.evK='${x.k}';render()">${I(EV[x.k][1])}<b>${EV[x.k][0]}</b><span class="${x.now?'hot':''}">${calWhen(x)}</span><span>${cnt(x.k)} 隻${x.k==='raft'?'待確認':'能推進'}</span></button>`).join('')}</div>
+   <div class="row evx"><span class="muted small">不看輪換：</span>${EVX.map(x=>`<button class="chip ${k===x?'on':''}" aria-pressed="${k===x}" onclick="S.q.evK='${x}';render()">${I(EV[x][1])}${EV[x][0]} <span class="num">${cnt(x)}</span></button>`).join('')}</div>
+   <div class="panel evtip small"><div><b>試煉中：</b>${trialN?`${esc(formName(famForm(p,p.trial).id))} → T${trialN.to.tier} ${evIcons(trialN)} <span class="muted">${trialN.tasks.map(esc).join('；')}</span>`:'還沒設定。遊戲裡一次只能放一隻，記得在這裡同步。'}</div>
+     <div><b>${EV[k][0]}建議：</b>${best?`${esc(best.cur.zh)}，星數已經夠了${p.trial===best.fid?'，而且正在試煉中':slot&&!slot.now?`，${dTxt(slot.start)} 開始前先放進試煉`:'，可以放進試煉'}`:g.now.length?'還沒有確定星數夠的塔塔。在下面填「差幾星」（夠了填 0），就會排出順序。':'目前沒有能推進的塔塔。'}</div></div>
+   ${q?'<div class="muted small" style="margin:0 0 12px">漂流大賽的對應待確認：任務寫的是「限時活動使用活動道具」，沒有寫明是哪個活動。</div>':''}
+   ${sec('現在能推進','先排星數夠的，再照最新一份 AI 推薦順序',g.now,'now',true)}${sec('要先升 T2','升到 T2 之後才輪到這個活動',g.later,'later',true)}${sec('還沒有這隻','登記持有後會移到上面',g.none,'none',false)}`};
+
 /* 養成規劃 */
 PTab.items=function(p){
   const f=S.q.itemF||'open';let items=(p.items||[]).slice();
@@ -841,7 +968,7 @@ PTab.items=function(p){
 function setItem(pid,aid,k,v){const p=P(pid);const i=p.items.find(x=>x.aid===aid);i[k]=v;if(k==='status')i.doneBy=v==='done'?me():'';i.updatedAt=now();touch('players',p);render()}
 function editItem(pid,aid){
   const p=P(pid);const i=aid?p.items.find(x=>x.aid===aid):{title:'',body:'',category:'其他',priority:'中',status:'todo',refs:[]};
-  S.q.editRefs=(i.refs||[]).slice();S.q.detach=false;
+  S.q.editRefs=(i.refs||[]).slice();S.q.detach=false;S.q.refPid=pid;
   modal(`<h2>${aid?'編輯規劃':'新增規劃'}</h2><div class="form">
     <div class="full"><label>標題</label><input id="i_title" value="${esc(i.title)}"></div>
     <div><label>分類</label><select id="i_cat">${S.data.cats.map(c=>`<option ${i.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
@@ -1235,7 +1362,7 @@ function addDefaults(list){
 /* ----- 影片待整理 ----- */
 /* 影片：待整理 → 整理完・待過濾（v.notes）→ 送到最新消息；追蹤頻道存在 videos 集合裡 id='channels' 的一筆 */
 const isChDoc=v=>v.kind==='channels';
-const vids=()=>S.data.videos.filter(v=>!isChDoc(v));
+const vids=()=>S.data.videos.filter(v=>!v.kind);   // kind＝頻道清單、活動日曆這類設定，不是影片
 const chDoc=()=>S.data.videos.find(isChDoc);
 const vStage=v=>v.status==='done'?'done':v.status==='review'?'review':'todo';
 const VTABS=[['todo','待整理'],['review','整理完・待過濾'],['done','已處理'],['all','全部']];
