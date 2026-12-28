@@ -939,11 +939,11 @@ function evPlan(pid,fid,k){const p=rst(P(pid));const c=famForm(p,fid);const n=ev
   touch('players',p);toast('已加入養成規劃');render()}
 PTab.events=function(p){rst(p);if(!S.game)return '<div class="panel empty">資料載入中…</div>';const pid=p.id;
   const L=calList(6);const k=EV[S.q.evK]?S.q.evK:L[0].k;const g=evGroups(p,k);const slot=L.find(x=>x.k===k);
-  const cnt=x=>evGroups(p,x).now.length;const q=k==='raft';
+  const cnt=x=>evGroups(p,x).now.length;const q=k==='raft'&&[...g.now,...g.later,...g.none].some(r=>[r.n,r.n2].some(n=>n&&n.evs.some(x=>x.k===k&&x.q)));
   const trialN=p.trial&&famForm(p,p.trial)?evNeed(famForm(p,p.trial).id):null;const best=g.now.find(r=>r.gap===0&&r.rank<999)||g.now.find(r=>r.gap===0);
   const sec=(t,sub,rows,mode,open)=>rows.length||mode==='now'?`<details class="panel evsec" ${(S.q['evo_'+mode]??open)?'open':''} ontoggle="S.q['evo_${mode}']=this.open"><summary><b>${t}</b> <span class="num">${rows.length} 隻</span> <span class="muted small">${sub}</span></summary>${rows.map(r=>evRow(p,r,k,mode)).join('')||'<div class="empty">這個活動目前沒有能推進的塔塔</div>'}</details>`:'';
   return `<div class="row" style="margin-bottom:8px"><h3 style="margin:0">活動日曆 <span class="muted small">全隊共用・虛線是推算的日期</span></h3><span style="flex:1"></span><button class="ghost" onclick="calEdit()">校正活動</button></div>
-   <div class="evcal">${L.map(x=>`<button class="evc ${k===x.k?'on':''} ${x.guess?'guess':''}" aria-pressed="${k===x.k}" onclick="S.q.evK='${x.k}';render()">${I(EV[x.k][1])}<b>${EV[x.k][0]}</b><span class="${x.now?'hot':''}">${calWhen(x)}</span><span>${cnt(x.k)} 隻${x.k==='raft'?'待確認':'能推進'}</span></button>`).join('')}</div>
+   <div class="evcal">${L.map(x=>`<button class="evc ${k===x.k?'on':''} ${x.guess?'guess':''}" aria-pressed="${k===x.k}" onclick="S.q.evK='${x.k}';render()">${I(EV[x.k][1])}<b>${EV[x.k][0]}</b><span class="${x.now?'hot':''}">${calWhen(x)}</span><span>${cnt(x.k)} 隻能推進</span></button>`).join('')}</div>
    <div class="row evx"><span class="muted small">不看輪換：</span>${EVX.map(x=>`<button class="chip ${k===x?'on':''}" aria-pressed="${k===x}" onclick="S.q.evK='${x}';render()">${I(EV[x][1])}${EV[x][0]} <span class="num">${cnt(x)}</span></button>`).join('')}</div>
    <div class="panel evtip small"><div><b>試煉中：</b>${trialN?`${esc(formName(famForm(p,p.trial).id))} → T${trialN.to.tier} ${evIcons(trialN)} <span class="muted">${trialN.tasks.map(esc).join('；')}</span>`:'還沒設定。遊戲裡一次只能放一隻，記得在這裡同步。'}</div>
      <div><b>${EV[k][0]}建議：</b>${best?`${esc(best.cur.zh)}，星數已經夠了${p.trial===best.fid?'，而且正在試煉中':slot&&!slot.now?`，${dTxt(slot.start)} 開始前先放進試煉`:'，可以放進試煉'}`:g.now.length?'還沒有確定星數夠的塔塔。在下面填「差幾星」（夠了填 0），就會排出順序。':'目前沒有能推進的塔塔。'}</div></div>

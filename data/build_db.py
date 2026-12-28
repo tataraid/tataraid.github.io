@@ -12,7 +12,7 @@
   3. 輸出 docs/data/tata_db.json，與上一版比對後寫 docs/data/changes.md，並把報告附加到 docs/data/changelog.md
   4. 產生塔塔與殭屍縮圖 docs/img/t、docs/img/z（64px webp）
 """
-import argparse, json, os, subprocess, sys, datetime, glob, collections
+import argparse, json, os, re, subprocess, sys, datetime, glob, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPOS = {
@@ -136,6 +136,29 @@ def stamp_added(campaign, dojo, boss, committed):
     json.dump(dict(sorted(log.items())), open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return {} if first else dict(new)
 
+# tatadex 把「參加 A 或 B」寫成「A＋B÷換算，合計達到 N（可混合累計）」。遊戲內（台版截圖 2026-12-28，海兔淑女）寫的是
+# 「參加漂流大賽或釣魚大賽」，並分別列出單獨做的數量；能不能混合累計沒有寫，所以改成跟遊戲一致並註明待確認。
+EITHER = [("漂流大賽", "使用漂流艇"), ("釣魚大賽", "消耗魚竿"), ("圍獵臭臭", "消耗金獵幣"), ("神奇農場", "使用肥料"),
+          ("營地尋寶", "挖開寶藏地塊"), ("遺蹟探險", "消耗火把")]
+def either_task(x):
+    """回傳改寫後的任務；不是「可混合累計」就原樣回傳，認不得的格式印出警告。"""
+    if "可混合累計" not in x:
+        return x
+    y = re.sub(r"\s", "", x)
+    m = re.search(r"合計達到(\d+)", y)
+    parts = re.split(r"[＋+]", re.split(r"，合計達到|≥", y)[0])
+    out = []
+    for q in parts:
+        ev = next((e for e in EITHER if q.startswith(e[0])), None)
+        d = re.search(r"÷(\d+)$", q)
+        n = int(m.group(1)) * (int(d.group(1)) if d else 1) if m else int(d.group(1)) if d and "≥1（" in y else None
+        if not ev or not n:
+            print("警告：看不懂的混合累計任務，保留原文：", x)
+            return x
+        out.append((ev[0], "%s %s" % (ev[1], format(n, ","))))
+    return "參加%s：%s（能否混合累計待確認）" % ("或".join(o[0] for o in out), "，或".join(o[1] for o in out))
+
+
 def apply_tatadex(db, prev_trials):
     """用 data/tatadex.json（tatadex.org 整理）補齊／覆蓋：中文技能、臭潮技能、食物、餵養、進化條件、新塔塔。
     名字維持台版譯名（zh），tatadex 的國服譯名放進 zhAlias。"""
@@ -243,7 +266,7 @@ def apply_tatadex(db, prev_trials):
             x = x.replace(n, "\0%d\0" % i)
         for i, n in enumerate(names):
             x = x.replace("\0%d\0" % i, cn2tw[n])
-        return x
+        return either_task(x)
     trials = dict(prev_trials)
     for fid, ev in E.items():
         f = fams.get(fid)
