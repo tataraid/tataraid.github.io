@@ -835,14 +835,113 @@
   },
   "newTatari": [
     {
-      "line": "Sharpup → Scrawurst → Sketchund",
+      "line": "熱芯腸 → 不尋腸 → 長腸探長 → 嗅天神犬（Sharpup → Scrawurst → Sketchund）",
       "element": "Rock",
       "role": "DPS",
-      "note": "12 月新塔塔（PocketGamer 12/3 列為 A、clashcritters 12/6 T3 列為 B）；中文名、T4、進化條件、圖片尚未有資料來源收錄",
-      "source": "clashofcritters.wiki.gg Tatari 頁"
+      "note": "12 月新塔塔；TataDex 2026-12-27 已收錄中文名、技能與進化條件，資料庫 id 為 pet-74-1～4（上游還沒有圖片）。PocketGamer 12/17 列 A",
+      "source": "TataDex、clashofcritters.wiki.gg、PocketGamer"
+    },
+    {
+      "line": "Molludy（推測是貝哆芬）",
+      "element": "?",
+      "role": "?",
+      "note": "PocketGamer 12/17 標為最新加入、列 A；中文名待遊戲內確認，TataDex 尚未收錄",
+      "source": "PocketGamer 2026-12-17"
+    },
+    {
+      "line": "毛毛（電屬性黃金獵犬）",
+      "element": "Lightning",
+      "role": "?",
+      "note": "微笑 12/22、12/24 影片介紹的新塔塔；資料庫尚未收錄，等 TataDex",
+      "source": "YouTube 微笑（社群影片）"
     }
   ],
   "tierListOthers": [
+    {
+      "_source": "PocketGamer Clash of Critters tier list（2026-12-17，v0.54.1，滿級排名；英文攻略站整理、非官方，可能未反映 S5 平衡）",
+      "S+": [
+        "frugling",
+        "goonbug",
+        "manteeny",
+        "voltfawn",
+        "punchimp",
+        "cheerling",
+        "dewgrub",
+        "maskfry",
+        "hootlet",
+        "glowfly"
+      ],
+      "S": [
+        "popa",
+        "snowcub",
+        "zappur",
+        "sackling",
+        "frostnip",
+        "rubblet",
+        "sealing",
+        "gibber",
+        "droppit",
+        "sparkit",
+        "waddledo",
+        "ashlarva",
+        "souphog",
+        "shardsnail",
+        "lullelly",
+        "tindercub",
+        "cactobud",
+        "fluffle",
+        "funglet",
+        "zaplet",
+        "momopo",
+        "poakie",
+        "roost"
+      ],
+      "A": [
+        "ringtail",
+        "budboo",
+        "cindermunk",
+        "pyropup",
+        "pandaroo",
+        "shrimpyro",
+        "buddi",
+        "sparkeet",
+        "fumekit",
+        "dumbopus",
+        "kittazap",
+        "blowfin",
+        "hychroma",
+        "ecstamira",
+        "cavyzap",
+        "bonobean",
+        "pet-74-1"
+      ],
+      "B": [
+        "clucky",
+        "zapup",
+        "blueflick",
+        "voltkit",
+        "dozy",
+        "capywata",
+        "sparkrow",
+        "solpear",
+        "mudrump",
+        "gopher",
+        "zapuni",
+        "cribbler",
+        "joeyo",
+        "skinklet",
+        "flameow",
+        "lollama",
+        "drilleroo"
+      ],
+      "C": [
+        "wobbler",
+        "humbug",
+        "taptail",
+        "shellshy"
+      ],
+      "_unmatched": "Molludy（PocketGamer 標為最新加入，推測是貝哆芬，資料庫尚未收錄）"
+    },
     {
       "_source": "gacha.gg Clash of Critters tier list（2026-12-03）",
       "S": [
