@@ -1310,7 +1310,7 @@ View.tips=function(){
   const tm=newsTime;
   let rows=[...tips,...showUps];
   if(hold)rows.sort((a,b)=>{const ia=hold.ids.indexOf(a.id),ib=hold.ids.indexOf(b.id);return (ia<0?1e9:ia)-(ib<0?1e9:ib)||tm(b)-tm(a)});
-  else rows.sort((a,b)=>(b.draft?1:0)-(a.draft?1:0)||(st==='like'?(b.likes||[]).length-(a.likes||[]).length:0)||tm(b)-tm(a));
+  else rows.sort((a,b)=>(b.draft?1:0)-(a.draft?1:0)||(st==='like'?(b.likes||[]).length-(a.likes||[]).length:0)||(a.defaultKey?1:0)-(b.defaultKey?1:0)||tm(b)-tm(a));   // 預設攻略不是新消息，固定排最後
   const liked=items.filter(t=>(t.likes||[]).length).length;
   const missing=defaultTips().filter(d=>!S.data.tips.some(t=>t.defaultKey===d.key)).length;
   const drafts=S.data.tips.filter(t=>t.draft).length;
@@ -1318,7 +1318,7 @@ View.tips=function(){
   const cn=c=>items.filter(t=>t.category===c).length+ups.filter(u=>u.category===c).length;
   const cats=[...new Set([...S.data.cats,...items.map(t=>t.category)])].filter(c=>c&&(cn(c)||c===cat));
   const cur=rows.find(r=>r.id===S.q.tOpen)||rows[0];
-  const row=t=>{const on=!sel&&cur&&cur.id===t.id;const inner=`${sel?`<input type="checkbox" ${sel.has(t.id)?'checked':''} onchange="toggleSel('${t.id}')" style="margin-top:4px">`:''}<span class="t">${esc(t.title)}<span class="s">${t.kind?'資料更新':esc(t.category||'')}${t.note?' ・ '+esc(t.src):''}${t.priority==='高'?' ・ <span style="color:var(--err)">優先度高</span>':''}</span></span><span class="d">${fmtMD(tm(t))}${(t.likes||[]).length?`<span class="lk">${I('thumb')}${t.likes.length}</span>`:''}</span>`;
+  const row=t=>{const on=!sel&&cur&&cur.id===t.id;const inner=`${sel?`<input type="checkbox" ${sel.has(t.id)?'checked':''} onchange="toggleSel('${t.id}')" style="margin-top:4px">`:''}<span class="t">${esc(t.title)}<span class="s">${t.kind?'資料更新':esc(t.category||'')}${t.note?' ・ '+esc(t.src):''}${t.priority==='高'?' ・ <span style="color:var(--err)">優先度高</span>':''}</span></span><span class="d">${t.defaultKey?'預設':fmtMD(tm(t))}${(t.likes||[]).length?`<span class="lk">${I('thumb')}${t.likes.length}</span>`:''}</span>`;
     return sel?`<label class="mrow ${sel.has(t.id)?'on':''}">${inner}</label>`:`<button id="${t.kind?'':'tip-'}${t.id}" class="mrow ${on?'on':''} ${S.q.flash===t.id?'flash':''}" onclick="S.q.tOpen='${t.id}';S.q.mOpen=true;render()">${inner}</button>`};
   const dr=hold?[]:rows.filter(t=>t.draft),ok=hold?rows:rows.filter(t=>!t.draft);
   return topbar('最新消息',`<input class="srch" placeholder="搜尋標題、內容、標籤" value="${esc(S.q.tQ||'')}" oninput="S.q.tQ=this.value;clearTimeout(window._tq);window._tq=setTimeout(()=>{render();const i=document.querySelector('.main input.srch');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"><button onclick="S.q.sel=S.q.sel?null:new Set();render()">${sel?'結束選取':'選取多則'}</button><button class="primary" onclick="editTip()">＋ 新增</button>`)+
