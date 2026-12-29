@@ -507,7 +507,7 @@ const fmtDate=t=>{if(!t)return'';const d=new Date(t);return `${d.getFullYear()}/
 function md(s){
   const lines=esc(s||'').split('\n');let out='',inList=false;
   for(const l of lines){
-    const b=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+    const b=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,(m,u)=>{const k=u.match(/gamer\.com\.tw\/C\.php\?.*snA=(\d+)/);return `<a href="${u}" target="_blank" rel="noopener">${k?'巴哈文章 '+k[1]:u}</a>`});
     if(/^\s*[-•]\s+/.test(l)){if(!inList){out+='<ul>';inList=true}out+='<li>'+b.replace(/^\s*[-•]\s+/,'')+'</li>'}
     else{if(inList){out+='</ul>';inList=false}out+=b+'<br>'}
   }
@@ -1285,7 +1285,7 @@ const isBaha=u=>/gamer\.com\.tw/.test(u||'');
 const srcKind=u=>isBaha(u)?'baha':u?'video':'team';
 const SRCS=[['','全部來源'],['video','影片'],['baha','巴哈文章'],['team','小隊與預設'],['upd','陣容更新']];
 const noteId=(v,n)=>'n-'+v.id+'-'+n.id;
-const noteItems=()=>vids().flatMap(v=>(v.notes||[]).filter(n=>!n.state).map(n=>({id:noteId(v,n),note:true,vid:v.id,nid:n.id,title:n.title||v.title||'',body:n.body||'',category:n.category||'其他',priority:priZh(n.priority),tags:n.tags||[],refs:n.refs||[],likes:n.likes||[],video:v.url,videoTitle:v.title||'',src:v.channel||who(v.createdBy)+' 貼的',ts:+new Date(v.publishedAt||v.createdAt)||0})));
+const noteItems=()=>vids().flatMap(v=>(v.notes||[]).filter(n=>!n.state).map(n=>({id:noteId(v,n),note:true,vid:v.id,nid:n.id,title:n.title||v.title||'',body:n.body||'',category:n.category==='臭潮'?'臭潮來襲':n.category||'其他',priority:priZh(n.priority),tags:n.tags||[],refs:n.refs||[],likes:n.likes||[],video:v.url,videoTitle:v.title||'',src:v.channel||who(v.createdBy)+' 貼的',ts:+new Date(v.publishedAt||v.createdAt)||0})));
 const newsItems=()=>[...S.data.tips,...noteItems()];
 const newsTime=x=>x.kind||x.note?x.ts:tipTime(x);
 const newsSrc=x=>x.kind?'upd':srcKind(x.video);
