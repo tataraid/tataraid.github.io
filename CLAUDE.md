@@ -46,14 +46,17 @@
 
 1. 用使用者的 Chrome 開工具（測試服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `vids().filter(v=>vStage(v)==='todo')`。
 2. 逐支在新分頁開影片取字幕。
-   - **全程靜音**：使用者不想聽到影片聲音。開始前在 YouTube 分頁執行播放器 `mute()`（會記住設定，之後換頁也靜音），每支影片載入後立刻 `video.muted=true` 並在取完字幕後 `pause()`；全部讀完再 `unMute()` 恢復，並清掉暫存。
+   - **全程靜音**：使用者不想聽到影片聲音。（2026-12-29 實測：`mute()` 換頁後會失效，YouTube 會自動播放出聲。每次載入後要反覆 `mute()`＋`setVolume(0)`＋`pauseVideo()`，並用 `isMuted()` 確認；只看畫面時保持暫停，用 `currentTime`／`seekTo` 跳時間點。換影片優先在同一頁用 `cueVideoById`，少換頁。結束時恢復原音量。）開始前在 YouTube 分頁執行播放器 `mute()`（會記住設定，之後換頁也靜音），每支影片載入後立刻 `video.muted=true` 並在取完字幕後 `pause()`；全部讀完再 `unMute()` 恢復，並清掉暫存。
    - YouTube（2026-12-18 驗證，不用播放）：直接 fetch 字幕檔會回空，要攔截播放器自己的請求。影片頁載入 3 秒後，攔截 `XMLHttpRequest`／`fetch` 中網址含 `timedtext` 的回應，再對播放器 `unloadModule('captions')`→`loadModule('captions')`→`setOption('captions','track', 中文優先的軌)`，約 1～3 秒就拿到 json3（`events[].segs[].utf8`、`tStartMs`）。一般影片的播放器是 `#movie_player`；Shorts 網址會轉到 `/shorts/`，播放器是 `#shorts-player`，方法一樣。多支影片時把結果存在 youtube.com 的 localStorage，最後一次寫進 `<article>` 用 get_page_text 讀出，讀完刪掉。
    - 舊方法（備用）：MutationObserver 收 `.ytp-caption-segment`、`playbackRate=4` 播放，會漏句子。
    - B 站（2026-12-18 驗證）：`window.__INITIAL_STATE__.videoData` 取 bvid、cid → fetch `https://api.bilibili.com/x/player/wbi/v2?bvid=..&cid=..`（credentials:'include'）→ `subtitle.subtitles[0].subtitle_url`（補 https:）→ `body[].from/content`。b23.tv 短網址會轉址。
    - 沒有任何字幕：seek 到各時間點截圖看畫面（canvas drawImage 影片畫格可放大），註明「無字幕，依畫面整理」。
 3. 字幕是英譯或簡中時，名詞轉回台版中文（塔塔用資料庫中文名，活動與道具照遊戲內用語，不確定就在文末註明）；用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標時間點（例如 5:30）。
 4. 整理結果寫在影片上：`v.notes=[{id:uid(),title,body,category,priority:'高'|'中'|'低',tags,refs,createdBy:me()}]`，`v.status='review'`，`touch('videos',v)`，`render()`。**v0.12 起會直接出現在「最新消息」，沒有「待過濾」這一關**（使用者 2026-12-29 決定），報告裡不要再提醒使用者去過濾；不要自己另外寫進 tips。有用的消息由大家按「有用」（`likes:[信箱]`，存在 tips 或 v.notes 上），收在「有用」分頁。
-5. 陣容類影片可另外在陣容試排新增陣容（說明欄寫來源網址、「社群玩家分享，非官方」、站位依影片畫面整理）。
+5. **影片有推薦陣容而且看得到站位，就直接新增到陣容試排**（使用者 2026-12-29 要求），不用先問。一定要看影片畫面核對每一格，不能只靠字幕；站位不完整就不要建，在消息裡寫「站位請看影片 mm:ss」。
+   - 格式：`{id:uid(),title,mode:'main'|'boss'|'dojo'|'gold'|'horde',side:'進攻'（奪金）,player:'',cells,note,video:影片網址,videoTitle,createdAt:now(),createdBy:me(),_localOnly:true}` → `S.data.lineups.push(l)`、`touch('lineups',l)`。`cells` 是一維陣列（列優先，最上面是前排；main／boss／gold 5×5、dojo 4×3、horde 6×6），每格放型態 id；horde 右邊玩家的塔塔寫成 `id|P2`，左隊放左 3 欄、右隊放右 3 欄。
+   - 階數照影片畫面；圖鑑沒有的塔塔那格留空並寫在說明。說明寫：重點、替代、時間點、「社群玩家分享，非官方」。
+   - `video` 要填，最新消息那則會自動出現「看站位」按鈕（用影片編號比對）。已有同一支影片的陣容就不要重複建。
 6. 回報整理了哪些影片、各寫成哪幾則。
 
 ## 「更新追蹤頻道」（排程平日 8:00、週六日 23:00，也可手動要求）
@@ -79,7 +82,7 @@
 
 ## 介面（v0.10 起）
 
-- 左側分四組：小隊（玩家、陣容試排）、影片（最新消息、影片待整理）、攻略（主線陣容、道館陣容、首領挑戰）、資料（圖鑑）（使用者 2026-12-25 調整）。
+- 左側分四組：小隊（玩家）、影片（最新消息、陣容試排、影片待整理）、攻略（主線陣容、道館陣容、首領挑戰）、資料（圖鑑）（使用者 2026-12-25、12-29 調整）。
 - 最新消息、影片待整理是左右兩欄：桌機版高度鎖在視窗內（`fitMdg`），左右各自在框內捲動，重新整理畫面時保留左欄捲動位置；手機版維持單欄。
 - 最新消息依發布日期新到舊；預設攻略（`defaultKey`）固定排最後、日期欄顯示「預設」（使用者 2026-12-29 同意）。整理影片時一定要填 `publishedAt`（影片實際發布日），使用者自己貼的影片也要補。
 - 玩家頁：登入者自己的玩家卡（`p.member===me()`）放最上面完整顯示，其他人縮成小卡並預設收起（使用者 2026-12-29 要求）；沒有對應玩家卡的人直接看到全部小卡。完整的玩家卡一人一塊，T4／T3／T2 三欄等寬、每欄固定 18 格（`SLOT`），超過顯示 +N；新增塔塔不可以改變版面。

@@ -483,7 +483,7 @@ select option{background:var(--panel);color:var(--ink)}
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.12.2';
+const APP_VERSION='0.12.3';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -686,7 +686,7 @@ function migrateOld(){
 }
 
 /* ---------------- 版面 ---------------- */
-const NAV=[['小隊',[['players','玩家','users'],['lineups','陣容試排','grid']]],['影片',[['tips','最新消息','news'],['videos','影片待整理','film']]],['攻略',[['rmain','主線陣容','flag'],['rdojo','道館陣容','dojo'],['rboss','首領挑戰','crown']]],['資料',[['dex','圖鑑','paw']]]];
+const NAV=[['小隊',[['players','玩家','users']]],['影片',[['tips','最新消息','news'],['lineups','陣容試排','grid'],['videos','影片待整理','film']]],['攻略',[['rmain','主線陣容','flag'],['rdojo','道館陣容','dojo'],['rboss','首領挑戰','crown']]],['資料',[['dex','圖鑑','paw']]]];
 function go(v,sub){S.view=v;S.q.tHold=null;S.q.mOpen=false;if(sub!==undefined)S.sub[v]=sub;closeModal();render();window.scrollTo(0,0)}
 function navCounts(){const nw=k=>{const n=freshRefs(k).length;return n?`新 ${n}`:''};
   return {players:S.data.players.length,lineups:S.data.lineups.length,tips:newsItems().length+lineupNews().length,videos:vids().filter(v=>vStage(v)==='todo').length,rmain:nw('main'),rdojo:nw('dojo'),rboss:nw('boss')}}
@@ -1329,9 +1329,14 @@ View.tips=function(){
 };
 const backBtn=()=>`<button class="ghost back" onclick="S.q.mOpen=false;render()">${I('left')} 回列表</button>`;
 function refTiles(refs){const l=(refs||[]).filter(id=>G.form[id]);return l.length?`<div class="rtiles">${l.map(id=>`<button class="rtile" onclick="showFamily('${famOf(id)}')"><img src="${img(id)}" alt="">${esc(formName(id))}</button>`).join('')}</div>`:''}
+/* 影片和陣容試排互相連結：用影片編號（YouTube／BV 號）比對陣容的來源網址或說明 */
+const vidKey=u=>ytId(u)||(String(u||'').match(/BV[0-9A-Za-z]{10}/)||[])[0]||'';
+const lineupsOf=u=>{const k=vidKey(u);return k?S.data.lineups.filter(l=>((l.video||'')+' '+(l.note||'')).includes(k)):[]};
+function openLineup(id){const jump=()=>{S.q.lmF='';S.q.ld=null;go('lineups','');lOpen(id)};if(lDirty())confirmBox('陣容試排有未儲存的變更，要放棄並切換嗎？',jump,'放棄並切換');else jump()}
+const lineupLinks=u=>{const l=lineupsOf(u);return l.length?`<div class="row" style="margin-top:16px">${l.map(x=>`<button onclick="openLineup('${x.id}')">${I('grid')} 看站位：${esc(x.title)}</button>`).join('')}</div>`:''};
 function tipRead(t){const used=S.data.players.filter(p=>(p.items||[]).some(i=>i.tipId===t.id)).length;
   const meta=[esc(t.category||''),'優先度 '+t.priority,t.draft?'待確認・'+fmtMD(t.createdAt)+' 新增':fmtMD(newsTime(t))+(t.approvedBy?' '+esc(who(t.approvedBy))+' 收錄':''),t.defaultKey?'預設攻略':'',t.note?esc(t.src):'',used?`已排進 ${used} 位玩家`:''].filter(Boolean).join('・');
-  return `<article class="read" data-k="${esc(t.id)}">${backBtn()}<div class="muted small">${meta}</div><h2>${esc(t.title)}</h2><div class="row likes">${likeBtn(t)}${likeWho(t)}</div>${refTiles(t.refs)||'<div style="height:16px"></div>'}<div class="body">${md(t.body)}</div>
+  return `<article class="read" data-k="${esc(t.id)}">${backBtn()}<div class="muted small">${meta}</div><h2>${esc(t.title)}</h2><div class="row likes">${likeBtn(t)}${likeWho(t)}</div>${refTiles(t.refs)||'<div style="height:16px"></div>'}${lineupLinks(t.video)}<div class="body" style="margin-top:12px">${md(t.body)}</div>
    ${t.when?`<p class="muted small" style="margin:16px 0 0">適用時機：${esc(t.when)}</p>`:''}${(t.tags||[]).length?`<div style="margin-top:12px">${t.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`:''}${srcHtml(t)}
    <div class="acts">${t.draft?`<button class="primary" onclick="approveTip('${t.id}')">確認收錄</button>`:''}<button onclick="assignTip('${t.id}')">排進玩家</button><button class="ghost" onclick="${t.note?`vEditNote('${t.vid}','${t.nid}')`:`editTip('${t.id}')`}">編輯</button><span style="flex:1"></span><button class="ghost danger" onclick="delTip('${t.id}')">刪除</button></div></article>`}
 function updRead(u){const [view,name]=REFK[u.kind];const l=u.list.map(f=>refItem(u.kind,f));
@@ -1579,7 +1584,7 @@ function lEditor(d){
    ${m.slots?'':`<div class="enemy">${I('up')}敵人方向</div>`}
    <div class="lboard" style="grid-template-columns:repeat(${m.slots?5:m.cols},1fr)">${Array.from({length:n},(_,k)=>cell(k)).join('')}</div>
    <div class="muted small" style="margin:6px 0">從右邊圖鑑拖進格子（或先點圖鑑的塔塔、再點格子）；格子之間可以拖曳交換；拖回圖鑑或按叉叉移除。</div>
-   <label>說明</label><textarea oninput="S.q.ld.note=this.value;lDirtyMark()" placeholder="站位重點、替代塔塔、適用關卡…">${esc(d.note||'')}</textarea>
+   <label>說明</label><textarea oninput="S.q.ld.note=this.value;lDirtyMark()" placeholder="站位重點、替代塔塔、適用關卡…">${esc(d.note||'')}</textarea>${d.video?`<div class="small" style="margin-top:6px">${I('play')} 來源影片：<a href="${esc(d.video)}" target="_blank" rel="noopener">${esc(d.videoTitle||d.video)}</a></div>`:''}
    <div class="row" style="margin-top:10px">${saved?`<button class="ghost danger" onclick="lDelete()">刪除陣容</button><button class="ghost" onclick="lCopy()">複製一份</button>`:''}<span style="flex:1"></span><span id="ldirty" class="small ${dirty?'warn':'muted'}">${dirty?'有未儲存的變更':'已儲存'}</span>${saved?`<button onclick="lOpen('${d.id}',true)">還原</button>`:`<button onclick="S.q.ld=null;render()">取消</button>`}<button class="primary" onclick="lSave()">儲存</button></div>
   </div>`;
 }
