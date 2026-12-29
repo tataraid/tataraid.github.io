@@ -58,12 +58,12 @@
 
 ## 「更新追蹤頻道」（排程平日 8:00、週六日 23:00，也可手動要求）
 
-1. 頻道清單在工具裡：`chDoc().list`（videos 集合中 id='channels' 那筆），每個 `{url,name,platform,any,since,lastSeen}`。使用者在「影片待整理 → 追蹤頻道」增刪。
+1. 頻道清單在工具裡：`chDoc().list`（videos 集合中 id='channels' 那筆），每個 `{url,name,platform,any,kw,since,lastSeen}`。使用者在「影片待整理 → 追蹤頻道」增刪。
 2. 讀最新影片（用 Chrome，同一個新分頁）：
    - YouTube：開 `https://www.youtube.com/@handle/videos` 取 `meta[itemprop=identifier]` 得 channel_id，在 youtube.com 頁面內 `fetch('/feeds/videos.xml?channel_id=..')`，用正規式取 `<yt:videoId>`、`<title>`、`<published>`（DOMParser 會被 TrustedHTML 擋；WebFetch 被 robots 擋）。
    - B 站：開 `https://space.bilibili.com/<mid>/upload/video`，等 3～4 秒，讀 `.upload-video-card`（`a[href*="/video/BV"]` 取 BV 號、`.bili-video-card__title` 取標題、副標含「x小時前／x天前／12月14日」）。
 3. 只看發布日期 ≥ 該頻道 `since` 的影片；已在 `vids()` 裡的（比對 YouTube 影片 id 或 BV 號，網址格式可能不同）跳過。
-4. 篩選：`any` 不是 true 的頻道，標題要含「塔塔冒險隊」或「塔塔冒险队」；有賽季（S5、S6…）、奪金/夺金、人機/人机 一定收；其他由 Claude 判斷是否為攻略（養成、陣容、活動、試煉、強度、平衡、通關…都算；劇情短劇、抽卡開箱、純娛樂不收）。寧可多收。
+4. 篩選：有 `kw` 的頻道一律看 `kw`（就算 `any` 是 true；用「／」分開，不分大小寫，符合一個就收；英文頻道 Clash of Critters、日文頻道 モンサバ／モンスターサバイバル），沒有 `kw` 且 `any` 不是 true 的，標題要含「塔塔冒險隊」或「塔塔冒险队」；直播回放、周邊、抽獎不收；英文、日文影片一樣整理成台版中文；有賽季（S5、S6…）、奪金/夺金、人機/人机 一定收；其他由 Claude 判斷是否為攻略（養成、陣容、活動、試煉、強度、平衡、通關…都算；劇情短劇、抽卡開箱、純娛樂不收）。寧可多收。
 5. 收進來的加成影片：`{id:uid(),url,title,channel:name,publishedAt,auto:true,status:'todo',createdAt:now(),createdBy:me(),_localOnly:true}` → `touch('videos',v)`；更新頻道 `lastSeen`（最新看到的影片日期）與 `chDoc().lastRun=now()`，`touch('videos',chDoc())`。
 6. 接著照「整理影片」把待整理的都整理到「待過濾」。回報新增哪些、跳過哪些（附原因）。
 
@@ -79,7 +79,7 @@
 
 - 左側分四組：小隊（玩家、陣容試排）、影片（最新消息、影片待整理）、攻略（主線陣容、道館陣容、首領挑戰）、資料（圖鑑）（使用者 2026-12-25 調整）。
 - 最新消息、影片待整理是左右兩欄：桌機版高度鎖在視窗內（`fitMdg`），左右各自在框內捲動，重新整理畫面時保留左欄捲動位置；手機版維持單欄。
-- 玩家列表一人一塊，T4／T3／T2 三欄等寬、每欄固定 18 格（`SLOT`），超過顯示 +N；新增塔塔不可以改變版面。
+- 玩家頁：登入者自己的玩家卡（`p.member===me()`）放最上面完整顯示，其他人縮成小卡並預設收起（使用者 2026-12-29 要求）；沒有對應玩家卡的人直接看到全部小卡。完整的玩家卡一人一塊，T4／T3／T2 三欄等寬、每欄固定 18 格（`SLOT`），超過顯示 +N；新增塔塔不可以改變版面。
 - 顏色一律用 `:root` 變數（淺色與 `data-theme=dark` 黑金各一組），不要寫死色碼；黑金取自 ark_raid 的 arkgold。
 - 陣容參考不比對玩家持有（使用者決定：同一隻就能用，沒過是練度問題）。
 
