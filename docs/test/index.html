@@ -344,7 +344,7 @@ button.brand{width:100%;flex:none;border:0;background:transparent;text-align:lef
 @media(max-width:1180px){.rinfo:not(.sel){display:none}
   .rinfo.sel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:25;max-height:56vh;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
   .rinfo.sel .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
-@media(max-width:820px){.rinfo.sel{bottom:calc(64px + env(safe-area-inset-bottom))}.trow{grid-template-columns:1fr;gap:8px}.trow .th b{display:inline;font-size:18px;margin-left:8px}.trow .rrow{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}}
+@media(max-width:820px){.rinfo.sel{bottom:calc(64px + env(safe-area-inset-bottom))}.trow{grid-template-columns:1fr;gap:8px}.trow .th b{display:inline;font-size:18px}}
 /* 活動規劃 */
 .evcal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .evc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;font-size:12px;color:var(--sub);background:var(--panel);min-width:0}
@@ -365,7 +365,6 @@ button.brand{width:100%;flex:none;border:0;background:transparent;text-align:lef
 .evc2{display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .refp{display:inline-flex;align-items:center;gap:6px;white-space:normal;padding:3px 10px}.refp img{width:22px;height:22px;object-fit:contain}
 @media(max-width:1000px){.evcal{grid-template-columns:repeat(3,minmax(0,1fr))}.evrow{grid-template-columns:48px minmax(0,1fr);align-items:start}.evact{grid-column:1/-1;justify-content:flex-start}.evnext{max-width:none;text-align:left}}
-@media(max-width:480px){.evcal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mlist{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
 .mlist .gh{font-size:13px;color:var(--sub);padding:10px 12px 4px;display:flex;gap:6px;align-items:baseline}.mlist .gh.hot{color:var(--accent)}
 .mrow{display:flex;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 12px;font-size:14px;line-height:22px;color:var(--ink);cursor:pointer;align-items:flex-start;margin:0}
@@ -453,6 +452,41 @@ select option{background:var(--panel);color:var(--ink)}
   .top .sync{display:inline}
   .read{padding:16px}.toast{bottom:84px}#updbar{bottom:84px;width:calc(100% - 32px)}
 }
+/* 手機 */
+.shh{display:inline-flex;align-items:center;gap:8px}.shh img{width:36px;height:36px;object-fit:contain}
+.mob,.hjump{display:none}.hsec{scroll-margin-top:12px;min-width:0}.fchips{display:contents}
+.tpick{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}.tpick button{min-width:40px;height:36px;padding:0 8px}.tpick button.on{border-color:var(--accent);color:var(--accent);background:var(--sel)}
+.tfav{margin-left:auto;display:inline-flex;align-items:center;justify-content:center}.tfav .ic{width:18px;height:18px}.tfav.on .ic{fill:var(--star);stroke:var(--star)}
+.trow button.th{background:transparent;border:0;padding:0;text-align:left;border-radius:6px}.trow .th .ic{width:14px;height:14px;color:var(--sub)}
+.ledit>.back{display:none}
+@media(hover:none){.rc .rx,.rc.on .rx,.rc:hover .rx,.lc .rx{display:none}.lc.on .rx{display:inline-flex}.trow .rc .fav{pointer-events:none;width:18px;height:18px;top:0;right:1px}.trow .rc .fav:not(.on){display:none}.trow .rc .fav .ic{width:13px;height:13px}}
+@media(max-width:1000px){
+  .mob{display:revert}.dsk,.ldex{display:none!important}
+  .lgrid:not(.open)>.ledit{display:none}.lgrid.open>.llist{display:none}.ledit>.back{display:inline-flex;margin:-4px 0 8px -8px}
+}
+@media(max-width:820px){
+  input:not([type=checkbox]):not([type=radio]):not(.tname):not(.ltitle),select,textarea{font-size:16px!important}   /* 小於 16px 時 iPhone 點輸入框會自動放大畫面 */
+  .toast{top:12px;bottom:auto;left:16px;right:16px;text-align:center}
+  .hsec{scroll-margin-top:60px}
+  .hjump{display:flex;gap:4px;position:sticky;top:0;z-index:20;background:var(--bg);margin:-6px -16px 0;padding:6px 16px}
+  .hjump button{flex:1;height:40px;padding:0;font-size:14px;background:var(--panel)}
+  .tabs{margin-bottom:8px}
+  .rown{padding:12px}
+  .fchips{display:flex;gap:6px;order:9;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;padding:4px 0}.fchips::-webkit-scrollbar{display:none}.fchips .chip{flex:none;height:36px}
+  .trow{padding:8px 0;gap:4px}.trow:has(>.muted){grid-template-columns:auto 1fr;align-items:center;gap:12px}
+  .trow button.th{display:flex;align-items:center;gap:8px;min-height:32px}.trow .th b{margin:0}
+  .trow .rrow{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .trow .rc{padding:4px 2px}.trow .rc img{width:44px;height:44px}.trow .rc .nm{font-size:11px;gap:2px}.trow .rc .nm .el{width:7px;height:7px;flex:none}
+  .qrow{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:0 12px 4px;scrollbar-width:none}.qrow::-webkit-scrollbar{display:none}.qrow .arrow{display:none}
+  .evcal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:128px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.evcal::-webkit-scrollbar{display:none}
+  .evx{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.evx::-webkit-scrollbar{display:none}.evx>*{flex:none}.evx .chip{height:36px}
+  .evact{flex-wrap:nowrap;gap:8px}.evact .evst:not(.ok){display:none}.evb{margin-left:auto}.evb button{padding:0 10px;height:40px;font-size:14px;white-space:nowrap}.stin{white-space:nowrap}
+  .rinfo.sel{display:flex;flex-direction:column;max-height:62vh}.rinfo.sel>.thumb{display:none}.rinfo.sel .need{order:5}.rinfo.sel .col{margin-top:10px}.rinfo.sel .col button{min-height:44px}
+  .tpick{margin:0}.tpick button{height:44px;min-width:48px}
+  .feedrow input[type=checkbox]{width:22px;height:22px}
+  .modal{padding:16px}.modal-bg{padding:16px 8px}.modal #pkq{flex:1 0 100%!important}.modal .chip{min-height:36px}
+  .modal .mon{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.modal .mon .m{padding:6px 2px;min-width:0}.modal .mon .m img{width:52px;height:52px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .top h1{white-space:nowrap}
 .modal .nav{width:100%;height:44px}
@@ -477,7 +511,7 @@ select option{background:var(--panel);color:var(--ink)}
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.13.1';
+const APP_VERSION='0.14.0';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -689,7 +723,10 @@ function navCounts(){const nw=k=>{const n=freshRefs(k).length;return n?`新 ${n}
 function navBtn([k,t,ic],c){return `<button class="nav ${S.view===k?'on':''}" onclick="go('${k}','')">${I(ic)}<span>${t}</span>${c[k]?`<span class="n ${typeof c[k]==='string'?'hot':''}">${c[k]}</span>`:''}</button>`}
 function navSettings(){return `<button class="nav ${S.view==='settings'?'on':''}" onclick="go('settings','${S.reqs.length?'members':''}')">${I('gear')}<span>設定</span>${S.reqs.length?`<span class="n hot">申請 ${S.reqs.length}</span>`:''}</button>`}
 function moreMenu(){const c=navCounts();modal(`<h2>更多</h2><div>${NAV.map(([g,it])=>`<div class="navg">${g}</div>${it.map(x=>navBtn(x,c)).join('')}`).join('')}<div class="navg">其他</div>${navSettings()}</div>`)}
+const isNarrow=()=>matchMedia('(max-width:1000px)').matches;   // 手機版面：清單和內容分開看、沒有拖曳
+const HS='.qrow,.evcal,.evx,.fchips,.seg,.hjump';let hsView='';   // 橫向捲動的列，重畫後保留位置
 function render(){
+  const hs=hsView===S.view?[...document.querySelectorAll(HS)].map(e=>e.scrollLeft):[];hsView=S.view;
   const app=$('#app');
   if(S.auth!=='ok'){const n=$('#g_name');const keep=n&&n.value;app.innerHTML=gateHtml();const m=$('#g_name');if(m&&keep)m.value=keep;Prefs.paint();return}
   const c=navCounts();
@@ -707,6 +744,7 @@ function render(){
     <nav class="botnav">${bot.map(([k,t,ic])=>`<button class="${S.view===k?'on':''}" onclick="go('${k}','')">${I(ic)}${t}</button>`).join('')}<button class="${bot.some(b=>b[0]===S.view)?'':'on'}" onclick="moreMenu()">${I('more')}${S.reqs.length?`更多 ${S.reqs.length}`:'更多'}</button></nav></div>`;
   fitMdg();sc.forEach(([q,y])=>{const e=$(q);if(e&&y)e.scrollTop=y});
   {const r=$('.mdg .read');if(r&&rdKeep&&rdKeep[0]&&rdKeep[0]===(r.dataset.k||''))r.scrollTop=rdKeep[1]}
+  if(hs.length){const n=[...document.querySelectorAll(HS)];if(n.length===hs.length)n.forEach((e,i)=>{if(hs[i])e.scrollLeft=hs[i]})}
   Prefs.paint();
 }
 /* 左右兩欄（最新消息、影片待整理）：桌機版鎖在視窗高度內，各自在框內捲動 */
@@ -718,7 +756,7 @@ function gateHtml(){
   const head=(t,sub)=>`<h1>${t}</h1><p class="muted" style="margin:0 0 20px">${sub}</p>`;
   const other=`<button class="ghost" style="margin-top:12px" onclick="Cloud.logout()">換個信箱</button>`;
   if(S.auth==='loading')inner=trio+head('塔塔冒險隊','連線中…');
-  else if(S.auth==='signedout')inner=trio+head('塔塔冒險隊','小隊共用的養成與攻略'+(IS_TEST?'・測試服':''))+`<button class="primary big" onclick="Cloud.login()">用 Google 信箱登入</button><p class="muted small">第一次登入填個暱稱、送出申請就好</p>`;
+  else if(S.auth==='signedout')inner=trio+head('塔塔冒險隊','小隊共用的養成與攻略'+(IS_TEST?'・測試服':''))+`<button class="primary big" onclick="Cloud.login()">用 Google 信箱登入</button>${inAppHtml()}<p class="muted small">第一次登入填個暱稱、送出申請就好</p>`;
   else if(S.auth==='denied'){const st=S.req&&S.req.status;
     if(st==='pending')inner=`<div style="color:var(--accent)"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${ICONS.clock}</svg></div>`+head('等待許可',`「${esc(S.req.name)}」的申請已送給管理員。<br>通過後這個畫面會自動進入，不用重新登入。`)+`<button onclick="Cloud.logout()">換個信箱</button>`;
     else inner=trio+head('申請加入小隊',esc(me())+(st==='rejected'?'<br>上次的申請沒有通過，可以重新送出':''))+`<label for="g_name">遊戲暱稱</label><input id="g_name" maxlength="20" value="${esc((S.req&&S.req.name)||'')}" onkeydown="if(event.key==='Enter')sendReq()"><button class="primary big" onclick="sendReq()">送出申請</button>${other}`}
@@ -726,6 +764,9 @@ function gateHtml(){
   else inner=head('發生錯誤',esc(S.authMsg||''))+`<button onclick="location.reload()">重新整理</button>`;
   return `<div class="gate"><div class="box">${inner}</div></div>`;
 }
+/* LINE、FB 等 App 內建的瀏覽器，Google 會擋登入 */
+function inAppHtml(){const u=navigator.userAgent;const line=/ Line\//i.test(u);if(!line&&!/FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u))return'';
+  return `<div class="aireq small" style="margin-top:12px;text-align:left">你是從 App 裡面打開的，Google 可能會擋登入。${line?'<br><a style="margin:0" href="'+esc(location.origin+location.pathname)+'?openExternalBrowser=1">改用手機瀏覽器開啟</a>':'請點右上角選單，選「用瀏覽器開啟」（Chrome 或 Safari）。'}</div>`}
 async function sendReq(){const n=$('#g_name').value.trim();if(!n)return toast('請填遊戲暱稱');
   try{await Cloud.sendReq(n);toast('已送出申請')}catch(e){toast(e.code==='permission-denied'?'申請功能還沒開通，請先把信箱傳給管理員':'送出失敗：'+(e.code||e.message))}}
 function topbar(title,right='',seg=''){return `<div class="top"><h1 class="${seg?'fit':''}">${title}</h1>${seg}${right}<span class="sync ${S.sync==='ok'?'ok':S.sync==='err'?'err':''}">${esc(S.syncMsg)}</span></div>`}
@@ -738,7 +779,7 @@ const fmtMD=t=>{if(!t)return'';const d=new Date(t);return (d.getFullYear()===new
 
 /* ---------------- Modal ---------------- */
 let modalCb=null;
-function modal(html,onClose){closeModal();const d=document.createElement('div');d.className='modal-bg';d.id='modal';d.innerHTML=`<div class="modal">${html}</div>`;d.addEventListener('mousedown',e=>{if(e.target===d)closeModal()});document.body.appendChild(d);modalCb=onClose||null;const f=d.querySelector('input:not([type=checkbox]):not([type=radio]),textarea');if(f&&!f.dataset.nofocus)f.focus()}
+function modal(html,onClose){closeModal();const d=document.createElement('div');d.className='modal-bg';d.id='modal';d.innerHTML=`<div class="modal">${html}</div>`;d.addEventListener('mousedown',e=>{if(e.target===d)closeModal()});document.body.appendChild(d);modalCb=onClose||null;const f=d.querySelector('input:not([type=checkbox]):not([type=radio]),textarea');if(f&&!f.dataset.nofocus&&!matchMedia('(hover:none)').matches)f.focus()}
 function closeModal(){const m=$('#modal');if(m){m.remove();if(modalCb){const c=modalCb;modalCb=null;c()}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function confirmBox(msg,yes,label='確定刪除'){modal(`<h2>確認</h2><p>${esc(msg)}</p><div class="actions"><button onclick="closeModal()">取消</button><button class="danger solid" id="cy">${esc(label)}</button></div>`);$('#cy').onclick=()=>{closeModal();yes()}}
@@ -827,7 +868,7 @@ function playerView(p){
   const tabs=[['main','總覽'],['items','養成規劃'],['logs','記錄']];
   const home=p===myPlayer();const rest=home?sortedPlayers().filter(x=>x!==p):[];
   return topbar(`${home?'':`<button class="ghost" onclick="go('players','')" title="回首頁" aria-label="回首頁">${I('back')}</button>`}<input class="tname" value="${esc(p.name)}" title="點一下修改名字" onchange="renamePlayer('${p.id}',this.value)" onkeydown="if(event.key==='Enter')this.blur()">${p.gameName?` <span class="muted small">${esc(p.gameName)}</span>`:''}`,
-    `<label class="row small" style="margin:0;color:var(--sub)">玩家等級 <input type="number" min="1" style="width:84px" value="${esc(playerLv(p))}" placeholder="例如 520" onchange="setProg('${p.id}','playerLv',this.value);render()"></label><button class="ghost" onclick="editPlayer('${p.id}')">其他設定</button>${home?`<button class="ghost" style="gap:6px" aria-expanded="${restOpen}" onclick="toggleRest()">其他玩家 <span class="num">${rest.length}</span>${I(restOpen?'down':'right')}</button>`:''}`)+
+    `<label class="row small" style="margin:0;color:var(--sub)">玩家等級 <input type="number" min="1" style="width:84px" value="${esc(playerLv(p))}" placeholder="填等級" onchange="setProg('${p.id}','playerLv',this.value);render()"></label><button class="ghost" onclick="editPlayer('${p.id}')">其他設定</button>${home?`<button class="ghost" style="gap:6px" aria-expanded="${restOpen}" onclick="toggleRest()">其他玩家 <span class="num">${rest.length}</span>${I(restOpen?'down':'right')}</button>`:''}`)+
    (home&&restOpen?`<div class="pminis pother">${rest.map(miniP).join('')}<button class="pmini padd" onclick="editPlayer()">＋ 新增玩家</button></div>`:'')+
    `<div class="tabs">${tabs.map(([k,t])=>`<button class="tab ${tab===k?'on':''}" onclick="S.sub.ptab='${k}';render()">${t}</button>`).join('')}</div>`+PTab[tab](p);
 }
@@ -944,8 +985,8 @@ function evPlan(pid,fid,k){const p=rst(P(pid));const c=famForm(p,fid);const n=ev
   if(p.items.some(i=>i.title===title&&i.status!=='done'))return toast('養成規劃裡已經有這項');
   p.items.push({aid:uid(),status:'todo',assignedAt:now(),createdBy:me(),order:p.items.length,title,category:S.data.cats.includes('養成')?'養成':(S.data.cats.includes('其他')?'其他':S.data.cats[0]||''),priority:'中',due:evDue(k),body:(n.star?`需要 ${n.star} 星\n`:'')+n.tasks.map(t=>'- '+t).join('\n'),note:'',refs:[c.id],updatedAt:now()});
   touch('players',p);toast('已加入養成規劃');render()}
-const EVN=6;   // 「現在能推進」先列前 6 隻，其餘按「顯示全部」
-function evPanel(p){
+function evPanel(p){const EVN=isNarrow()?3:6;   // 「現在能推進」先列前幾隻，其餘按「顯示全部」
+
   const L=calList(6);const k=EV[S.q.evK]?S.q.evK:L[0].k;const g=evGroups(p,k);const slot=L.find(x=>x.k===k);
   const cnt=x=>evGroups(p,x).now.length;const q=k==='raft'&&[...g.now,...g.later,...g.none].some(r=>[r.n,r.n2].some(n=>n&&n.evs.some(x=>x.k===k&&x.q)));
   const best=g.now.find(r=>r.gap===0&&r.rank<999)||g.now.find(r=>r.gap===0);
@@ -1112,23 +1153,26 @@ function aiExport(pid){const txt=aiPack(P(pid));const ok=()=>toast('已複製，
 PTab.main=function(p){
   rst(p);if(!S.game)return '<div class="panel empty">資料載入中…</div>';const pid=p.id;
   return `<div class="rgrid ${infoOpen?'':'infoclosed'}"><div class="rleft">
-   ${heldPanel(p)}
-   <div class="panel rz" ${zoneAttr(pid,'queue')}><h3>養成順序 <span class="muted small">左邊最優先，拖曳可調換；圖示是要打的活動</span></h3>
-     <div class="rrow">${p.queue.map((fid,i)=>(i?'<span class="arrow">'+I('right')+'</span>':'')+rchip(p,fid,'queue',i)).join('')}${addSlot(pid,'queue','加入養成順序')}</div></div>
-   ${evPanel(p)}
-   ${aiPanel(p)}
-   ${feedPanel(p)}
+   <div class="hjump">${[['held','持有'],['queue','順序'],['ev','活動'],['ai','推薦'],['feed','餵食']].map(([k,t])=>`<button onclick="document.getElementById('h-${k}').scrollIntoView({block:'start'})">${t}</button>`).join('')}</div>
+   <div class="hsec" id="h-held">${heldPanel(p)}</div>
+   <div class="panel rz hsec" id="h-queue" ${zoneAttr(pid,'queue')}><h3>養成順序 <span class="muted small">左邊最優先，<span class="dsk">拖曳可調換</span><span class="mob">點一隻可調前後</span>；圖示是要打的活動</span></h3>
+     <div class="rrow qrow">${p.queue.map((fid,i)=>(i?'<span class="arrow">'+I('right')+'</span>':'')+rchip(p,fid,'queue',i)).join('')}${addSlot(pid,'queue','加入養成順序')}</div></div>
+   <div class="hsec" id="h-ev">${evPanel(p)}</div>
+   <div class="hsec" id="h-ai">${aiPanel(p)}</div>
+   <div class="hsec" id="h-feed">${feedPanel(p)}</div>
   </div>${infoPanel(p)}</div>`;
 };
 /* 持有塔塔：T4／T3／T2／T1 各一排；最愛排前面，其餘同屬性排在一起 */
+let tfold=(()=>{try{return JSON.parse(localStorage.getItem('tataSquad.tfold')||'{}')||{}}catch(e){return {}}})();
+function tFold(t){tfold[t]=!tfold[t];try{localStorage.setItem('tataSquad.tfold',JSON.stringify(tfold))}catch(e){}render()}
 function heldPanel(p){const pid=p.id,el=S.q.rEl||'';const c=dojoCalc(p);
   const all=Object.entries(p.roster).map(([fid,r])=>({fid,r,t:G.form[r.form]})).filter(x=>x.t);
   const list=all.filter(x=>!el||(el==='fav'?x.r.fav:x.t.element===el)).sort((a,b)=>(!!b.r.fav-!!a.r.fav)||ELS.indexOf(a.t.element)-ELS.indexOf(b.t.element));
   const chip=(k,h)=>`<button class="chip ${el===k?'on':''}" aria-pressed="${el===k}" onclick="S.q.rEl='${k}';render()">${h}</button>`;
   return `<div class="panel rz rown" ${zoneAttr(pid,'roster')}><div class="row rhead"><h3>持有塔塔 <span class="muted small">${all.length} 隻</span></h3>
-    ${chip('','全部')}${chip('fav',`${I('star','fv')}最愛 ${all.filter(x=>x.r.fav).length}`)}${ELS.map(e=>chip(e,`<span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}`)).join('')}
+    <div class="fchips">${chip('','全部')}${chip('fav',`${I('star','fv')}最愛 ${all.filter(x=>x.r.fav).length}`)}${ELS.map(e=>chip(e,`<span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}`)).join('')}</div>
     <span style="flex:1"></span><button class="primary" onclick="addRoster('${pid}')">＋ 加入塔塔</button></div>
-   ${all.length?[4,3,2,1].map(t=>{const l=list.filter(x=>x.t.tier===t);return `<div class="trow rz t${t}" ${zoneAttr(pid,'tier:'+t)}><div class="th">T${t}<b>${l.length}</b></div>${l.length?`<div class="rrow">${l.map(x=>rchip(p,x.fid,'roster',0)).join('')}</div>`:'<div class="muted small">沒有</div>'}</div>`}).join(''):'<div class="empty">還沒有登記塔塔，按「加入塔塔」一次選好</div>'}
+   ${all.length?[4,3,2,1].map(t=>{const l=list.filter(x=>x.t.tier===t);return `<div class="trow rz t${t}" ${zoneAttr(pid,'tier:'+t)}><button class="th" aria-expanded="${!tfold[t]}" title="收合或展開" onclick="tFold(${t})">T${t}<b>${l.length}</b>${I(tfold[t]?'right':'down')}</button>${tfold[t]&&l.length?'<div class="muted small">已收合</div>':l.length?`<div class="rrow">${l.map(x=>rchip(p,x.fid,'roster',0)).join('')}</div>`:'<div class="muted small">沒有</div>'}</div>`}).join(''):'<div class="empty">還沒有登記塔塔，按「加入塔塔」一次選好</div>'}
    </div>`}
 function infoPanel(p){
   const narrow=matchMedia('(max-width:1180px)').matches;   // 窄螢幕：選了塔塔才從底部浮出
@@ -1136,15 +1180,16 @@ function infoPanel(p){
   const s=S.q.rsel&&S.q.rsel.pid===p.id?S.q.rsel:null;const pid=p.id;
   let body='<div class="muted small">點一隻塔塔，這裡會顯示它下一階的進化條件和操作。</div>';
   if(s&&famForm(p,s.fid)){const fid=s.fid;const own=!!p.roster[fid];const inQ=p.queue.includes(fid);
-    body=`<img class="thumb" style="width:64px;height:64px" src="${img(famForm(p,fid).id)}">${needHtml(p,fid)}
+    body=`<img class="thumb" style="width:64px;height:64px" src="${img(famForm(p,fid).id)}">
+     ${own?`<div class="tpick"><span class="small muted">現在是</span>${G.fam[fid].forms.map(id=>G.form[id]).filter(Boolean).map(f=>`<button class="${f.id===p.roster[fid].form?'on':''}" aria-pressed="${f.id===p.roster[fid].form}" onclick="setTier('${pid}','${fid}',${f.tier})">T${f.tier}</button>`).join('')}<button class="tfav ${p.roster[fid].fav?'on':''}" aria-pressed="${!!p.roster[fid].fav}" aria-label="最愛" title="最愛" onclick="toggleFav('${pid}','${fid}')">${I('star')}</button></div>`:''}
+     ${needHtml(p,fid)}
      <div class="col">
       ${s.src==='queue'?`<div class="row"><button style="flex:1" onclick="rShift('${pid}',${s.idx},-1)" ${s.idx?'':'disabled'}>${I('left')}提前</button><button style="flex:1" onclick="rShift('${pid}',${s.idx},1)" ${s.idx<p.queue.length-1?'':'disabled'}>延後 →</button></div>`:`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'queue')" ${inQ?'disabled':''}>${inQ?'已在養成順序':'加入養成順序'}</button>`}
       ${p.feed.includes(fid)?`<button onclick="rRemove('${pid}','feed',${p.feed.indexOf(fid)})">移出優先餵食</button>`:`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'feed')">加入優先餵食</button>`}
-      ${own&&nextForm(p,fid)?`<button onclick="tierUp('${pid}','${fid}')">已升到 T${nextForm(p,fid).tier}</button>`:''}
       ${own?`<button onclick="editRoster('${pid}','${fid}')">編輯（型態、閃光、備註）</button>`:`<button onclick="ownFam('${pid}','${fid}')">登記為持有</button>`}
       ${s.src!=='roster'?`<button class="ghost danger" onclick="rRemove('${pid}','${s.src}',${s.idx})">從這區移除</button>`:''}
       ${own?`<button class="ghost danger" onclick="delRoster('${pid}','${fid}')">移除這隻塔塔</button>`:''}</div>`}
-  return `<div class="panel rinfo ${s?'sel':''}"><div class="row" style="margin-bottom:8px"><h3 style="margin:0;flex:1">塔塔資訊</h3>${narrow?`<button class="ghost small" aria-label="關閉塔塔資訊" onclick="S.q.rsel=null;render()">${I('x')}</button>`:`<button class="ghost small" onclick="toggleInfo()">收合 ${I('right')}</button>`}</div>${body}</div>`;
+  return `<div class="panel rinfo ${s?'sel':''}"><div class="row" style="margin-bottom:8px"><h3 style="margin:0;flex:1">${narrow&&s&&famForm(p,s.fid)?`<span class="shh"><img src="${img(famForm(p,s.fid).id)}" alt="">${esc(formName(famForm(p,s.fid).id))}</span>`:'塔塔資訊'}</h3>${narrow?`<button class="ghost small" aria-label="關閉塔塔資訊" onclick="S.q.rsel=null;render()">${I('x')}</button>`:`<button class="ghost small" onclick="toggleInfo()">收合 ${I('right')}</button>`}</div>${body}</div>`;
 }
 function rTap(e,pid){
   const d=e.currentTarget.dataset;const s=S.q.rsel;const idx=+d.idx;
@@ -1179,8 +1224,7 @@ function rAdd(pid,zone,title){
 }
 function toggleFav(pid,fid){const p=rst(P(pid));const r=p.roster[fid];if(!r)return;r.fav=!r.fav;touch('players',p);render()}
 function ownFam(pid,fid){const p=rst(P(pid));p.roster[fid]={form:famForm(p,fid).id};touch('players',p);render()}
-function tierUp(pid,fid){const to=nextForm(rst(P(pid)),fid);if(!to)return toast('已經是最高階');setTier(pid,fid,to.tier)}
-/* 改成指定階數（拖到 T1～T4 那一排，或按「已升到」）：往上升時移出養成順序，可復原 */
+/* 改成指定階數（拖到 T1～T4 那一排，或在塔塔資訊點階數）：往上升時移出養成順序，可復原 */
 let tierUndo=null;
 function setTier(pid,fid,tier){
   const p=rst(P(pid));const from=famForm(p,fid);if(!p.roster[fid]||!from||from.tier===tier)return;
@@ -1221,7 +1265,8 @@ function editRoster(pid,fid){
    <div class="actions"><button class="danger" onclick="delRoster('${pid}','${fid}')">移除</button><span style="flex:1"></span><button onclick="showFamily('${fid}')">看圖鑑</button><button onclick="closeModal()">取消</button><button class="primary" onclick="saveRoster('${pid}','${fid}')">儲存</button></div>`);
 }
 function saveRoster(pid,fid){const p=P(pid);const r=p.roster[fid];const f=document.querySelector('#modal input[name=rf]:checked');if(f)r.form=f.value;delete r.stars;delete r.lv;r.glitter=!!$('#r_gl').value;r.note=$('#r_note').value.trim();touch('players',p);closeModal();render()}
-function delRoster(pid,fid){const p=rst(P(pid));delete p.roster[fid];p.queue=p.queue.filter(x=>x!==fid);p.feed=p.feed.filter(x=>x!==fid);TEAMS.forEach(([k])=>p.teams[k]=p.teams[k].filter(x=>x!==fid));S.q.rsel=null;touch('players',p);closeModal();render()}
+function delRoster(pid,fid){const p=rst(P(pid));const nm=formName(famForm(p,fid).id),bak=JSON.stringify({roster:p.roster[fid],queue:p.queue,feed:p.feed,teams:p.teams});delete p.roster[fid];p.queue=p.queue.filter(x=>x!==fid);p.feed=p.feed.filter(x=>x!==fid);TEAMS.forEach(([k])=>p.teams[k]=p.teams[k].filter(x=>x!==fid));S.q.rsel=null;touch('players',p);closeModal();render();
+  toast(`已移除 ${nm}`,()=>{const p=P(pid);if(!p)return;const b=JSON.parse(bak);p.roster[fid]=b.roster;p.queue=b.queue;p.feed=b.feed;p.teams=b.teams;touch('players',p);render()})}
 
 /* 陣容 */
 PTab.lineups=function(p){
@@ -1556,21 +1601,21 @@ View.lineups=function(){
   if(!S.q.ld&&list.length)S.q.ld=lNorm(JSON.parse(JSON.stringify(list[0])));   // 進來直接打開最近的陣容
   const d=S.q.ld;const n=k=>all.filter(l=>l.mode===k).length;
   return topbar('陣容試排',`<button class="primary" onclick="lNew()">＋ 新增陣容</button>`,`<div class="seg">${segBtn(!mf,'全部',"S.q.lmF='';render()",all.length)}${segBtn(mf==='like','有用',"S.q.lmF='like';render()",all.filter(nl).length||'')}${Object.entries(LMODE).map(([k,m])=>segBtn(mf===k,m.name,`S.q.lmF='${k}';render()`,n(k)||'')).join('')}</div>`)+
-  `<div class="lgrid">
+  `<div class="lgrid ${S.q.mOpen?'open':''}">
    <div class="panel llist">${list.length?list.map(l=>{const m=lmodeOf(l);return `<button class="lrow2 ${d&&d.id===l.id?'on':''}" onclick="lSwitch('${l.id}')">${miniCells(lFlat(l),m.cols||5)}<span style="min-width:0"><b>${esc(l.title||'（未命名）')}</b><span class="muted small">${[m.name+(l.side?' '+l.side:''),lCount(l)+' 隻',l.player&&P(l.player)?P(l.player).name:'',fmtMD(lOrd(l)),nl(l)?nl(l)+' 人覺得有用':''].filter(Boolean).map(esc).join('・')}</span></span></button>`}).join(''):`<div class="empty">${mf==='like'?'還沒有人按讚。打開陣容按「有用」，就會收在這裡':'這個玩法還沒有陣容'}</div>`}</div>
    ${d?lEditor(d):'<div class="panel empty">按「＋ 新增陣容」開始排</div>'}
    ${d?lDex(d):'<div></div>'}
   </div>`;
 };
 function lDirty(){const d=S.q.ld;if(!d)return false;const sv=S.data.lineups.find(x=>x.id===d.id);return sv?JSON.stringify(lPick(sv))!==JSON.stringify(lPick(d)):lCount(d)>0||!!d.title}
-function lSwitch(id){if(S.q.ld&&S.q.ld.id===id)return;if(lDirty())confirmBox('目前的陣容有未儲存的變更，要放棄並切換嗎？',()=>lOpen(id),'放棄並切換');else lOpen(id)}
+function lSwitch(id){if(S.q.ld&&S.q.ld.id===id){S.q.mOpen=true;render();return}if(lDirty())confirmBox('目前的陣容有未儲存的變更，要放棄並切換嗎？',()=>lOpen(id),'放棄並切換');else lOpen(id)}
 function lEditor(d){
   const m=lmodeOf(d);const saved=S.data.lineups.find(x=>x.id===d.id);const dirty=!saved||JSON.stringify(lPick(saved))!==JSON.stringify(lPick(d));
   const cell=(k)=>{const raw=lGet(d,k);const id=cid(raw);const t=id&&G.form[id];const pl=m.pp&&t?cpl(raw):'';const sel=S.q.lsel&&S.q.lsel.k===k;
     return `<div class="lc ${t?'f':''} ${pl?'pl-'+pl:''} ${sel?'on':''} ${m.slots&&k===0?'first':''}" data-k="${k}" ondragover="lOver(event,this)" ondragleave="this.classList.remove('over')" ondrop="lDrop(event,${k})" onclick="lCellTap(${k})" ${t?`draggable="true" ondragstart="lDragCell(event,${k})"`:''}>
       ${m.slots?`<span class="ln">${k+1}</span>`:''}${pl?`<span class="pp" onclick="event.stopPropagation();lTogglePP(${k})" title="切換 P1／P2">${pl}</span>`:''}${t?`<img src="${img(t.id)}" draggable="false"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div><span class="rx" onclick="event.stopPropagation();lClear(${k})" title="移除" aria-label="移除">${I('x')}</span>`:''}</div>`};
   const n=m.slots||m.rows*m.cols;
-  return `<div class="panel ledit">
+  return `<div class="panel ledit">${backBtn()}
    <div class="row"><input class="ltitle" value="${esc(d.title)}" placeholder="主題，例如：火系推 36 章" oninput="S.q.ld.title=this.value;lDirtyMark()"></div>
    ${saved?`<div class="row likes" style="margin-top:8px">${likeBtn(saved,'lLike')}${likeWho(saved)}</div>`:''}
    <div class="row" style="margin:8px 0">
@@ -1581,9 +1626,10 @@ function lEditor(d){
    ${m.hint?`<div class="muted small" style="margin-bottom:6px">${esc(m.hint)}</div>`:''}
    ${m.slots?'':`<div class="enemy">${I('up')}敵人方向</div>`}
    <div class="lboard" style="grid-template-columns:repeat(${m.slots?5:m.cols},1fr)">${Array.from({length:n},(_,k)=>cell(k)).join('')}</div>
-   <div class="muted small" style="margin:6px 0">從右邊圖鑑拖進格子（或先點圖鑑的塔塔、再點格子）；格子之間可以拖曳交換；拖回圖鑑或按叉叉移除。</div>
+   <div class="muted small mob" style="margin:6px 0">點空格選塔塔；點一隻再點另一格就會對調；點一隻後按叉叉移除。</div>
+   <div class="muted small dsk" style="margin:6px 0">從右邊圖鑑拖進格子（或先點圖鑑的塔塔、再點格子）；格子之間可以拖曳交換；拖回圖鑑或按叉叉移除。</div>
    <label>說明</label><textarea oninput="S.q.ld.note=this.value;lDirtyMark()" placeholder="站位重點、替代塔塔、適用關卡…">${esc(d.note||'')}</textarea>${d.video?`<div class="small" style="margin-top:6px">${I('play')} 來源影片：<a href="${esc(d.video)}" target="_blank" rel="noopener">${esc(d.videoTitle||d.video)}</a></div>`:''}
-   <div class="row" style="margin-top:10px">${saved?`<button class="ghost danger" onclick="lDelete()">刪除陣容</button><button class="ghost" onclick="lCopy()">複製一份</button>`:''}<span style="flex:1"></span><span id="ldirty" class="small ${dirty?'warn':'muted'}">${dirty?'有未儲存的變更':'已儲存'}</span>${saved?`<button onclick="lOpen('${d.id}',true)">還原</button>`:`<button onclick="S.q.ld=null;render()">取消</button>`}<button class="primary" onclick="lSave()">儲存</button></div>
+   <div class="row" style="margin-top:10px">${saved?`<button class="ghost danger" onclick="lDelete()">刪除陣容</button><button class="ghost" onclick="lCopy()">複製一份</button>`:''}<span style="flex:1"></span><span id="ldirty" class="small ${dirty?'warn':'muted'}">${dirty?'有未儲存的變更':'已儲存'}</span>${saved?`<button onclick="lOpen('${d.id}',true)">還原</button>`:`<button onclick="S.q.ld=null;S.q.mOpen=false;render()">取消</button>`}<button class="primary" onclick="lSave()">儲存</button></div>
   </div>`;
 }
 function lDex(d){
@@ -1607,8 +1653,8 @@ const lOrd=l=>l.ord||l.updatedAt||0;
 function lLike(id){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;const a=l.likes||[];l.ord=lOrd(l);l.likes=a.includes(me())?a.filter(x=>x!==me()):[...a,me()];touch('lineups',l);render()}
 function lPick(l){return {title:l.title||'',mode:l.mode,side:l.side||'',player:l.player||'',cells:l.cells,note:l.note||''}}
 function lDirtyMark(){const e=$('#ldirty');if(e){e.textContent='有未儲存的變更';e.className='small warn'}}
-function lNew(){const m0=LMODE[S.q.lmF]?S.q.lmF:'main';S.q.ld={id:uid(),title:'',mode:m0,side:'',player:'',cells:newCells(m0),note:''};if(LMODE[S.q.ld.mode].sides)S.q.ld.side=LMODE[S.q.ld.mode].sides[0];S.q.lsel=null;S.q.lpick=null;render();setTimeout(()=>{const i=$('.ltitle');i&&i.focus()},30)}
-function lOpen(id,force){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;S.q.ld=lNorm(JSON.parse(JSON.stringify(l)));S.q.lsel=null;S.q.lpick=null;render()}
+function lNew(){const m0=LMODE[S.q.lmF]?S.q.lmF:'main';S.q.ld={id:uid(),title:'',mode:m0,side:'',player:'',cells:newCells(m0),note:''};if(LMODE[S.q.ld.mode].sides)S.q.ld.side=LMODE[S.q.ld.mode].sides[0];S.q.lsel=null;S.q.lpick=null;S.q.mOpen=true;render();setTimeout(()=>{const i=$('.ltitle');i&&i.focus()},30)}
+function lOpen(id,force){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;S.q.ld=lNorm(JSON.parse(JSON.stringify(l)));S.q.lsel=null;S.q.lpick=null;S.q.mOpen=true;render();if(isNarrow())scrollTo(0,0)}
 function lMode(mode){const d=S.q.ld;const old=lFlat(d).filter(Boolean);d.mode=mode;d.cells=newCells(mode);const n=LMODE[mode].slots||LMODE[mode].rows*LMODE[mode].cols;
   // 盡量保留原本的塔塔：依序放回
   old.slice(0,n).forEach((id,i)=>lSet(d,i,id));d.side=LMODE[mode].sides?(LMODE[mode].sides.includes(d.side)?d.side:LMODE[mode].sides[0]):'';S.q.lsel=null;render()}
@@ -1618,7 +1664,9 @@ function lPlace(k,id){const d=S.q.ld;const m=lmodeOf(d);
   const dup=m.pp?-1:lFlat(d).findIndex(x=>x&&famOf(x)===famOf(cid(id)));if(dup>=0&&dup!==k)lSet(d,dup,null);   // 同一條進化線只放一隻
   lSet(d,k,id);render()}
 function lClear(k){lSet(S.q.ld,k,null);S.q.lsel=null;render()}
-function lCellTap(k){const d=S.q.ld;if(!S.q.lpick&&lmodeOf(d).pp&&S.q.lsel&&S.q.lsel.k===k){lTogglePP(k);return}
+function lCellTap(k){const d=S.q.ld;
+  if(isNarrow()&&!S.q.lsel&&!lGet(d,k))return pickTatari('放入塔塔',id=>{if(id)lPlace(k,id)});   // 手機沒有旁邊的圖鑑：點空格直接選
+  if(!S.q.lpick&&lmodeOf(d).pp&&S.q.lsel&&S.q.lsel.k===k){lTogglePP(k);return}
   if(S.q.lpick){lPlace(k,S.q.lpick);return}
   const s=S.q.lsel;
   if(s&&s.k!==k){const a=lGet(d,s.k),b=lGet(d,k);lSet(d,k,a);lSet(d,s.k,b);S.q.lsel=null;render();return}
@@ -1633,7 +1681,7 @@ function lSave(){const d=lNorm(S.q.ld);if(!d.title.trim())return toast('先寫�
   let l=S.data.lineups.find(x=>x.id===d.id);
   if(!l){l={id:d.id,createdAt:now(),createdBy:me(),_localOnly:true};S.data.lineups.push(l)}
   Object.assign(l,JSON.parse(JSON.stringify(lPick(d))),{title:d.title.trim()});delete l.ord;touch('lineups',l);toast('已儲存');render()}
-function lDelete(){const d=S.q.ld;removeItem('lineups',d.id);S.q.ld=null;S.q.lsel=null;toast('已刪除陣容');render()}
+function lDelete(){const d=S.q.ld;removeItem('lineups',d.id);S.q.ld=null;S.q.mOpen=false;S.q.lsel=null;toast('已刪除陣容');render()}
 function lCopy(){const d=S.q.ld;S.q.ld=Object.assign(JSON.parse(JSON.stringify(d)),{id:uid(),title:d.title+'（複製）'});toast('已複製，記得儲存');render()}
 
 /* 陣容參考：主線／道館／首領挑戰三頁 */
