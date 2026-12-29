@@ -215,7 +215,7 @@ body.dragging .rz{outline:1px dashed var(--line2);outline-offset:-4px}
 table.t{border-collapse:collapse;width:100%;font-size:13px}
 table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 .toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:99;opacity:0;transition:opacity .2s ease-out;pointer-events:none}
-.toast.on{opacity:1}
+.toast.on{opacity:1}.toast.act.on{pointer-events:auto}.toast button{margin-left:12px;padding:4px 10px;background:transparent;color:inherit;border:1px solid currentColor;font-size:13px}
 .empty{padding:28px;text-align:center;color:var(--sub)}
 .status-done{opacity:.6}
 .status-done h4{text-decoration:line-through}
@@ -508,7 +508,9 @@ function md(s){
   if(inList)out+='</ul>';
   return out.replace(/(<br>)+$/,'');
 }
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),1900)}
+function toast(msg,undo){const t=$('#toast');t.textContent=msg;t.classList.toggle('act',!!undo);
+  if(undo){const b=document.createElement('button');b.textContent='復原';b.onclick=()=>{t.classList.remove('on','act');undo()};t.append(b)}
+  t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on','act'),undo?6000:1900)}
 
 /* ---------------- 狀態 ---------------- */
 const S={
@@ -1126,7 +1128,7 @@ function heldPanel(p){const pid=p.id,el=S.q.rEl||'';const c=dojoCalc(p);
   return `<div class="panel rz rown" ${zoneAttr(pid,'roster')}><div class="row rhead"><h3>持有塔塔 <span class="muted small">${all.length} 隻</span></h3>
     ${chip('','全部')}${chip('fav',`${I('star','fv')}最愛 ${all.filter(x=>x.r.fav).length}`)}${ELS.map(e=>chip(e,`<span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}`)).join('')}
     <span style="flex:1"></span><button class="primary" onclick="addRoster('${pid}')">＋ 加入塔塔</button></div>
-   ${all.length?[4,3,2,1].map(t=>{const l=list.filter(x=>x.t.tier===t);return `<div class="trow t${t}"><div class="th">T${t}<b>${l.length}</b></div>${l.length?`<div class="rrow">${l.map(x=>rchip(p,x.fid,'roster',0)).join('')}</div>`:'<div class="muted small">沒有</div>'}</div>`}).join(''):'<div class="empty">還沒有登記塔塔，按「加入塔塔」一次選好</div>'}
+   ${all.length?[4,3,2,1].map(t=>{const l=list.filter(x=>x.t.tier===t);return `<div class="trow rz t${t}" ${zoneAttr(pid,'tier:'+t)}><div class="th">T${t}<b>${l.length}</b></div>${l.length?`<div class="rrow">${l.map(x=>rchip(p,x.fid,'roster',0)).join('')}</div>`:'<div class="muted small">沒有</div>'}</div>`}).join(''):'<div class="empty">還沒有登記塔塔，按「加入塔塔」一次選好</div>'}
    </div>`}
 function infoPanel(p){
   const narrow=matchMedia('(max-width:1180px)').matches;   // 窄螢幕：選了塔塔才從底部浮出
@@ -1162,7 +1164,8 @@ function rDrop(e,pid,zone){
 function listOf(p,z){return z==='feed'?p.feed:z==='queue'?p.queue:z.startsWith('team:')?p.teams[z.slice(5)]:null}
 function rPlace(pid,fid,src,idx,zone,at,quiet){
   const p=rst(P(pid));
-  if(zone==='roster'){if(src!=='roster')return rRemove(pid,src,idx);return}
+  if(zone.startsWith('tier:')&&src==='roster')return setTier(pid,fid,+zone.slice(5));
+  if(zone==='roster'||zone.startsWith('tier:')){if(src!=='roster')return rRemove(pid,src,idx);return}
   {const L=listOf(p,zone);
     if(src===zone){const [x]=L.splice(idx,1);if(at==null)at=L.length;else if(at>idx)at--;L.splice(at,0,x)}
     else{const old=L.indexOf(fid);if(old>=0){if(at==null){if(!quiet)toast('已經在這區了');return}L.splice(old,1);if(at>old)at--}L.splice(at==null?L.length:at,0,fid)}
@@ -1176,12 +1179,20 @@ function rAdd(pid,zone,title){
 }
 function toggleFav(pid,fid){const p=rst(P(pid));const r=p.roster[fid];if(!r)return;r.fav=!r.fav;touch('players',p);render()}
 function ownFam(pid,fid){const p=rst(P(pid));p.roster[fid]={form:famForm(p,fid).id};touch('players',p);render()}
-function tierUp(pid,fid){
-  const p=rst(P(pid));const from=famForm(p,fid);const to=nextForm(p,fid);if(!to)return toast('已經是最高階');
-  p.roster[fid]=Object.assign(p.roster[fid]||{},{form:to.id});p.queue=p.queue.filter(x=>x!==fid);
-  p.logs=p.logs||[];p.logs.push({id:uid(),at:now(),by:me(),text:`升階：${from.zh||from.en} → ${to.zh||to.en}（T${to.tier}）`});
-  S.q.rsel=null;touch('players',p);toast(`${to.zh||to.en} 升到 T${to.tier}`);render();
+function tierUp(pid,fid){const to=nextForm(rst(P(pid)),fid);if(!to)return toast('已經是最高階');setTier(pid,fid,to.tier)}
+/* 改成指定階數（拖到 T1～T4 那一排，或按「已升到」）：往上升時移出養成順序，可復原 */
+let tierUndo=null;
+function setTier(pid,fid,tier){
+  const p=rst(P(pid));const from=famForm(p,fid);if(!p.roster[fid]||!from||from.tier===tier)return;
+  const to=G.fam[fid].forms.map(id=>G.form[id]).find(f=>f&&f.tier===tier);if(!to)return toast(`${from.zh||from.en} 沒有 T${tier}`);
+  const log={id:uid(),at:now(),by:me(),text:`${tier>from.tier?'升階':'改階數'}：${from.zh||from.en}（T${from.tier}）→ ${to.zh||to.en}（T${tier}）`};
+  tierUndo={pid,fid,form:p.roster[fid].form,q:p.queue.indexOf(fid),log:log.id};
+  p.roster[fid].form=to.id;if(tier>from.tier)p.queue=p.queue.filter(x=>x!==fid);
+  p.logs=p.logs||[];p.logs.push(log);S.q.rsel=null;touch('players',p);render();
+  toast(`${from.zh||from.en} → ${to.zh||to.en}（T${tier}）`,()=>tierBack());
 }
+function tierBack(){const u=tierUndo;tierUndo=null;const p=u&&P(u.pid);if(!p||!p.roster[u.fid])return;rst(p);p.roster[u.fid].form=u.form;
+  if(u.q>=0&&!p.queue.includes(u.fid))p.queue.splice(u.q,0,u.fid);p.logs=(p.logs||[]).filter(x=>x.id!==u.log);touch('players',p);render();toast('已復原')}
 function addRoster(pid){pickMulti('加入持有的塔塔（可多選，選目前的型態）',ids=>{const p=rst(P(pid));ids.forEach(id=>{p.roster[famOf(id)]=Object.assign(p.roster[famOf(id)]||{},{form:id})});touch('players',p);toast(`已加入 ${ids.length} 隻`);render()},{owned:P(pid).roster})}
 /* 多選塔塔視窗 */
 let multiCb=null;
