@@ -52,9 +52,9 @@
    - B 站（2026-12-18 驗證）：`window.__INITIAL_STATE__.videoData` 取 bvid、cid → fetch `https://api.bilibili.com/x/player/wbi/v2?bvid=..&cid=..`（credentials:'include'）→ `subtitle.subtitles[0].subtitle_url`（補 https:）→ `body[].from/content`。b23.tv 短網址會轉址。
    - 沒有任何字幕：seek 到各時間點截圖看畫面（canvas drawImage 影片畫格可放大），註明「無字幕，依畫面整理」。
 3. 字幕是英譯或簡中時，名詞轉回台版中文（塔塔用資料庫中文名，活動與道具照遊戲內用語，不確定就在文末註明）；用自己的話寫，結構：重點結論 → 細節條列 → 適用時機；標時間點（例如 5:30）。
-4. **不要直接寫進最新消息（原「攻略與注意事項」，資料集合仍是 tips）**。整理結果寫在影片上：`v.notes=[{id:uid(),title,body,category,priority,tags,refs,createdBy:me()}]`，`v.status='review'`，`touch('videos',v)`，`render()`。使用者在「影片待整理 → 整理完・待過濾」看過後按「送到最新消息」才會進去（vSend）。
+4. 整理結果寫在影片上：`v.notes=[{id:uid(),title,body,category,priority:'高'|'中'|'低',tags,refs,createdBy:me()}]`，`v.status='review'`，`touch('videos',v)`，`render()`。**v0.12 起會直接出現在「最新消息」，沒有「待過濾」這一關**（使用者 2026-12-29 決定），報告裡不要再提醒使用者去過濾；不要自己另外寫進 tips。有用的消息由大家按「有用」（`likes:[信箱]`，存在 tips 或 v.notes 上），收在「有用」分頁。
 5. 陣容類影片可另外在陣容試排新增陣容（說明欄寫來源網址、「社群玩家分享，非官方」、站位依影片畫面整理）。
-6. 回報整理了哪些影片、各寫成哪幾則（在「待過濾」）。
+6. 回報整理了哪些影片、各寫成哪幾則。
 
 ## 「更新追蹤頻道」（排程平日 8:00、週六日 23:00，也可手動要求）
 
@@ -62,10 +62,12 @@
 2. 讀最新影片（用 Chrome，同一個新分頁）：
    - YouTube：開 `https://www.youtube.com/@handle/videos` 取 `meta[itemprop=identifier]` 得 channel_id，在 youtube.com 頁面內 `fetch('/feeds/videos.xml?channel_id=..')`，用正規式取 `<yt:videoId>`、`<title>`、`<published>`（DOMParser 會被 TrustedHTML 擋；WebFetch 被 robots 擋）。
    - B 站：開 `https://space.bilibili.com/<mid>/upload/video`，等 3～4 秒，讀 `.upload-video-card`（`a[href*="/video/BV"]` 取 BV 號、`.bili-video-card__title` 取標題、副標含「x小時前／x天前／12月14日」）。
+   - 巴哈（`platform:'bahamut'`，https://forum.gamer.com.tw/B.php?bsn=85848 ）：在 forum.gamer.com.tw 頁面內 `fetch('/B.php?page=1&bsn=85848')`（新文不多，看 1～2 頁），`.b-list__row` 取 `.b-list__main__title`、`a[href*=snA=]`、`.b-list__summary__sort`；snA 比 `lastSn` 大的才是新文。內文 `fetch('/C.php?bsn=85848&snA=N')` 讀第一篇 `.c-article__content`，每次間隔約 1 秒。只收攻略、心得整理、機制說明、版本整理；問題、徵友、換卡、曬圖、閒聊、個人感想不收。只有截圖的單章主線站位文不要一篇一則，加進「巴哈主線站位文索引」那則的對應章節。
+     寫成 `{id:uid(),url:'https://forum.gamer.com.tw/C.php?bsn=85848&snA=N',title,channel:'巴哈・作者',publishedAt:'YYYY-MM-DD',auto:true,status:'review',createdAt:now(),createdBy:me(),_localOnly:true,notes:[...]}`，用自己的話摘要、不要照抄原文；更新該筆的 `lastSn`、`lastSeen`。
 3. 只看發布日期 ≥ 該頻道 `since` 的影片；已在 `vids()` 裡的（比對 YouTube 影片 id 或 BV 號，網址格式可能不同）跳過。
 4. 篩選：有 `kw` 的頻道一律看 `kw`（就算 `any` 是 true；用「／」分開，不分大小寫，符合一個就收；英文頻道 Clash of Critters、日文頻道 モンサバ／モンスターサバイバル），沒有 `kw` 且 `any` 不是 true 的，標題要含「塔塔冒險隊」或「塔塔冒险队」；直播回放、周邊、抽獎不收；英文、日文影片一樣整理成台版中文；有賽季（S5、S6…）、奪金/夺金、人機/人机 一定收；其他由 Claude 判斷是否為攻略（養成、陣容、活動、試煉、強度、平衡、通關…都算；劇情短劇、抽卡開箱、純娛樂不收）。寧可多收。
 5. 收進來的加成影片：`{id:uid(),url,title,channel:name,publishedAt,auto:true,status:'todo',createdAt:now(),createdBy:me(),_localOnly:true}` → `touch('videos',v)`；更新頻道 `lastSeen`（最新看到的影片日期）與 `chDoc().lastRun=now()`，`touch('videos',chDoc())`。
-6. 接著照「整理影片」把待整理的都整理到「待過濾」。回報新增哪些、跳過哪些（附原因）。
+6. 接著照「整理影片」把待整理的都整理好（`status='review'`＝已整理）。回報新增哪些、跳過哪些（附原因）。
 
 ## 「處理推薦請求」（AI 推薦養成順序）
 
@@ -91,7 +93,7 @@
 - 「A 或 B」型任務：TataDex 寫「合計達到 N（可混合累計）」，遊戲只寫「參加 A 或 B」和各自單獨的數量。`build_db.py` 的 `either_task()` 每次建置都改成遊戲寫法並註明「能否混合累計待確認」；確認後改這個函式。
 - 星數存在玩家的 `p.stars[fid]`（總星數），畫面輸入的是「還差幾星」（跟遊戲顯示一樣）。沒填就是未知，不要當成夠。
 - 排序：星數夠 → 未填 → 差 3 星內 → 差更多，同級依最新一份 aiRecs 的順序。處理推薦請求時也要看 `p.stars` 與活動日曆。
-- 未放進「試煉中」的塔塔進度會不會累計，遊戲內尚未確認。
+- 未放進「試煉中」的塔塔進度會不會累計，遊戲內尚未確認。巴哈玩家（snA=138、292，2026-09～10）說：選定試煉後約 1 天不能換；進度可跨兩期活動累積，但中途換塔塔會歸零。
 
 ## 原則
 
