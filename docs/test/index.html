@@ -87,8 +87,8 @@ a{color:var(--accent2)}
 .list .it .grow{flex:1;min-width:0}
 .list .it.sel{background:var(--sel)}
 .list .it.flash{animation:flash 2.4s ease-out}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 498px 270px;gap:12px;align-items:stretch}
-.rgrid.infoclosed{grid-template-columns:minmax(0,1fr) 498px 34px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:stretch}
+.rgrid.infoclosed{grid-template-columns:minmax(0,1fr) 34px}
 @media(max-width:1180px){.rgrid,.rgrid.infoclosed{grid-template-columns:1fr}}
 .aipanel .aicard{border:1px solid var(--line);border-radius:10px;margin-top:8px;background:var(--field)}
 .aihead{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;flex-wrap:wrap}
@@ -98,9 +98,7 @@ a{color:var(--accent2)}
 .aireq{background:var(--warnbg);border:1px solid var(--warnbg);border-radius:8px;padding:6px 10px;margin-bottom:6px}.aireq a{cursor:pointer;text-decoration:underline;margin-left:6px}
 .pill.warnp{background:var(--warnbg);color:var(--warn)}
 .rleft{display:flex;flex-direction:column;gap:12px;min-width:0}
-.rteams{flex:1;display:flex;flex-direction:column}
-.rteams .teams{flex:1}
-.rz h3,.rteams h3{margin:0 0 8px;font-size:16px}
+.rz h3{margin:0 0 8px;font-size:16px}
 .rz.over{outline:2px dashed var(--accent);outline-offset:-4px;background:var(--sel)}
 body.dragging .rz{outline:1px dashed var(--line2);outline-offset:-4px}
 .rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -124,10 +122,6 @@ body.dragging .rz{outline:1px dashed var(--line2);outline-offset:-4px}
 .arrow{color:var(--sub)}
 .need{font-size:13px;margin:8px 0;padding:8px 10px;background:var(--soft);border-radius:8px;line-height:1.6}
 .need ol{margin:4px 0 0;padding-left:20px}
-.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:700px){.teams{grid-template-columns:1fr}}
-.team{border:1px solid var(--line);border-radius:10px;padding:10px;min-height:140px}
-.team .rrow{margin-top:8px}
 .rinfo{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 60px);overflow:auto}
 .rinfo .col{display:flex;flex-direction:column;gap:6px}
 .rinfo.closed{writing-mode:vertical-rl;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;padding:12px 0;color:var(--sub);cursor:pointer;font-size:13px;letter-spacing:2px;min-height:160px}
@@ -322,24 +316,23 @@ button.brand{width:100%;flex:none;border:0;background:transparent;text-align:lef
 .num{font-size:12px;color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums}
 .srch{min-width:220px;height:36px}
 .ntag{display:inline-block;font-size:12px;line-height:18px;padding:0 7px;border-radius:5px;background:var(--goldbg);color:var(--accent);font-weight:500}
-/* 玩家列：T4／T3／T2 三欄等寬，每欄固定 18 格，新增塔塔不會改變版面 */
-.prow{display:grid;grid-template-columns:132px repeat(3,minmax(0,1fr));gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;width:100%;text-align:left;align-items:start;font-size:15px;line-height:1.55}
-.prow:hover{border-color:var(--line2)}
-.prow .who b{font-size:20px;line-height:1.4;display:block;overflow-wrap:anywhere}
-.prow .who .ntag{margin:4px 0}
-.prest{display:inline-flex;align-items:center;gap:6px;color:var(--sub);margin-bottom:8px}.prest .ic{width:16px;height:16px}
+/* 持有塔塔：每一階一排 */
+.rhead{gap:6px;margin-bottom:4px}.rhead h3{margin:0 8px 0 0}.rhead .chip{color:var(--ink)}
+.trow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.trow:first-of-type{border-top:0}.trow:last-child{padding-bottom:0}
+.trow .th{font-size:14px;font-weight:500;color:var(--sub);line-height:20px}
+.trow .th b{display:block;font-size:24px;line-height:28px;font-variant-numeric:tabular-nums}
+.trow.t4 .th{color:var(--t4)}.trow.t3 .th{color:var(--t3)}.trow.t2 .th{color:var(--t2)}
+.trow .rrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));align-items:stretch}
+.trow .rc{width:auto;min-width:0}.trow .rc .nm{overflow-wrap:anywhere}
+.trow.t4 .rc:not(.on){border-color:var(--t4)}.trow.t3 .rc:not(.on){border-color:var(--t3)}.trow.t2 .rc:not(.on){border-color:var(--t2)}
+.evwrap{min-width:0}.evwrap .evsec:last-child{margin-bottom:0}.evmore{width:100%;margin-top:8px}
+.rc .evi{justify-content:center;margin-top:2px}
+.pother{margin-bottom:16px}.padd{justify-items:center;align-content:center;border-style:dashed;color:var(--sub)}
 .pminis{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .pmini{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;min-width:0}
 .pmini:hover{border-color:var(--line2)}.pmini>b{font-weight:500;overflow-wrap:anywhere}
 .pcnt{display:flex;gap:12px;font-size:12px;color:var(--sub)}.pcnt b{font-weight:500}.pcnt .t4 b{color:var(--t4)}.pcnt .t3 b{color:var(--t3)}.pcnt .t2 b{color:var(--t2)}
-.tcol .th{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;font-size:14px;font-weight:500;color:var(--sub)}
-.tcol .th b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
-.tcol.t4.has .th{color:var(--t4)}.tcol.t3.has .th{color:var(--t3)}.tcol.t2.has .th{color:var(--t2)}
-.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.slots i{aspect-ratio:1;border-radius:8px;border:1px dashed var(--slot);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:var(--sub);min-width:0;overflow:hidden}
-.slots i.f{border:1px solid var(--line2);background:var(--tile)}
-.t4 .slots i.f{border-color:var(--t4)}.t3 .slots i.f{border-color:var(--t3)}.t2 .slots i.f{border-color:var(--t2)}
-.slots img{width:88%;height:88%;object-fit:contain}
 /* 左清單右內文 */
 .mdg{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:16px;align-items:stretch;min-height:0}
 .mdg>.mlist,.mdg>.read{min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -348,6 +341,10 @@ button.brand{width:100%;flex:none;border:0;background:transparent;text-align:lef
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--sub)}
 ::-webkit-scrollbar-corner{background:transparent}
+@media(max-width:1180px){.rinfo:not(.sel){display:none}
+  .rinfo.sel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:25;max-height:56vh;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  .rinfo.sel .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:820px){.rinfo.sel{bottom:calc(64px + env(safe-area-inset-bottom))}.trow{grid-template-columns:1fr;gap:8px}.trow .th b{display:inline;font-size:18px;margin-left:8px}.trow .rrow{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}}
 /* 活動規劃 */
 .evcal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .evc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;font-size:12px;color:var(--sub);background:var(--panel);min-width:0}
@@ -445,9 +442,6 @@ select option{background:var(--panel);color:var(--ink)}
 @media(max-width:1000px){
   .mdg{grid-template-columns:1fr;height:auto!important}.mdg>.mlist,.mdg>.read{overflow:visible}.mdg .read{display:none}
   .mdg.open .mlist{display:none}.mdg.open .read{display:block}.read .back{display:inline-flex;margin:-8px 0 12px -8px}
-  .prow{grid-template-columns:1fr;gap:16px;padding:16px}
-  .prow .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.prow .who .ntag{margin:0}.prow .who .muted{margin-left:auto}
-  .slots{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.slots i{border-radius:6px}
 }
 @media(max-width:820px){
   .app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:16px 16px 96px}
@@ -483,7 +477,7 @@ select option{background:var(--panel);color:var(--ink)}
    - 遊戲資料：data/tata_db.json（GitHub Pages，手動更新）
    - 小隊資料：Firestore（只有名單上的 Gmail 能登入）
    ========================================================= */
-const APP_VERSION='0.12.3';
+const APP_VERSION='0.13.0';
 const ENV='test';                       // 'test' 或 'prod'，由部署腳本替換
 const IS_TEST=ENV!=='prod';
 const ADMIN='dinghantsai@gmail.com';
@@ -793,23 +787,18 @@ const P=id=>S.data.players.find(x=>x.id===id);
 const playerLv=p=>{const g=p.progress||{};return g.playerLv||g.tatariLv||''};   // 塔塔等級跟玩家等級連動（舊資料的塔塔等級視為玩家等級）
 
 /* ----- 玩家 ----- */
-const SLOT=18;   // 每一階固定 18 格（電腦 6×3、手機 9×2），超過的最後一格顯示 +N，版面不會因為新增塔塔而改變
-function tierForms(p,t){return Object.values(p.roster||{}).filter(r=>G.form[r.form]&&G.form[r.form].tier===t).sort((a,b)=>(!!b.fav-!!a.fav)||ELS.indexOf(G.form[a.form].element)-ELS.indexOf(G.form[b.form].element)).map(r=>r.form)}
-function tierCol(p,t){const l=tierForms(p,t);const over=l.length>SLOT;const show=l.slice(0,over?SLOT-1:SLOT);
-  return `<div class="tcol t${t} ${l.length?'has':''}"><div class="th">T${t}<b>${l.length}</b></div><div class="slots">${show.map(id=>`<i class="f" title="${esc(formName(id))}"><img loading="lazy" src="${img(id)}" alt="${esc(formName(id))}"></i>`).join('')}${over?`<i class="f">+${l.length-SLOT+1}</i>`:''}${'<i></i>'.repeat(Math.max(0,SLOT-l.length))}</div></div>`}
+function tierForms(p,t){return Object.values(p.roster||{}).filter(r=>G.form[r.form]&&G.form[r.form].tier===t).map(r=>r.form)}
 let restOpen=(()=>{try{return localStorage.getItem('tataSquad.restOpen')==='1'}catch(e){return false}})();
 function toggleRest(){restOpen=!restOpen;try{localStorage.setItem('tataSquad.restOpen',restOpen?'1':'0')}catch(e){}render()}
+/* 首頁＝自己的玩家頁，直接全部展開；其他人收在標題列的「其他玩家」裡 */
+const sortedPlayers=()=>S.data.players.slice().sort((a,b)=>(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+const myPlayer=()=>sortedPlayers().find(p=>p.member===me())||null;
+const miniP=p=>`<button class="pmini" onclick="go('players','${p.id}')"><b>${esc(p.name)}</b><span class="pcnt">${[4,3,2,1].map(t=>`<span class="t${t}">T${t} <b>${tierForms(p,t).length}</b></span>`).join('')}</span><span class="muted small">${fmtWhen(p.updatedAt)} 更新</span></button>`;
 View.players=function(){
-  const pid=S.sub.players;if(pid){const p=P(pid);if(p)return playerView(p)}
-  /* 自己的玩家卡放最上面、完整顯示；其他人縮成小卡，預設收起來 */
-  const list=S.data.players.slice().sort((a,b)=>(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
-  const mine=list.filter(p=>p.member===me()),rest=list.filter(p=>p.member!==me());
-  const open=!mine.length||restOpen;
-  const mini=p=>`<button class="pmini" onclick="go('players','${p.id}')"><b>${esc(p.name)}</b><span class="pcnt">${[4,3,2].map(t=>`<span class="t${t}">T${t} <b>${tierForms(p,t).length}</b></span>`).join('')}</span><span class="muted small">${fmtWhen(p.updatedAt)} 更新</span></button>`;
+  const p=P(S.sub.players)||myPlayer();if(p)return playerView(p);
+  const list=sortedPlayers();
   return topbar('玩家',`<button class="primary" onclick="editPlayer()">＋ 新增玩家</button>`)+
-   (list.length?mine.map(p=>`<button class="prow" onclick="go('players','${p.id}')"><div class="who"><b>${esc(p.name)}</b><span class="ntag">我</span><div class="muted small">${fmtWhen(p.updatedAt)} 更新</div></div>${[4,3,2].map(t=>tierCol(p,t)).join('')}</button>`).join('')
-     +(mine.length?'':`<div class="muted small" style="margin-bottom:12px">還沒有對應到你的玩家卡。打開自己的那張，在「其他設定」選你的帳號，之後就會固定在最上面。</div>`)
-     +(rest.length?`${mine.length?`<button class="ghost prest" aria-expanded="${open}" onclick="toggleRest()">${I(open?'down':'right')}其他玩家 <span class="num">${rest.length}</span></button>`:''}${open?`<div class="pminis">${rest.map(mini).join('')}</div>`:''}`:'')
+   (list.length?`<div class="muted small" style="margin-bottom:12px">還沒有對應到你的玩家卡。打開自己的那張，在「其他設定」選你的帳號，之後首頁就會直接顯示你的養成頁。</div><div class="pminis">${list.map(miniP).join('')}</div>`
    :`<div class="panel empty">還沒有玩家。按「新增玩家」幫小隊每個人建一份檔案。</div>`);
 };
 function memberOptions(sel){const ms=S.access?.members||[];return `<option value="">（不指定）</option>`+ms.map(m=>`<option value="${esc(m)}" ${sel===m?'selected':''}>${esc(who(m))}（${esc(m)}）</option>`).join('')}
@@ -832,10 +821,12 @@ function savePlayer(id){
 function delPlayer(id){closeModal();confirmBox('刪除這位玩家和他的所有資料？其他人也會看不到。',()=>{removeItem('players',id);go('players','')})}
 
 function playerView(p){
-  let tab=S.sub.ptab||'roster';if(!['roster','events','items','logs'].includes(tab))tab='roster';
-  const tabs=[['roster','持有塔塔'],['events','活動規劃'],['items','養成規劃'],['logs','記錄']];
-  return topbar(`<button class="ghost" onclick="go('players','')" title="回玩家列表" aria-label="回玩家列表">${I('back')}</button><input class="tname" value="${esc(p.name)}" title="點一下修改名字" onchange="renamePlayer('${p.id}',this.value)" onkeydown="if(event.key==='Enter')this.blur()">${p.gameName?` <span class="muted small">${esc(p.gameName)}</span>`:''}`,
-    `<label class="row small" style="margin:0;color:var(--sub)">玩家等級 <input type="number" min="1" style="width:84px" value="${esc(playerLv(p))}" placeholder="例如 520" onchange="setProg('${p.id}','playerLv',this.value);render()"></label><button class="ghost" onclick="editPlayer('${p.id}')">其他設定</button>`)+
+  let tab=S.sub.ptab||'main';if(!['main','items','logs'].includes(tab))tab='main';
+  const tabs=[['main','總覽'],['items','養成規劃'],['logs','記錄']];
+  const home=p===myPlayer();const rest=home?sortedPlayers().filter(x=>x!==p):[];
+  return topbar(`${home?'':`<button class="ghost" onclick="go('players','')" title="回首頁" aria-label="回首頁">${I('back')}</button>`}<input class="tname" value="${esc(p.name)}" title="點一下修改名字" onchange="renamePlayer('${p.id}',this.value)" onkeydown="if(event.key==='Enter')this.blur()">${p.gameName?` <span class="muted small">${esc(p.gameName)}</span>`:''}`,
+    `<label class="row small" style="margin:0;color:var(--sub)">玩家等級 <input type="number" min="1" style="width:84px" value="${esc(playerLv(p))}" placeholder="例如 520" onchange="setProg('${p.id}','playerLv',this.value);render()"></label><button class="ghost" onclick="editPlayer('${p.id}')">其他設定</button>${home?`<button class="ghost" style="gap:6px" aria-expanded="${restOpen}" onclick="toggleRest()">其他玩家 <span class="num">${rest.length}</span>${I(restOpen?'down':'right')}</button>`:''}`)+
+   (home&&restOpen?`<div class="pminis pother">${rest.map(miniP).join('')}<button class="pmini padd" onclick="editPlayer()">＋ 新增玩家</button></div>`:'')+
    `<div class="tabs">${tabs.map(([k,t])=>`<button class="tab ${tab===k?'on':''}" onclick="S.sub.ptab='${k}';render()">${t}</button>`).join('')}</div>`+PTab[tab](p);
 }
 function renamePlayer(id,v){v=v.trim();const p=P(id);if(!v){render();return toast('名字不能空白')}p.name=v;touch('players',p);render()}
@@ -924,7 +915,7 @@ function starSet(pid,fid,v){const p=rst(P(pid));const n=evNeed(famForm(p,fid).id
   if(v===''||!n||n.star==null)delete p.stars[fid];else{const g=Math.min(n.star,Math.max(0,Math.round(+v)));if(isNaN(g)){render();return toast('請填數字')}p.stars[fid]=n.star-g}
   touch('players',p);const e=document.querySelector(`[data-st="${fid}"]`);if(e){const g=n?starGap(p,fid,n):null;e.textContent=g==null?'未填星數':g?'差 '+g+' 星':'星數夠了';e.className='evst '+(g===0?'ok':g>0?'lk':'')}starRe()}
 /* 連續填星數時先不重排，離開輸入框後才重新排序，避免游標跳掉或按鈕按空 */
-let starT=0;function starRe(){clearTimeout(starT);starT=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('.stin'))return;if(S.view==='players'&&S.sub.ptab==='events'&&!$('#modal'))render()},400)}
+let starT=0;function starRe(){clearTimeout(starT);starT=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('.stin'))return;if(S.view==='players'&&(S.sub.ptab||'main')==='main'&&!$('#modal'))render()},400)}
 function evGroups(p,k){const rank=evRank(p);const now_=[],later=[],none=[];
   for(const fid in G.fam){const own=!!p.roster[fid];const forms=G.fam[fid].forms;const cur=famForm(p,fid);if(!cur)continue;
     const n=evNeed(cur.id);const n2=forms[1]?evNeed(forms[1]):null;const row={fid,cur,n,n2,rank:rank[fid]||999,gap:own&&n?starGap(p,fid,n):null};
@@ -940,31 +931,30 @@ function evRow(p,r,k,mode){const pid=p.id;const n=mode==='later'?r.n2:r.n&&evHas
   const others=n.tasks.filter(x=>!evTaskFor(n,k).includes(x)&&!/餵養|投餵/.test(x));
   const act=mode==='now'?`<label class="stin small">差 <input type="number" min="0" max="${n.star||36}" inputmode="numeric" value="${r.gap==null?'':r.gap}" placeholder="?" ${n.star==null?'disabled':''} aria-label="${esc(r.cur.zh)} 還差幾星" onchange="starSet('${pid}','${r.fid}',this.value)" onblur="starRe()"> 星</label>
      <span data-st="${r.fid}" class="evst ${r.gap===0?'ok':r.gap>0?'lk':''}">${n.star==null?'不看星數':r.gap===0?'星數夠了':r.gap==null?'未填星數':'差 '+r.gap+' 星'}</span>
-     <span class="evb">${p.trial===r.fid?'<span class="ntag">試煉中</span>':`<button onclick="evTrial('${pid}','${r.fid}')">放進試煉</button>`}<button class="ghost" onclick="evPlan('${pid}','${r.fid}','${k}')">加入養成規劃</button></span>`
+     <span class="evb">${p.queue.includes(r.fid)?`<span class="ntag">順序第 ${p.queue.indexOf(r.fid)+1}</span>`:`<button onclick="rPlace('${pid}','${r.fid}','pick',0,'queue')">排進順序</button>`}<button class="ghost" onclick="evPlan('${pid}','${r.fid}','${k}')">加入養成規劃</button></span>`
    :mode==='later'?`<span class="small muted evnext">先升 T2：${r.n.star?r.n.star+' 星':''}${r.n.tasks.length?'，'+r.n.tasks.map(esc).join('；'):r.n.lack?'，任務資料不足':''}</span>`:'<span class="small muted evnext">還沒有這隻</span>';
   return `<div class="evrow"><button class="evpic" onclick="showFamily('${r.fid}')" title="看圖鑑"><img loading="lazy" src="${img(r.cur.id)}" alt="" onerror="this.style.visibility='hidden'"></button>
     <div class="evm"><div><b>${esc(from.zh||from.en)}</b> → T${n.to.tier} ${r.rank<999?`<span class="ntag">推薦第 ${r.rank}</span>`:''}</div>${evIcons(n)}
      <div class="small muted">${n.star?n.star+' 星・':''}${n.none?'只看星數，沒有任務':n.lack?'任務資料不足，請看遊戲內':evTaskFor(n,k).map(esc).join('；')}${others.length?`<br>另外還要：${others.map(esc).join('；')}`:''}</div></div>
     <div class="evact">${act}</div></div>`}
-function evTrial(pid,fid){const p=rst(P(pid));const go_=()=>rPlace(pid,fid,'pick',0,'trial',null,false);
-  if(p.trial&&p.trial!==fid)confirmBox(`試煉中目前是「${formName(famForm(p,p.trial).id)}」，要換成「${formName(famForm(p,fid).id)}」嗎？`,go_,'換過去');else go_()}
 function evDue(k){const x=ROT.includes(k)?calNext(k):null;return x?dTxt(x.end):''}
 function evPlan(pid,fid,k){const p=rst(P(pid));const c=famForm(p,fid);const n=evNeed(c.id);p.items=p.items||[];const title=`${formName(c.id)} → ${formName(n.to.id)}：${EV[k][0]}`;
   if(p.items.some(i=>i.title===title&&i.status!=='done'))return toast('養成規劃裡已經有這項');
   p.items.push({aid:uid(),status:'todo',assignedAt:now(),createdBy:me(),order:p.items.length,title,category:S.data.cats.includes('養成')?'養成':(S.data.cats.includes('其他')?'其他':S.data.cats[0]||''),priority:'中',due:evDue(k),body:(n.star?`需要 ${n.star} 星\n`:'')+n.tasks.map(t=>'- '+t).join('\n'),note:'',refs:[c.id],updatedAt:now()});
   touch('players',p);toast('已加入養成規劃');render()}
-PTab.events=function(p){rst(p);if(!S.game)return '<div class="panel empty">資料載入中…</div>';const pid=p.id;
+const EVN=6;   // 「現在能推進」先列前 6 隻，其餘按「顯示全部」
+function evPanel(p){
   const L=calList(6);const k=EV[S.q.evK]?S.q.evK:L[0].k;const g=evGroups(p,k);const slot=L.find(x=>x.k===k);
   const cnt=x=>evGroups(p,x).now.length;const q=k==='raft'&&[...g.now,...g.later,...g.none].some(r=>[r.n,r.n2].some(n=>n&&n.evs.some(x=>x.k===k&&x.q)));
-  const trialN=p.trial&&famForm(p,p.trial)?evNeed(famForm(p,p.trial).id):null;const best=g.now.find(r=>r.gap===0&&r.rank<999)||g.now.find(r=>r.gap===0);
-  const sec=(t,sub,rows,mode,open)=>rows.length||mode==='now'?`<details class="panel evsec" ${(S.q['evo_'+mode]??open)?'open':''} ontoggle="S.q['evo_${mode}']=this.open"><summary><b>${t}</b> <span class="num">${rows.length} 隻</span> <span class="muted small">${sub}</span></summary>${rows.map(r=>evRow(p,r,k,mode)).join('')||'<div class="empty">這個活動目前沒有能推進的塔塔</div>'}</details>`:'';
-  return `<div class="row" style="margin-bottom:8px"><h3 style="margin:0">活動日曆 <span class="muted small">全隊共用・虛線是推算的日期</span></h3><span style="flex:1"></span><button class="ghost" onclick="calEdit()">校正活動</button></div>
+  const best=g.now.find(r=>r.gap===0&&r.rank<999)||g.now.find(r=>r.gap===0);
+  const sec=(t,sub,rows,mode,open)=>rows.length||mode==='now'?`<details class="panel evsec" ${(S.q['evo_'+mode]??open)?'open':''} ontoggle="S.q['evo_${mode}']=this.open"><summary><b>${t}</b> <span class="num">${rows.length} 隻</span> <span class="muted small">${sub}</span></summary>${(mode==='now'&&!S.q.evAll?rows.slice(0,EVN):rows).map(r=>evRow(p,r,k,mode)).join('')||'<div class="empty">這個活動目前沒有能推進的塔塔</div>'}${mode==='now'&&rows.length>EVN?`<button class="ghost evmore" onclick="S.q.evAll=!S.q.evAll;render()">${S.q.evAll?'只看前 '+EVN+' 隻':'顯示全部 '+rows.length+' 隻'}</button>`:''}</details>`:'';
+  return `<section class="evwrap"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">活動規劃 <span class="muted small">全隊共用・虛線是推算的日期</span></h3><span style="flex:1"></span><button class="ghost" onclick="calEdit()">校正活動</button></div>
    <div class="evcal">${L.map(x=>`<button class="evc ${k===x.k?'on':''} ${x.guess?'guess':''}" aria-pressed="${k===x.k}" onclick="S.q.evK='${x.k}';render()">${I(EV[x.k][1])}<b>${EV[x.k][0]}</b><span class="${x.now?'hot':''}">${calWhen(x)}</span><span>${cnt(x.k)} 隻能推進</span></button>`).join('')}</div>
    <div class="row evx"><span class="muted small">不看輪換：</span>${EVX.map(x=>`<button class="chip ${k===x?'on':''}" aria-pressed="${k===x}" onclick="S.q.evK='${x}';render()">${I(EV[x][1])}${EV[x][0]} <span class="num">${cnt(x)}</span></button>`).join('')}</div>
-   <div class="panel evtip small"><div><b>試煉中：</b>${trialN?`${esc(formName(famForm(p,p.trial).id))} → T${trialN.to.tier} ${evIcons(trialN)} <span class="muted">${trialN.tasks.map(esc).join('；')}</span>`:'還沒設定。遊戲裡一次只能放一隻，記得在這裡同步。'}</div>
-     <div><b>${EV[k][0]}建議：</b>${best?`${esc(best.cur.zh)}，星數已經夠了${p.trial===best.fid?'，而且正在試煉中':slot&&!slot.now?`，${dTxt(slot.start)} 開始前先放進試煉`:'，可以放進試煉'}`:g.now.length?'還沒有確定星數夠的塔塔。在下面填「差幾星」（夠了填 0），就會排出順序。':'目前沒有能推進的塔塔。'}</div></div>
+   <div class="panel evtip small">
+     <div><b>${EV[k][0]}建議：</b>${best?`${esc(best.cur.zh)}，星數已經夠了${slot&&!slot.now?`，${dTxt(slot.start)} 開始就能練`:'，現在就能練'}`:g.now.length?'還沒有確定星數夠的塔塔。在下面填「差幾星」（夠了填 0），就會排出順序。':'目前沒有能推進的塔塔。'}</div></div>
    ${q?'<div class="muted small" style="margin:0 0 12px">漂流大賽的對應待確認：任務寫的是「限時活動使用活動道具」，沒有寫明是哪個活動。</div>':''}
-   ${sec('現在能推進','先排星數夠的，再照最新一份 AI 推薦順序',g.now,'now',true)}${sec('要先升 T2','升到 T2 之後才輪到這個活動',g.later,'later',true)}${sec('還沒有這隻','登記持有後會移到上面',g.none,'none',false)}`};
+   ${sec('現在能推進','先排星數夠的，再照最新一份 AI 推薦順序',g.now,'now',true)}${sec('要先升 T2','升到 T2 之後才輪到這個活動',g.later,'later',false)}${sec('還沒有這隻','登記持有後會移到上面',g.none,'none',false)}</section>`}
 
 /* 養成規劃 */
 PTab.items=function(p){
@@ -1020,9 +1010,11 @@ function asgList(){
 function tipToItem(t){return {aid:uid(),tipId:t.id,title:t.title,body:t.body,category:t.category,priority:t.priority,refs:(t.refs||[]).slice(),status:'todo',assignedAt:now(),createdBy:me(),updatedAt:now()}}
 function doAssign(pid){const p=P(pid);for(const id of S.q.asg){const t=asTip(id);if(t)p.items.push({...tipToItem(t),order:p.items.length})}touch('players',p);closeModal();toast(`已加入 ${S.q.asg.size} 項`);render()}
 
-/* 持有塔塔：左＝試煉中／準備養成順序／塔塔陣容；中＝持有塔塔；右＝可收合的塔塔資訊 */
+/* 總覽：持有塔塔（T4～T1 分開）→ 養成順序 → 活動規劃 → AI 推薦 → 優先餵食；右＝可收合的塔塔資訊。
+   塔塔陣容（p.teams）v0.13 起不顯示，舊資料保留 */
 const TEAMS=[['push','推關'],['gold','奪金'],['horde','臭潮']];
-function rst(p){p.aiRecs=p.aiRecs||[];p.feed=p.feed||[];p.feedGoal=p.feedGoal||{};p.fedOn=p.fedOn||{};if(!('trial' in p))p.trial=null;p.queue=p.queue||[];p.teams=p.teams||{};TEAMS.forEach(([k])=>p.teams[k]=p.teams[k]||[]);p.roster=p.roster||{};return p}
+function rst(p){p.aiRecs=p.aiRecs||[];p.feed=p.feed||[];p.feedGoal=p.feedGoal||{};p.fedOn=p.fedOn||{};p.queue=p.queue||[];if(p.trial){if(!p.queue.includes(p.trial))p.queue.unshift(p.trial)}p.trial=null;   /* v0.13：試煉中併到養成順序最前面 */
+  p.teams=p.teams||{};TEAMS.forEach(([k])=>p.teams[k]=p.teams[k]||[]);p.roster=p.roster||{};return p}
 function famForm(p,fid){const r=(p.roster||{})[fid];const fam=G.fam[fid];return G.form[r&&r.form]||G.form[fam&&fam.forms[0]]}
 function nextForm(p,fid){const fam=G.fam[fid];const cur=famForm(p,fid);if(!fam||!cur)return null;return G.form[fam.forms[fam.forms.indexOf(cur.id)+1]]||null}
 function needInfo(p,fid){
@@ -1047,7 +1039,7 @@ function rchip(p,fid,src,idx){
   return `<div class="rc ${on?'on':''} ${own?'':'notown'}" draggable="true" data-fid="${fid}" data-src="${src}" data-idx="${idx}" ondragstart="rDrag(event)" ondragend="rDragEnd()" onclick="rTap(event,'${p.id}')" ondblclick="${own?`editRoster('${p.id}','${fid}')`:''}">
    ${src==='queue'?`<span class="qn">${idx+1}</span>`:''}${src==='roster'?`<span class="fav ${p.roster[fid].fav?'on':''}" title="${p.roster[fid].fav?'取消最愛':'加入最愛（排到最前面）'}" onclick="event.stopPropagation();toggleFav('${p.id}','${fid}')">${I('star')}</span>`:(p.roster[fid]&&p.roster[fid].fav?`<span class="favmini">${I('star')}</span>`:'')}<span class="rx ${src==='roster'?'left':''}" title="${src==='roster'?'移除這隻塔塔':'從這區移除'}" onclick="event.stopPropagation();${src==='roster'?`delRoster('${p.id}','${fid}')`:`rRemove('${p.id}','${src}',${idx})`}">${I('x')}</span>
    ${balTag(fid)}<img src="${img(t.id)}" draggable="false" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div>
-   <div class="sub">${own?'T'+t.tier:'未持有'}${p.roster[fid]&&p.roster[fid].glitter?' 閃':''}${n&&n.to?`→T${n.to.tier}`:''}</div></div>`;
+   ${src==='roster'?(p.roster[fid].glitter?'<div class="sub">閃</div>':''):`<div class="sub">${own?'T'+t.tier:'未持有'}${p.roster[fid]&&p.roster[fid].glitter?' 閃':''}${n&&n.to?`→T${n.to.tier}`:''}</div>`}${src==='queue'?evIcons(evNeed(t.id)):''}</div>`;
 }
 const zoneAttr=(pid,z)=>`data-zone="${z}" ondragover="rOver(event,this)" ondragleave="this.classList.remove('over')" ondrop="rDrop(event,'${pid}','${z}')"`;
 const addSlot=(pid,z,title)=>`<div class="rc add" onclick="rAdd('${pid}','${z}','${title}')" title="${title}">＋</div>`;
@@ -1076,7 +1068,7 @@ const AI_GOALS=[['all','綜合'],['main','主線推關'],['dojo','道館'],['gol
 const aiGoalName=g=>(AI_GOALS.find(x=>x[0]===g)||['',g||''])[1];
 const AI_CONF={high:'信心高',mid:'信心中',low:'暫定・未驗證'};
 function aichip(p,fid,ri,ii,to){const t=famForm(p,fid);if(!t)return'';const own=!!p.roster[fid];const s=S.q.rsel;const on=s&&s.pid===p.id&&s.fid===fid&&s.src==='ai';
-  return `<div class="rc ${on?'on':''} ${own?'':'notown'}" draggable="true" data-fid="${fid}" data-src="ai" data-idx="${ii}" ondragstart="rDrag(event)" ondragend="rDragEnd()" onclick="rTap(event,'${p.id}')" title="拖到準備養成或其他區">
+  return `<div class="rc ${on?'on':''} ${own?'':'notown'}" draggable="true" data-fid="${fid}" data-src="ai" data-idx="${ii}" ondragstart="rDrag(event)" ondragend="rDragEnd()" onclick="rTap(event,'${p.id}')" title="拖到養成順序或優先餵食">
    <span class="qn">${ii+1}</span><span class="rx" title="從這份推薦移除" onclick="event.stopPropagation();aiDelItem('${p.id}',${ri},${ii})">${I('x')}</span>
    ${balTag(fid)}<img src="${img(t.id)}" draggable="false" onerror="this.style.visibility='hidden'"><div class="nm"><span class="el el-${t.element}"></span>${esc(t.zh||t.en)}</div>
    <div class="sub">${own?'目前 T'+t.tier:'未持有'}${to?` → <b>T${to}</b>`:''}</div></div>`}
@@ -1090,16 +1082,16 @@ function aiPanel(p){const pid=p.id;const req=p.aiReq&&p.aiReq.status==='pending'
      ${op?`<div class="body">${r.basis?`<div class="small muted" style="margin:4px 0 8px;white-space:pre-wrap">${esc(r.basis)}</div>`:''}
       <div class="rrow">${r.items.map((it,ii)=>(ii?'<span class="arrow">'+I('right')+'</span>':'')+aichip(p,it.fid,ri,ii,it.to)).join('')}</div>
       ${r.items.some(it=>it.reason)?`<ol class="small aireasons">${r.items.map(it=>{const t=famForm(p,it.fid);return `<li><b>${esc(t?t.zh:it.fid)}</b>${it.to?` → T${it.to}`:''}${it.reason?'：'+esc(it.reason):''}</li>`}).join('')}</ol>`:''}
-      <div class="row" style="margin-top:8px"><button class="primary" onclick="aiApply('${pid}',${ri},0)">加到準備養成後面</button><button onclick="aiApply('${pid}',${ri},1)">取代準備養成</button><span style="flex:1"></span><button class="ghost" onclick="aiRename('${pid}',${ri})">改名</button><button class="ghost danger" onclick="aiDel('${pid}',${ri})">刪除這份</button></div></div>`:''}</div>`}).join('')
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="aiApply('${pid}',${ri},0)">加到養成順序後面</button><button onclick="aiApply('${pid}',${ri},1)">取代養成順序</button><span style="flex:1"></span><button class="ghost" onclick="aiRename('${pid}',${ri})">改名</button><button class="ghost danger" onclick="aiDel('${pid}',${ri})">刪除這份</button></div></div>`:''}</div>`}).join('')
    :'<div class="muted small">還沒有推薦。按「＋ 請 AI 推薦」送出請求，或「複製打包資料」貼給 Claude。</div>'}</div>`}
 function aiApply(pid,ri,replace){const p=rst(P(pid));const r=p.aiRecs[ri];if(!r)return;const ids=r.items.map(i=>i.fid).filter(f=>G.fam[f]);
-  if(replace)p.queue=ids.slice();else ids.forEach(f=>{if(!p.queue.includes(f))p.queue.push(f)});touch('players',p);toast(replace?'已取代準備養成順序':'已加到準備養成後面');render()}
+  if(replace)p.queue=ids.slice();else ids.forEach(f=>{if(!p.queue.includes(f))p.queue.push(f)});touch('players',p);toast(replace?'已取代養成順序':'已加到養成順序後面');render()}
 function aiDel(pid,ri){const p=rst(P(pid));p.aiRecs.splice(ri,1);touch('players',p);render()}
 function aiDelItem(pid,ri,ii){const p=rst(P(pid));const r=p.aiRecs[ri];if(!r)return;r.items.splice(ii,1);S.q.rsel=null;touch('players',p);render()}
 function aiRename(pid,ri){const p=rst(P(pid));const r=p.aiRecs[ri];
   modal(`<h2>改名</h2><input id="airn" value="${esc(r.title)}"><div class="row" style="margin-top:12px;justify-content:flex-end"><button onclick="closeModal()">取消</button><button class="primary" onclick="(function(){const v=$('#airn').value.trim();if(v){const p=rst(P('${pid}'));p.aiRecs[${ri}].title=v;touch('players',p)}closeModal();render()})()">確定</button></div>`)}
 function aiAsk(pid){const p=rst(P(pid));
-  modal(`<h2>請 AI 推薦養成順序</h2><div class="small muted" style="margin-bottom:10px">送出後，管理員跟 Claude 說「處理推薦請求」，Claude 會讀取 ${esc(p.name)} 的持有塔塔、試煉中、準備養成與陣容，寫一份推薦回來（放在這區，可套用或刪除）。</div>
+  modal(`<h2>請 AI 推薦養成順序</h2><div class="small muted" style="margin-bottom:10px">送出後，管理員跟 Claude 說「處理推薦請求」，Claude 會讀取 ${esc(p.name)} 的持有塔塔、養成順序與優先餵食，寫一份推薦回來（放在這區，可套用或刪除）。</div>
    <label class="small">目標</label><div class="row" id="aigoal" style="gap:6px;margin:4px 0 10px">${AI_GOALS.map(([k,l],i)=>`<span class="chip ${i?'':'on'}" data-g="${k}" onclick="this.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on')">${l}</span>`).join('')}</div>
    <label class="small">補充說明（可空白）</label><textarea id="ainote" rows="3" placeholder="例如：先開道館岩、電各 5 隻 T2；資源不多；奪金打人機為主"></textarea>
    <div class="row" style="margin-top:12px;justify-content:flex-end"><button onclick="closeModal()">取消</button><button class="primary" onclick="aiAskSend('${pid}')">送出請求</button></div>`)}
@@ -1109,52 +1101,48 @@ function aiPack(p){rst(p);const nm=fid=>{const t=famForm(p,fid);return t?`${t.zh
   L.push(`# 塔塔冒險隊 持有塔塔打包｜${p.name}${playerLv(p)?'｜玩家等級 '+playerLv(p):''}${(p.progress||{}).stage?'｜主線 '+p.progress.stage:''}｜${new Date().toLocaleDateString()}｜工具 v${APP_VERSION}`);
   if(p.aiReq&&p.aiReq.status==='pending')L.push(`推薦目標：${aiGoalName(p.aiReq.goal)}${p.aiReq.note?'；'+p.aiReq.note:''}`);
   ELS.forEach(e=>{const xs=Object.keys(p.roster).map(f=>({f,t:famForm(p,f)})).filter(x=>x.t&&x.t.element===e).sort((a,b)=>b.t.tier-a.t.tier);if(xs.length)L.push(`${EL_ZH[e]}（${xs.length}）：`+xs.map(x=>`${x.t.zh} T${x.t.tier}${p.roster[x.f].glitter?'✨':''}${p.roster[x.f].fav?'★':''}`).join('、'))});
-  L.push('試煉中：'+(p.trial?nm(p.trial):'無'));L.push('準備養成順序：'+(p.queue.map(nm).join(' → ')||'無'));L.push('優先餵食：'+(p.feed.map(nm).join('、')||'無'));
-  TEAMS.forEach(([k,l])=>L.push(`陣容・${l}：`+(p.teams[k].map(nm).join('、')||'無')));
-  L.push('',`(機器讀取用) ${JSON.stringify({player:p.id,roster:Object.fromEntries(Object.entries(p.roster).map(([f,r])=>[f,r.form])),trial:p.trial,queue:p.queue,teams:p.teams})}`);
+  L.push('養成順序：'+(p.queue.map(nm).join(' → ')||'無'));L.push('優先餵食：'+(p.feed.map(nm).join('、')||'無'));
+  L.push('',`(機器讀取用) ${JSON.stringify({player:p.id,roster:Object.fromEntries(Object.entries(p.roster).map(([f,r])=>[f,r.form])),queue:p.queue})}`);
   return L.join('\n')}
 function aiExport(pid){const txt=aiPack(P(pid));const ok=()=>toast('已複製，貼給 Claude 並說明想要的推薦方向');
   if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,()=>modal(`<h2>打包資料</h2><textarea rows="14" style="width:100%">${esc(txt)}</textarea>`));else modal(`<h2>打包資料</h2><textarea rows="14" style="width:100%">${esc(txt)}</textarea>`)}
 
-PTab.roster=function(p){
-  rst(p);const el=S.q.rEl||'';const c=dojoCalc(p);const pid=p.id;
-  const fams=Object.entries(p.roster).map(([fid,r])=>({fid,t:G.form[r.form]})).filter(x=>x.t&&(!el||(el==='fav'?p.roster[x.fid].fav:x.t.element===el))).sort((a,b)=>(!!p.roster[b.fid].fav-!!p.roster[a.fid].fav)||ELS.indexOf(a.t.element)-ELS.indexOf(b.t.element)||b.t.tier-a.t.tier);
-  const trialT=p.trial&&famForm(p,p.trial);
-  return `<div class="rgrid ${infoOpen?'':'infoclosed'}">
-  <div class="rleft">
-   <div class="panel rz" ${zoneAttr(pid,'trial')}><h3>試煉中 <span class="muted small">一次一隻</span></h3>
-     ${trialT?`<div class="row" style="flex-wrap:nowrap">${rchip(p,p.trial,'trial',0)}<div style="flex:1;min-width:0" class="small">${(()=>{const n=needInfo(p,p.trial);return n.to?`→ <b>${esc(n.to.zh||n.to.en)}</b> T${n.to.tier}${n.tasks.length?`<div class="muted">${n.tasks.map(esc).join('<br>')}</div>`:''}`:'已經是最高階'})()}</div>
-       <button class="primary" onclick="trialDone('${pid}')" ${nextForm(p,p.trial)?'':'disabled'}>試煉完成</button></div>`
-     :`<div class="row">${addSlot(pid,'trial','放進試煉')}<span class="muted small">把塔塔拖進來，或按 ＋ 選擇</span></div>`}</div>
-   <div class="panel rz" ${zoneAttr(pid,'queue')}><h3>準備養成順序 <span class="muted small">左邊最優先，拖曳可調換順序</span></h3>
-     <div class="rrow">${p.queue.map((fid,i)=>(i?'<span class="arrow">'+I('right')+'</span>':'')+rchip(p,fid,'queue',i)).join('')}${addSlot(pid,'queue','加入準備養成')}</div></div>
+PTab.main=function(p){
+  rst(p);if(!S.game)return '<div class="panel empty">資料載入中…</div>';const pid=p.id;
+  return `<div class="rgrid ${infoOpen?'':'infoclosed'}"><div class="rleft">
+   ${heldPanel(p)}
+   <div class="panel rz" ${zoneAttr(pid,'queue')}><h3>養成順序 <span class="muted small">左邊最優先，拖曳可調換；圖示是要打的活動</span></h3>
+     <div class="rrow">${p.queue.map((fid,i)=>(i?'<span class="arrow">'+I('right')+'</span>':'')+rchip(p,fid,'queue',i)).join('')}${addSlot(pid,'queue','加入養成順序')}</div></div>
+   ${evPanel(p)}
    ${aiPanel(p)}
    ${feedPanel(p)}
-   <div class="panel rteams"><h3>塔塔陣容 <span class="muted small">同一隻可以放好幾類</span></h3>
-     <div class="teams">${TEAMS.map(([k,l])=>`<div class="team rz" ${zoneAttr(pid,'team:'+k)}><div class="row"><b>${l}</b><span class="muted small">${p.teams[k].length} 隻</span></div><div class="rrow">${p.teams[k].map((fid,i)=>rchip(p,fid,'team:'+k,i)).join('')}${addSlot(pid,'team:'+k,'加入'+l)}</div></div>`).join('')}</div></div>
-  </div>
-  <div class="panel rz rown" ${zoneAttr(pid,'roster')}><div class="row" style="margin-bottom:8px"><h3 style="margin:0">持有塔塔 <span class="muted small">${Object.keys(p.roster).length} 隻</span></h3><span style="flex:1"></span><button class="primary" onclick="addRoster('${pid}')">＋ 加入塔塔</button></div>
-   <div class="row" style="margin-bottom:10px"><span class="chip ${!el?'on':''}" onclick="S.q.rEl='';render()">全部</span><span class="chip ${el==='fav'?'on':''}" onclick="S.q.rEl='fav';render()">${I('star','fv')}最愛 ${Object.values(p.roster).filter(r=>r.fav).length}</span>${ELS.map(e=>`<span class="chip ${el===e?'on':''}" onclick="S.q.rEl='${e}';render()"><span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}</span>`).join('')}</div>
-   ${fams.length?`<div class="rrow">${fams.map(({fid})=>rchip(p,fid,'roster',0)).join('')}</div>`:'<div class="empty">還沒有登記塔塔</div>'}
-   <div class="muted small" style="margin-top:10px">點選或拖到左邊各區；拖回這裡＝移出該區。星號＝最愛，叉叉＝移除，雙擊可編輯型態、閃光、備註。</div></div>
-  ${infoPanel(p)}
-  </div>`;
+  </div>${infoPanel(p)}</div>`;
 };
+/* 持有塔塔：T4／T3／T2／T1 各一排；最愛排前面，其餘同屬性排在一起 */
+function heldPanel(p){const pid=p.id,el=S.q.rEl||'';const c=dojoCalc(p);
+  const all=Object.entries(p.roster).map(([fid,r])=>({fid,r,t:G.form[r.form]})).filter(x=>x.t);
+  const list=all.filter(x=>!el||(el==='fav'?x.r.fav:x.t.element===el)).sort((a,b)=>(!!b.r.fav-!!a.r.fav)||ELS.indexOf(a.t.element)-ELS.indexOf(b.t.element));
+  const chip=(k,h)=>`<button class="chip ${el===k?'on':''}" aria-pressed="${el===k}" onclick="S.q.rEl='${k}';render()">${h}</button>`;
+  return `<div class="panel rz rown" ${zoneAttr(pid,'roster')}><div class="row rhead"><h3>持有塔塔 <span class="muted small">${all.length} 隻</span></h3>
+    ${chip('','全部')}${chip('fav',`${I('star','fv')}最愛 ${all.filter(x=>x.r.fav).length}`)}${ELS.map(e=>chip(e,`<span class="el el-${e}"></span>${EL_ZH[e]} ${c[e].own}`)).join('')}
+    <span style="flex:1"></span><button class="primary" onclick="addRoster('${pid}')">＋ 加入塔塔</button></div>
+   ${all.length?[4,3,2,1].map(t=>{const l=list.filter(x=>x.t.tier===t);return `<div class="trow t${t}"><div class="th">T${t}<b>${l.length}</b></div>${l.length?`<div class="rrow">${l.map(x=>rchip(p,x.fid,'roster',0)).join('')}</div>`:'<div class="muted small">沒有</div>'}</div>`}).join(''):'<div class="empty">還沒有登記塔塔，按「加入塔塔」一次選好</div>'}
+   </div>`}
 function infoPanel(p){
-  if(!infoOpen)return `<div class="rinfo closed" onclick="toggleInfo()" title="展開塔塔資訊">${I('left')} 塔塔資訊</div>`;
+  const narrow=matchMedia('(max-width:1180px)').matches;   // 窄螢幕：選了塔塔才從底部浮出
+  if(!infoOpen&&!narrow)return `<div class="rinfo closed" onclick="toggleInfo()" title="展開塔塔資訊">${I('left')} 塔塔資訊</div>`;
   const s=S.q.rsel&&S.q.rsel.pid===p.id?S.q.rsel:null;const pid=p.id;
   let body='<div class="muted small">點一隻塔塔，這裡會顯示它下一階的進化條件和操作。</div>';
   if(s&&famForm(p,s.fid)){const fid=s.fid;const own=!!p.roster[fid];const inQ=p.queue.includes(fid);
     body=`<img class="thumb" style="width:64px;height:64px" src="${img(famForm(p,fid).id)}">${needHtml(p,fid)}
      <div class="col">
-      ${s.src!=='trial'?`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'trial')">放進試煉</button>`:''}
-      ${s.src==='queue'?`<div class="row"><button style="flex:1" onclick="rShift('${pid}',${s.idx},-1)" ${s.idx?'':'disabled'}>${I('left')}提前</button><button style="flex:1" onclick="rShift('${pid}',${s.idx},1)" ${s.idx<p.queue.length-1?'':'disabled'}>延後 →</button></div>`:`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'queue')" ${inQ?'disabled':''}>${inQ?'已在準備養成':'加入準備養成'}</button>`}
-      ${TEAMS.map(([k,l])=>p.teams[k].includes(fid)?'':`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'team:${k}')">加入${l}</button>`).join('')}
+      ${s.src==='queue'?`<div class="row"><button style="flex:1" onclick="rShift('${pid}',${s.idx},-1)" ${s.idx?'':'disabled'}>${I('left')}提前</button><button style="flex:1" onclick="rShift('${pid}',${s.idx},1)" ${s.idx<p.queue.length-1?'':'disabled'}>延後 →</button></div>`:`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'queue')" ${inQ?'disabled':''}>${inQ?'已在養成順序':'加入養成順序'}</button>`}
       ${p.feed.includes(fid)?`<button onclick="rRemove('${pid}','feed',${p.feed.indexOf(fid)})">移出優先餵食</button>`:`<button onclick="rPlace('${pid}','${fid}','${s.src}',${s.idx},'feed')">加入優先餵食</button>`}
+      ${own&&nextForm(p,fid)?`<button onclick="tierUp('${pid}','${fid}')">已升到 T${nextForm(p,fid).tier}</button>`:''}
       ${own?`<button onclick="editRoster('${pid}','${fid}')">編輯（型態、閃光、備註）</button>`:`<button onclick="ownFam('${pid}','${fid}')">登記為持有</button>`}
       ${s.src!=='roster'?`<button class="ghost danger" onclick="rRemove('${pid}','${s.src}',${s.idx})">從這區移除</button>`:''}
       ${own?`<button class="ghost danger" onclick="delRoster('${pid}','${fid}')">移除這隻塔塔</button>`:''}</div>`}
-  return `<div class="panel rinfo"><div class="row" style="margin-bottom:8px"><h3 style="margin:0;flex:1">塔塔資訊</h3><button class="ghost small" onclick="toggleInfo()">收合 ${I('right')}</button></div>${body}</div>`;
+  return `<div class="panel rinfo ${s?'sel':''}"><div class="row" style="margin-bottom:8px"><h3 style="margin:0;flex:1">塔塔資訊</h3>${narrow?`<button class="ghost small" aria-label="關閉塔塔資訊" onclick="S.q.rsel=null;render()">${I('x')}</button>`:`<button class="ghost small" onclick="toggleInfo()">收合 ${I('right')}</button>`}</div>${body}</div>`;
 }
 function rTap(e,pid){
   const d=e.currentTarget.dataset;const s=S.q.rsel;const idx=+d.idx;
@@ -1175,26 +1163,24 @@ function listOf(p,z){return z==='feed'?p.feed:z==='queue'?p.queue:z.startsWith('
 function rPlace(pid,fid,src,idx,zone,at,quiet){
   const p=rst(P(pid));
   if(zone==='roster'){if(src!=='roster')return rRemove(pid,src,idx);return}
-  if(zone==='trial'){if(p.trial&&p.trial!==fid&&!quiet)toast(`${formName(famForm(p,p.trial).id)} 移出試煉`);p.trial=fid;S.q.rsel=null}
-  else{const L=listOf(p,zone);
+  {const L=listOf(p,zone);
     if(src===zone){const [x]=L.splice(idx,1);if(at==null)at=L.length;else if(at>idx)at--;L.splice(at,0,x)}
     else{const old=L.indexOf(fid);if(old>=0){if(at==null){if(!quiet)toast('已經在這區了');return}L.splice(old,1);if(at>old)at--}L.splice(at==null?L.length:at,0,fid)}
     S.q.rsel=src===zone?{pid,fid,src:zone,idx:L.indexOf(fid)}:S.q.rsel}
   touch('players',p);if(!quiet)render();
 }
 function rShift(pid,idx,d){const p=rst(P(pid));const j=idx+d;if(j<0||j>=p.queue.length)return;[p.queue[idx],p.queue[j]]=[p.queue[j],p.queue[idx]];S.q.rsel={pid,fid:p.queue[j],src:'queue',idx:j};touch('players',p);render()}
-function rRemove(pid,src,idx){const p=rst(P(pid));if(src==='trial')p.trial=null;else{const L=listOf(p,src);if(L)L.splice(idx,1)}S.q.rsel=null;touch('players',p);render()}
+function rRemove(pid,src,idx){const p=rst(P(pid));const L=listOf(p,src);if(L)L.splice(idx,1);S.q.rsel=null;touch('players',p);render()}
 function rAdd(pid,zone,title){
-  if(zone==='trial')return pickTatari(title+'（選目前的型態）',id=>{if(!id)return;const p=rst(P(pid));const fid=famOf(id);if(!p.roster[fid])p.roster[fid]={form:id};rPlace(pid,fid,'pick',0,zone)});
   pickMulti(title+'（可多選，選目前的型態）',ids=>{const p=rst(P(pid));ids.forEach(id=>{const fid=famOf(id);if(!p.roster[fid])p.roster[fid]={form:id};rPlace(pid,fid,'pick',0,zone,null,true)});touch('players',p);render()});
 }
 function toggleFav(pid,fid){const p=rst(P(pid));const r=p.roster[fid];if(!r)return;r.fav=!r.fav;touch('players',p);render()}
 function ownFam(pid,fid){const p=rst(P(pid));p.roster[fid]={form:famForm(p,fid).id};touch('players',p);render()}
-function trialDone(pid){
-  const p=rst(P(pid));const fid=p.trial;const from=famForm(p,fid);const to=nextForm(p,fid);if(!to)return toast('已經是最高階');
-  p.roster[fid]=Object.assign(p.roster[fid]||{},{form:to.id});p.trial=null;p.queue=p.queue.filter(x=>x!==fid);
-  p.logs=p.logs||[];p.logs.push({id:uid(),at:now(),by:me(),text:`試煉完成：${from.zh||from.en} → ${to.zh||to.en}（T${to.tier}）`});
-  S.q.rsel=null;touch('players',p);toast(`${to.zh||to.en} 已收進持有塔塔（T${to.tier}）`);render();
+function tierUp(pid,fid){
+  const p=rst(P(pid));const from=famForm(p,fid);const to=nextForm(p,fid);if(!to)return toast('已經是最高階');
+  p.roster[fid]=Object.assign(p.roster[fid]||{},{form:to.id});p.queue=p.queue.filter(x=>x!==fid);
+  p.logs=p.logs||[];p.logs.push({id:uid(),at:now(),by:me(),text:`升階：${from.zh||from.en} → ${to.zh||to.en}（T${to.tier}）`});
+  S.q.rsel=null;touch('players',p);toast(`${to.zh||to.en} 升到 T${to.tier}`);render();
 }
 function addRoster(pid){pickMulti('加入持有的塔塔（可多選，選目前的型態）',ids=>{const p=rst(P(pid));ids.forEach(id=>{p.roster[famOf(id)]=Object.assign(p.roster[famOf(id)]||{},{form:id})});touch('players',p);toast(`已加入 ${ids.length} 隻`);render()},{owned:P(pid).roster})}
 /* 多選塔塔視窗 */
@@ -1224,7 +1210,7 @@ function editRoster(pid,fid){
    <div class="actions"><button class="danger" onclick="delRoster('${pid}','${fid}')">移除</button><span style="flex:1"></span><button onclick="showFamily('${fid}')">看圖鑑</button><button onclick="closeModal()">取消</button><button class="primary" onclick="saveRoster('${pid}','${fid}')">儲存</button></div>`);
 }
 function saveRoster(pid,fid){const p=P(pid);const r=p.roster[fid];const f=document.querySelector('#modal input[name=rf]:checked');if(f)r.form=f.value;delete r.stars;delete r.lv;r.glitter=!!$('#r_gl').value;r.note=$('#r_note').value.trim();touch('players',p);closeModal();render()}
-function delRoster(pid,fid){const p=rst(P(pid));delete p.roster[fid];if(p.trial===fid)p.trial=null;p.queue=p.queue.filter(x=>x!==fid);p.feed=p.feed.filter(x=>x!==fid);TEAMS.forEach(([k])=>p.teams[k]=p.teams[k].filter(x=>x!==fid));S.q.rsel=null;touch('players',p);closeModal();render()}
+function delRoster(pid,fid){const p=rst(P(pid));delete p.roster[fid];p.queue=p.queue.filter(x=>x!==fid);p.feed=p.feed.filter(x=>x!==fid);TEAMS.forEach(([k])=>p.teams[k]=p.teams[k].filter(x=>x!==fid));S.q.rsel=null;touch('players',p);closeModal();render()}
 
 /* 陣容 */
 PTab.lineups=function(p){
@@ -1297,7 +1283,7 @@ function asTip(id){const t=S.data.tips.find(x=>x.id===id);if(t)return t;const x=
 function likeNews(id){const flip=o=>{const l=o.likes||[];o.likes=l.includes(me())?l.filter(x=>x!==me()):[...l,me()]};
   const t=S.data.tips.find(x=>x.id===id);if(t){flip(t);touch('tips',t)}
   else{const x=noteItems().find(y=>y.id===id);if(!x)return;const v=S.data.videos.find(y=>y.id===x.vid);flip(v.notes.find(y=>y.id===x.nid));touch('videos',v)}render()}
-const likeBtn=t=>{const l=t.likes||[],on=l.includes(me());return `<button class="like ${on?'on':''}" aria-pressed="${on}" onclick="likeNews('${t.id}')">${I('thumb')}${on?'已按讚':'有用'}${l.length?` <span class="num">${l.length}</span>`:''}</button>`};
+const likeBtn=(t,fn='likeNews')=>{const l=t.likes||[],on=l.includes(me());return `<button class="like ${on?'on':''}" aria-pressed="${on}" onclick="${fn}('${t.id}')">${I('thumb')}${on?'已按讚':'有用'}${l.length?` <span class="num">${l.length}</span>`:''}</button>`};
 const likeWho=t=>(t.likes||[]).length?`<span class="muted small">${t.likes.map(who).map(esc).join('、')} 覺得有用</span>`:'';
 function newsFilter(){const cat=S.q.tCat||'',q=(S.q.tQ||'').toLowerCase(),st=S.q.tSt||'',src=S.q.tSrc||'';
   return t=>(!cat||t.category===cat)&&(!src||newsSrc(t)===src)&&(st==='draft'?!!t.draft:st==='like'?(t.likes||[]).length>0:true)&&(!q||(t.title+' '+(t.body||'')+' '+(t.tags||[]).join(' ')+' '+(t.src||'')+' '+(t.videoTitle||'')).toLowerCase().includes(q))}
@@ -1555,12 +1541,12 @@ function lSet(l,k,v){lNorm(l).cells[k]=v||null}
 const miniCells=(cells,cols)=>`<span class="rmini" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(id=>id?`<i style="background-image:url('${G.form[id]?img(id):''}')" title="${esc(formName(id))}"></i>`:'<i class="e"></i>').join('')}</span>`;
 View.lineups=function(){
   S.data.lineups.forEach(l=>{if(Array.isArray(l.cells)&&Array.isArray(l.cells[0])){lNorm(l);touch('lineups',l)}});
-  const mf=S.q.lmF||'';const all=S.data.lineups.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));const list=all.filter(l=>!mf||l.mode===mf);
+  const mf=S.q.lmF||'';const all=S.data.lineups.slice().sort((a,b)=>lOrd(b)-lOrd(a));const nl=l=>(l.likes||[]).length;const list=mf==='like'?all.filter(nl).sort((a,b)=>nl(b)-nl(a)):all.filter(l=>!mf||l.mode===mf);
   if(!S.q.ld&&list.length)S.q.ld=lNorm(JSON.parse(JSON.stringify(list[0])));   // 進來直接打開最近的陣容
   const d=S.q.ld;const n=k=>all.filter(l=>l.mode===k).length;
-  return topbar('陣容試排',`<button class="primary" onclick="lNew()">＋ 新增陣容</button>`,`<div class="seg">${segBtn(!mf,'全部',"S.q.lmF='';render()",all.length)}${Object.entries(LMODE).map(([k,m])=>segBtn(mf===k,m.name,`S.q.lmF='${k}';render()`,n(k)||'')).join('')}</div>`)+
+  return topbar('陣容試排',`<button class="primary" onclick="lNew()">＋ 新增陣容</button>`,`<div class="seg">${segBtn(!mf,'全部',"S.q.lmF='';render()",all.length)}${segBtn(mf==='like','有用',"S.q.lmF='like';render()",all.filter(nl).length||'')}${Object.entries(LMODE).map(([k,m])=>segBtn(mf===k,m.name,`S.q.lmF='${k}';render()`,n(k)||'')).join('')}</div>`)+
   `<div class="lgrid">
-   <div class="panel llist">${list.length?list.map(l=>{const m=lmodeOf(l);return `<button class="lrow2 ${d&&d.id===l.id?'on':''}" onclick="lSwitch('${l.id}')">${miniCells(lFlat(l),m.cols||5)}<span style="min-width:0"><b>${esc(l.title||'（未命名）')}</b><span class="muted small">${[m.name+(l.side?' '+l.side:''),lCount(l)+' 隻',l.player&&P(l.player)?P(l.player).name:'',fmtMD(l.updatedAt)].filter(Boolean).map(esc).join('・')}</span></span></button>`}).join(''):'<div class="empty">這個玩法還沒有陣容</div>'}</div>
+   <div class="panel llist">${list.length?list.map(l=>{const m=lmodeOf(l);return `<button class="lrow2 ${d&&d.id===l.id?'on':''}" onclick="lSwitch('${l.id}')">${miniCells(lFlat(l),m.cols||5)}<span style="min-width:0"><b>${esc(l.title||'（未命名）')}</b><span class="muted small">${[m.name+(l.side?' '+l.side:''),lCount(l)+' 隻',l.player&&P(l.player)?P(l.player).name:'',fmtMD(lOrd(l)),nl(l)?nl(l)+' 人覺得有用':''].filter(Boolean).map(esc).join('・')}</span></span></button>`}).join(''):`<div class="empty">${mf==='like'?'還沒有人按讚。打開陣容按「有用」，就會收在這裡':'這個玩法還沒有陣容'}</div>`}</div>
    ${d?lEditor(d):'<div class="panel empty">按「＋ 新增陣容」開始排</div>'}
    ${d?lDex(d):'<div></div>'}
   </div>`;
@@ -1575,6 +1561,7 @@ function lEditor(d){
   const n=m.slots||m.rows*m.cols;
   return `<div class="panel ledit">
    <div class="row"><input class="ltitle" value="${esc(d.title)}" placeholder="主題，例如：火系推 36 章" oninput="S.q.ld.title=this.value;lDirtyMark()"></div>
+   ${saved?`<div class="row likes" style="margin-top:8px">${likeBtn(saved,'lLike')}${likeWho(saved)}</div>`:''}
    <div class="row" style="margin:8px 0">
     <label class="small muted" style="margin:0">用途</label><select onchange="lMode(this.value)">${Object.entries(LMODE).map(([k,x])=>`<option value="${k}" ${d.mode===k?'selected':''}>${x.name}</option>`).join('')}</select>
     ${m.sides?`<select onchange="S.q.ld.side=this.value;lDirtyMark()">${m.sides.map(s=>`<option ${d.side===s?'selected':''}>${s}</option>`).join('')}</select>`:''}
@@ -1604,9 +1591,12 @@ function lDexItems(list,used){const s=S.q.lpick;return list.slice(0,400).map(t=>
 function lDexList(){const d=S.q.ld;const box=$('#ldl');if(!d||!box)return;const p=d.player&&P(d.player);let list=searchForms(S.q.ldq||'',S.q.ldEl||'');if(p&&S.q.ldOwn){const own=new Set(Object.values(p.roster||{}).map(r=>r.form));list=list.filter(t=>own.has(t.id))}box.innerHTML=lDexItems(list,new Set(lFlat(d).filter(Boolean).map(famOf)))}
 function lFlatRaw(l){return lNorm(l).cells}
 function lTogglePP(k){const d=S.q.ld;const v=lGet(d,k);if(!v)return;const to=cpl(v)==='P1'?'P2':'P1';if(lFlatRaw(d).filter(x=>x&&cpl(x)===to).length>=10)return toast(to+' 已經 10 隻');lSet(d,k,cid(v)+(to==='P2'?'|P2':''));render()}
+/* 按讚：likes=[信箱]。按讚不算編輯，用 ord 保住原本的排序和日期 */
+const lOrd=l=>l.ord||l.updatedAt||0;
+function lLike(id){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;const a=l.likes||[];l.ord=lOrd(l);l.likes=a.includes(me())?a.filter(x=>x!==me()):[...a,me()];touch('lineups',l);render()}
 function lPick(l){return {title:l.title||'',mode:l.mode,side:l.side||'',player:l.player||'',cells:l.cells,note:l.note||''}}
 function lDirtyMark(){const e=$('#ldirty');if(e){e.textContent='有未儲存的變更';e.className='small warn'}}
-function lNew(){S.q.ld={id:uid(),title:'',mode:S.q.lmF||'main',side:'',player:'',cells:newCells(S.q.lmF||'main'),note:''};if(LMODE[S.q.ld.mode].sides)S.q.ld.side=LMODE[S.q.ld.mode].sides[0];S.q.lsel=null;S.q.lpick=null;render();setTimeout(()=>{const i=$('.ltitle');i&&i.focus()},30)}
+function lNew(){const m0=LMODE[S.q.lmF]?S.q.lmF:'main';S.q.ld={id:uid(),title:'',mode:m0,side:'',player:'',cells:newCells(m0),note:''};if(LMODE[S.q.ld.mode].sides)S.q.ld.side=LMODE[S.q.ld.mode].sides[0];S.q.lsel=null;S.q.lpick=null;render();setTimeout(()=>{const i=$('.ltitle');i&&i.focus()},30)}
 function lOpen(id,force){const l=S.data.lineups.find(x=>x.id===id);if(!l)return;S.q.ld=lNorm(JSON.parse(JSON.stringify(l)));S.q.lsel=null;S.q.lpick=null;render()}
 function lMode(mode){const d=S.q.ld;const old=lFlat(d).filter(Boolean);d.mode=mode;d.cells=newCells(mode);const n=LMODE[mode].slots||LMODE[mode].rows*LMODE[mode].cols;
   // 盡量保留原本的塔塔：依序放回
@@ -1631,7 +1621,7 @@ function lDropDex(e){e.preventDefault();const g=S.q.ldrag;S.q.ldrag=null;if(g&&g
 function lSave(){const d=lNorm(S.q.ld);if(!d.title.trim())return toast('先寫主題');
   let l=S.data.lineups.find(x=>x.id===d.id);
   if(!l){l={id:d.id,createdAt:now(),createdBy:me(),_localOnly:true};S.data.lineups.push(l)}
-  Object.assign(l,JSON.parse(JSON.stringify(lPick(d))),{title:d.title.trim()});touch('lineups',l);toast('已儲存');render()}
+  Object.assign(l,JSON.parse(JSON.stringify(lPick(d))),{title:d.title.trim()});delete l.ord;touch('lineups',l);toast('已儲存');render()}
 function lDelete(){const d=S.q.ld;removeItem('lineups',d.id);S.q.ld=null;S.q.lsel=null;toast('已刪除陣容');render()}
 function lCopy(){const d=S.q.ld;S.q.ld=Object.assign(JSON.parse(JSON.stringify(d)),{id:uid(),title:d.title+'（複製）'});toast('已複製，記得儲存');render()}
 
