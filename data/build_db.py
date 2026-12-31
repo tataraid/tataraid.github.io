@@ -12,6 +12,7 @@
   3. 輸出 docs/data/tata_db.json，與上一版比對後寫 docs/data/changes.md，並把報告附加到 docs/data/changelog.md
   4. 產生塔塔與殭屍縮圖 docs/img/t、docs/img/z（64px webp）
 """
+import hashlib
 import argparse, json, os, re, subprocess, sys, datetime, glob, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -96,6 +97,7 @@ def read_formations(forms):
         dojo.append({"element": r["element"], "floor": r["floor"], "stages": [min(s), max(s)] if s else None,
                      "board": r["board"], "alt": bool(r.get("alternative")), "by": r.get("display_name"),
                      "posted": r.get("posted_at"), "src": r.get("source_message_url")})
+    merge_dojo_extra(dojo)
     boss = []
     for r in json.load(open(os.path.join(forms, "boss", "reviewed-boss-formations.json"), encoding="utf-8")):
         if not r.get("selected_for_website", True):
@@ -108,11 +110,31 @@ def read_formations(forms):
     return campaign, dojo, boss
 
 
+def merge_dojo_extra(dojo):
+    """併入 data/dojo_extra.json（data/dojo_import.py 產生）。站位一樣就只補來源，不重複列。"""
+    path = os.path.join(HERE, "dojo_extra.json")
+    if not os.path.exists(path):
+        return
+    base = {}
+    for f in dojo:
+        base.setdefault((f["element"], f["floor"], json.dumps(f["board"])), []).append(f)
+        f["srcs"] = [{k: v for k, v in (("site", "Discord"), ("by", f.get("by")), ("url", f.get("src"))) if v}]
+    for x in json.load(open(path, encoding="utf-8")):
+        same = [f for f in base.get((x["element"], x["floor"], json.dumps(x["board"])), []) if f["stages"] and f["stages"][0] <= x["stages"][0] and x["stages"][1] <= f["stages"][1]]
+        if same:
+            have = {s.get("url") for s in same[0]["srcs"]}
+            same[0]["srcs"] += [s for s in x["srcs"] if s.get("url") not in have][:5]
+            continue
+        dojo.append(dict(x, alt=False, extra=True, src=x["srcs"][0].get("url")))
+
+
 def fkey(kind, f):
     """一組陣容的識別碼：用來判斷是不是新出現的。"""
     if kind == "main":
         return f"main|{f['ch']}|{f['src']}|{f['stages'][0]}"
     if kind == "dojo":
+        if f.get("extra"):
+            return "dojo+|%s|%s|%s" % (f["element"], f["floor"], hashlib.md5((json.dumps(f["board"]) + str(f["stages"])).encode()).hexdigest()[:12])
         return f"dojo|{f['element']}|{f['floor']}|{f['src']}|{(f['stages'] or [0])[0]}"
     return f"boss|{f['boss']}|{f['mode']}|{f['difficulty']}|{f['src']}"
 
@@ -123,14 +145,17 @@ def stamp_added(campaign, dojo, boss, committed):
     log = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     today = committed[:10]
     first = not log
+    extra_seen = any(k.startswith("dojo+") for k in log)
     cut = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
     new = collections.Counter()
     for kind, lst in (("main", campaign), ("dojo", dojo), ("boss", boss)):
         for f in lst:
             k = fkey(kind, f)
             if k not in log:
-                log[k] = "" if first else today
-                new[kind] += 1
+                quiet = first or (f.get("extra") and not extra_seen)   # 第一次匯入的額外道館陣容不標日期，避免洗版
+                log[k] = "" if quiet else today
+                if not quiet:
+                    new[kind] += 1
             if log[k] and log[k] >= cut:
                 f["added"] = log[k]
     json.dump(dict(sorted(log.items())), open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

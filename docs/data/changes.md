@@ -1,13 +1,16 @@
-# 資料庫更新報告 2026-12-28T00:44:38+00:00
+# 資料庫更新報告 2026-12-31T01:42:43+00:00
 
-- tatari: 264
-- families: 71
-- zobos: 66
+- tatari: 276
+- families: 74
+- zobos: 72
 - campaignFormations: 1887
-- dojoFormations: 121
+- dojoFormations: 788
 - bossFormations: 16
 - chips: 49
 
 上游 planner: 沒有新提交
 
 上游 formations: 沒有新提交
+
+## ⚠ 缺中文名稱（12）：需要到 stageguidehub 補譯名
+sharpup, scrawurst, sketchund, scribbadger, molludy, operla, decibella, harmoniclam, goldie, goldfluff, goldfrizz, goldking

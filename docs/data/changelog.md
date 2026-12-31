@@ -1,5 +1,165 @@
 # 資料更新紀錄
 
+##  2026-12-31T01:42:43+00:00
+
+- tatari: 276
+- families: 74
+- zobos: 72
+- campaignFormations: 1887
+- dojoFormations: 788
+- bossFormations: 16
+- chips: 49
+
+上游 planner: 沒有新提交
+
+上游 formations: 沒有新提交
+
+## ⚠ 缺中文名稱（12）：需要到 stageguidehub 補譯名
+sharpup, scrawurst, sketchund, scribbadger, molludy, operla, decibella, harmoniclam, goldie, goldfluff, goldfrizz, goldking
+
+
+##  2026-12-31T01:41:49+00:00
+
+- tatari: 276
+- families: 74
+- zobos: 72
+- campaignFormations: 1887
+- dojoFormations: 788（上一版 785，+3）
+- bossFormations: 16
+- chips: 49
+
+## 新增陣容：道館 3 組
+
+上游 planner: 沒有新提交
+
+上游 formations: 沒有新提交
+
+## ⚠ 缺中文名稱（12）：需要到 stageguidehub 補譯名
+sharpup, scrawurst, sketchund, scribbadger, molludy, operla, decibella, harmoniclam, goldie, goldfluff, goldfrizz, goldking
+
+
+##  2026-12-31T01:41:04+00:00
+
+- tatari: 276（上一版 264，+12）
+- families: 74（上一版 71，+3）
+- zobos: 72（上一版 66，+6）
+- campaignFormations: 1887
+- dojoFormations: 785（上一版 121，+664）
+- bossFormations: 16
+- chips: 49
+
+## 新增塔塔（12）
+- （無中文名） / Sharpup（Rock）
+- （無中文名） / Scrawurst（Rock）
+- （無中文名） / Sketchund（Rock）
+- （無中文名） / Scribbadger（Rock）
+- （無中文名） / Molludy（Water）
+- （無中文名） / Operla（Water）
+- （無中文名） / Decibella（Water）
+- （無中文名） / Harmoniclam（Water）
+- （無中文名） / Goldie（Lightning）
+- （無中文名） / Goldfluff（Lightning）
+- （無中文名） / Goldfrizz（Lightning）
+- （無中文名） / Goldking（Lightning）
+
+## 資料有變動的塔塔（31）
+- 幻海獅王 / Sealord
+- 盤岩龜 / Turtuff
+- 眯眯狐 / Firefox
+- 厚力蟹霸 / Dreadclaw
+- 厚厲蟹皇 / Cribking
+- 烈焰金剛蝦 / Pyroviathan
+- 御水宗師 / Hychroma
+- 火鍋豬 / Hothog
+- 煎扒豬 / Searhog
+- 與世無針 / Cactobodhi
+- 愛睏水母 / Lullelly
+- 愛洛公主 / Souverelle
+- 星海女王 / Somnrayna
+- 熾心虎尊 / Saberheart
+- 水光蝶后 / Morphanessa
+- 燃尾飛鼬 / Blastniff
+- 口水駝 / Slobberlama
+- 啊呸駝 / Ptooielama
+- 一塌糊駝 / Blechlama
+- 國王章魚 / Lordopus
+- 破星鑽神 / Armavolve
+- 印斯茅斯之主 / Dagondeep
+- 火雲神蟾 / Ignitoad
+- 躺平鼠 / Popa
+- 不服鼠 / Popapouch
+- 當家鼠 / Popagrind
+- 頂梁鼠 / Popafam
+- 蛋心雞 / Roost
+- 尖叫雞 / Rocker
+- 戰鬥雞 / Deluroo
+- 堂雞訶德 / Wacuckoo
+
+## 新增殭屍／首領（6）
+- （無中文名） / Bush Zobo（Grass）
+- （無中文名） / Curling Zobo（Water）
+- （無中文名） / Genie Zobo（Water）
+- （無中文名） / Sign Zobo（Lightning）
+- （無中文名） / Welder Zobo（Rock）
+- （無中文名） / Biker Zobo（Fire）
+
+## 資料有變動的殭屍／首領（47）
+-  / Two-Headed Zobo
+-  / Tumbleweed Zobo
+-  / Plant Zobo
+-  / Clerk Zobo
+-  / Shotgun Zobo
+-  / Manager Zobo
+-  / Shaman Zobo
+-  / Garden Zobo
+-  / Botanical Zobo
+-  / Tire Zobo
+-  / Fisherman Zobo
+-  / Junker Zobo
+-  / Patient Zobo
+-  / Spritz Zobo
+-  / Yeti Zobo
+-  / Sailor Zobo
+-  / Goonch Zobo
+-  / Hydro Zobo
+-  / Harpoon Zobo
+-  / Brainfreeze Zobo
+-  / Rocker Zobo
+-  / Hockey Zobo
+-  / Nurse Zobo
+-  / Battery Zobo
+-  / Retriever Zobo
+-  / Popstar Zobo
+-  / Shocker Zobo
+-  / Golf Zobo
+-  / Driver Zobo
+-  / Cowboy Zobo
+-  / Miner Zobo
+-  / Digger Zobo
+-  / Brick Zobo
+-  / Sandworm Zobo
+-  / Climber Zobo
+-  / Roadhog Zobo
+-  / Baron Zobo
+-  / Firehead Zobo
+-  / Matchstick Zobo
+-  / Landlady Zobo
+-  / Kindling Zobo
+-  / Barrel Zobo
+-  / Volcano Zobo
+-  / Forge Zobo
+- 酒鬼 / Tipsy Zobo
+-  / Chef Zobo
+-  / Hammer Zobo
+
+上游 planner: e569f10 → 62a97d0（2026-12-30T13:33:57+08:00）
+
+上游 formations: 沒有新提交
+
+## ⚠ 缺中文名稱（12）：需要到 stageguidehub 補譯名
+sharpup, scrawurst, sketchund, scribbadger, molludy, operla, decibella, harmoniclam, goldie, goldfluff, goldfrizz, goldking
+
+
 ##  2026-12-28T00:44:38+00:00
 
 - tatari: 264

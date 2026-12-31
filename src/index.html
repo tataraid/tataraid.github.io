@@ -452,6 +452,9 @@ select option{background:var(--panel);color:var(--ink)}
   .top .sync{display:inline}
   .read{padding:16px}.toast{bottom:84px}#updbar{bottom:84px;width:calc(100% - 32px)}
 }
+/* 道館篩選 */
+.rcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.djf{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px}.djs{flex:0 0 auto;max-width:100%}.djsrc{margin-top:12px;padding:10px 12px;background:var(--soft);border-radius:10px;max-height:160px;overflow:auto;line-height:24px}
 /* 手機 */
 .shh{display:inline-flex;align-items:center;gap:8px}.shh img{width:36px;height:36px;object-fit:contain}
 .mob,.hjump{display:none}.hsec{scroll-margin-top:12px;min-width:0}.fchips{display:contents}
@@ -1691,8 +1694,8 @@ const refTitle=(k,f)=>k==='main'?`${f.ch}-${f.stages[0]}${f.stages[1]!==f.stages
   :`${bossName(f.boss)}・${f.mode==='endless'?'無盡':'難度 '+(f.difficulty??'?')}`;
 const bossName=id=>{const z=S.game.zobos.find(z=>z.bossChallenge&&z.bossChallenge[0]===id);return S.game.bossChallengeZh[id]||(z&&z.zh)||id};
 function refItem(k,f){const t=refTitle(k,f);
-  const sub=k==='main'?`塔塔等級 ${f.lv||'未填'}${f.alt?'・替代陣容':''}${f.unreviewed?'・未審核':''}`:k==='dojo'?`${f.by?'作者 '+f.by:''}${f.alt?'・替代陣容':''}`:`塔塔等級 ${f.lv||'未填'}${f.endlessDamage?'・傷害 '+f.endlessDamage:''}${f.by?'・'+f.by:''}`;
-  return {board:f.board,title:t,sub,src:f.src,mode:k,added:f.added}}
+  const sub=k==='main'?`塔塔等級 ${f.lv||'未填'}${f.alt?'・替代陣容':''}${f.unreviewed?'・未審核':''}`:k==='dojo'?`${djNeed(f)}・${[...new Set((f.srcs||[]).map(x=>x.site))].slice(0,2).join('、')||f.by||''}${(f.srcs||[]).length>1?` 等 ${f.srcs.length} 個來源`:''}`:`塔塔等級 ${f.lv||'未填'}${f.endlessDamage?'・傷害 '+f.endlessDamage:''}${f.by?'・'+f.by:''}`;
+  return {board:f.board,title:t,sub,src:f.src,mode:k,added:f.added,srcs:k==='dojo'?f.srcs:null,clear:k==='dojo'&&djClear(f),note:f.note||''}}
 const refNote=k=>{const d=S.game.sources&&S.game.sources.formations;return `<p class="muted small" style="margin-top:20px">社群玩家在官方 Discord 回報、經 Critter Formations 整理，非實機驗證${d&&d.committed?`・來源更新到 ${fmtMD(Date.parse(d.committed))}`:''}</p>`};
 const newSeg=k=>{const n=refList(k).filter(f=>f.added&&f.added>=dayAgo(21)).length;return n?segBtn(S.q['rNew'+k],'最近新增',`S.q.rNew${k}=!S.q.rNew${k};render()`,n):''};
 const newOnly=k=>S.q['rNew'+k]?refList(k).filter(f=>f.added&&f.added>=dayAgo(21)).sort((a,b)=>b.added.localeCompare(a.added)):null;
@@ -1711,12 +1714,27 @@ View.rmain=function(){
    ${(nw||res).length?refCards((nw||res).map(f=>refItem('main',f))):`<div class="panel empty">${mm?(mm[2]?'這關還沒有社群陣容':'這章還沒有社群陣容'):'格式不對，例如 11-33 或 11-20~40'}</div>`}${refNote()}`;
 };
 function rGo(v){if(!v)return;S.q.rStage=v;S.q.rNewmain=false;try{localStorage.setItem('tataSquad.rStage',v)}catch(e){}render()}
+/* 道館：先選屬性、階、關卡。同一個站位合併成一張；已回報過關、來源多、需要階數低的排前面 */
+const DJ=(()=>{try{return JSON.parse(localStorage.getItem('tataSquad.dojo')||'{}')||{}}catch(e){return {}}})();
+function djGo(k,v){DJ[k]=v;S.q.rNewdojo=false;try{localStorage.setItem('tataSquad.dojo',JSON.stringify(DJ))}catch(e){}render()}
+const djIds=f=>f.board.flat().filter(Boolean).map(x=>G.form[x]).filter(Boolean);
+const djNeed=f=>{const c={};djIds(f).forEach(t=>c[t.tier]=(c[t.tier]||0)+1);return [4,3,2,1].filter(t=>c[t]).map(t=>`T${t}×${c[t]}`).join(' ')};
+const djClear=f=>(f.srcs||[]).some(x=>x.clear);
+function djMerge(L){const m=new Map();L.forEach(f=>{const k=JSON.stringify(f.board);const o=m.get(k);
+    if(!o){m.set(k,Object.assign({},f,{srcs:(f.srcs||[]).slice(),stages:f.stages&&f.stages.slice()}));return}
+    const have=new Set(o.srcs.map(x=>x.url+(x.by||'')));(f.srcs||[]).forEach(x=>{if(!have.has(x.url+(x.by||'')))o.srcs.push(x)});
+    if(o.stages&&f.stages&&f.stages[0]<=o.stages[1]+1&&f.stages[1]>=o.stages[0]-1)o.stages=[Math.min(o.stages[0],f.stages[0]),Math.max(o.stages[1],f.stages[1])]});
+  const sum=f=>djIds(f).reduce((a,t)=>a+t.tier*t.tier,0);
+  return [...m.values()].sort((a,b)=>djClear(b)-djClear(a)||b.srcs.length-a.srcs.length||sum(a)-sum(b))}
 View.rdojo=function(){
   if(!S.game)return refWait('道館陣容');
-  const el=S.q.rdEl||'water',fl=+(S.q.rdFl||1);const D=refList('dojo');const nw=newOnly('dojo');
-  const res=nw||D.filter(f=>f.element===el&&f.floor===fl).sort((a,b)=>(a.stages?a.stages[0]:0)-(b.stages?b.stages[0]:0)||(a.alt?1:0)-(b.alt?1:0));
-  return topbar('道館陣容')+`<div class="row" style="margin-bottom:16px"><div class="seg">${ELS.map(e=>segBtn(!nw&&el===e.toLowerCase(),`<span class="el el-${e}"></span>${EL_ZH[e]}`,`S.q.rdEl='${e.toLowerCase()}';S.q.rNewdojo=false;render()`)).join('')}</div><span style="width:16px"></span><div class="seg">${[1,2,3,4,5,6,7].map(n=>segBtn(!nw&&fl===n,n+' 階',`S.q.rdFl=${n};S.q.rNewdojo=false;render()`,D.filter(f=>f.element===el&&f.floor===n).length||'')).join('')}</div><span style="flex:1"></span><div class="seg">${newSeg('dojo')}</div></div>
-   ${res.length?refCards(res.map(f=>refItem('dojo',f))):'<div class="panel empty">這一階還沒有社群陣容</div>'}${refNote()}`;
+  const el=DJ.el||'water',fl=+(DJ.fl||1),st=DJ.st==null?1:+DJ.st;const D=refList('dojo');const nw=newOnly('dojo');
+  const F=D.filter(f=>f.element===el&&f.floor===fl);const at=n=>djMerge(F.filter(f=>!f.stages||(f.stages[0]<=n&&f.stages[1]>=n)));
+  const res=nw||(st?at(st):djMerge(F).sort((a,b)=>(a.stages?a.stages[0]:0)-(b.stages?b.stages[0]:0)));
+  return topbar('道館陣容')+`<div class="djf"><div class="seg">${ELS.map(e=>segBtn(!nw&&el===e.toLowerCase(),`<span class="el el-${e}"></span>${EL_ZH[e]}`,`djGo('el','${e.toLowerCase()}')`)).join('')}</div><div class="seg">${[1,2,3,4,5,6,7].map(n=>segBtn(!nw&&fl===n,n+' 階',`djGo('fl',${n})`)).join('')}</div>${newSeg('dojo')?`<div class="seg">${newSeg('dojo')}</div>`:''}
+    <div class="seg djs">${[1,2,3,4,5,6,7,8,9,10].map(n=>segBtn(!nw&&st===n,`${fl}-${n}`,`djGo('st',${n})`,at(n).length)).join('')}${segBtn(!nw&&!st,'整階',"djGo('st',0)")}</div></div>
+   ${res.length?refCards(res.map(f=>refItem('dojo',f))):'<div class="panel empty">這一關還沒有陣容</div>'}
+   <p class="muted small" style="margin-top:20px">玩家分享，整理自 Discord、TataDex、TapTap、tatacalc 等，不是官方，也沒有逐組實測。「已回報過關」是作者說打過的；開場走位有隨機性，同一套可能要多試幾次。</p>`;
 };
 View.rboss=function(){
   if(!S.game)return refWait('首領挑戰');
@@ -1725,11 +1743,12 @@ View.rboss=function(){
    ${refCards((nw||B.filter(x=>x.boss===b)).map(f=>refItem('boss',f)))}${refNote()}`;
 };
 function refCards(list){S.q.refList=list;
-  return `<div class="rcards">${list.map((r,n)=>`<button class="panel rcard" onclick="refOpen(${n})"><span class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(r.title)}</b>${r.added&&r.added>=dayAgo(21)?`<span class="ntag">${fmtMD(Date.parse(r.added))} 新增</span>`:''}</span><span class="muted small" style="display:block;min-height:20px">${esc(r.sub)}</span>${miniCells((r.board||[]).flat(),((r.board||[])[0]||[]).length||5)}</button>`).join('')}</div>`}
+  return `<div class="rcards">${list.map((r,n)=>`<button class="panel rcard" onclick="refOpen(${n})"><span class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(r.title)}</b>${r.added&&r.added>=dayAgo(21)?`<span class="ntag">${fmtMD(Date.parse(r.added))} 新增</span>`:r.clear?'<span class="ntag">已回報過關</span>':''}</span><span class="muted small" style="display:block;min-height:20px">${esc(r.sub)}</span>${miniCells((r.board||[]).flat(),((r.board||[])[0]||[]).length||5)}</button>`).join('')}</div>`}
 function refOpen(n){const L=S.q.refList;const r=L[n];if(!r)return;
   modal(`<div class="refpop"><div class="row" style="align-items:center"><button class="ghost" onclick="refOpen(${n-1})" ${n>0?'':'disabled'} title="上一組" aria-label="上一組">${I('left')}</button><div style="flex:1;text-align:center"><h2 style="margin:0">${esc(r.title)}</h2><div class="muted small">${esc(r.sub)}・第 ${n+1}／${L.length} 組</div></div><button class="ghost" onclick="refOpen(${n+1})" ${n<L.length-1?'':'disabled'} title="下一組">→</button></div>
    ${boardHtml(r.board)}
-   <div class="actions">${r.src&&String(r.src).startsWith('http')?`<a class="small" style="margin-right:auto" href="${esc(r.src)}" target="_blank" rel="noopener">原始貼文</a>`:''}<button onclick="closeModal()">關閉</button><button class="primary" onclick="closeModal();copyRef(${n})">複製到陣容試排</button></div></div>`);
+   ${r.srcs&&r.srcs.length?`<div class="djsrc small">${r.note?`<div>${esc(r.note)}</div>`:''}<div class="muted">來源</div>${r.srcs.map(x=>{const n=esc(x.site)+(x.by?'・'+esc(x.by):'')+(x.clear?'（已回報過關）':'');return `<div>${/^https:/.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${n}</a>`:n}${x.date?` <span class="muted">${esc(x.date)}</span>`:''}</div>`}).join('')}</div>`:''}
+   <div class="actions">${!r.srcs&&r.src&&String(r.src).startsWith('http')?`<a class="small" style="margin-right:auto" href="${esc(r.src)}" target="_blank" rel="noopener">原始貼文</a>`:''}<button onclick="closeModal()">關閉</button><button class="primary" onclick="closeModal();copyRef(${n})">複製到陣容試排</button></div></div>`);
   document.onkeydown=e=>{if(!$('#modal')){document.onkeydown=null;return}if(e.key==='ArrowLeft'&&n>0)refOpen(n-1);if(e.key==='ArrowRight'&&n<L.length-1)refOpen(n+1);if(e.key==='Escape')closeModal()}}
 function copyRef(n){const r=S.q.refList[n];const mode=r.mode==='dojo'?'dojo':r.mode==='boss'?'boss':'main';const M=LMODE[mode];
   const cells=newCells(mode);(r.board||[]).forEach((row,ri)=>(row||[]).forEach((id,ci)=>{if(id&&ri<M.rows&&ci<M.cols)cells[ri*M.cols+ci]=G.form[id]?id:(G.fam[id]?G.fam[id].forms.slice(-1)[0]:id)}));

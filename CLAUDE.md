@@ -42,6 +42,15 @@
 3. 檢查：三類陣容總數沒有大減（任一類比上一版少 10% 以上就不要推，回報使用者）、沒有「缺中文名稱」警告（有就回報，資料照推）、`tata_db.json` 能正常解析。
 4. 有新增或變動才 commit＋push，只加 `data/formation_dates.json`、`docs/data/`、`docs/img/`；沒有變動就 `git checkout docs/data` 還原，不要留空的紀錄。這一步不改 src、不部署版本、不推正式服。
 
+### 道館陣容多來源（v0.15，使用者 2026-12-31 要求每關都要有得選）
+
+- 上游只收每關 1 組；其他來源放在 `data/dojo_raw/`，`python3 data/dojo_import.py` 產生 `data/dojo_extra.json`，再跑 `build_db.py` 併入（同站位只補來源）。
+- stageguidehub（robots 全開，彙整 TataDex、Discord、Reddit、韓國 뚜까이드、日文 wiki）：Chrome 內逐頁 fetch `/en/dojo/<water|fire|grass|rock|lightning>/<階>/<關>`，每次間隔 0.15 秒，取 `article` 的 `h2／p／li「(列, 欄) 英文名 · T階」／a`，存成 `w2-9|說明|11Name:2,…|來源標籤|網址`。
+- tatacalc（robots 全開）：`/zh-tw/gym/<water|fire|grass|rock|electric>/`，`article#gym-level-階-關` 裡的 `ol li[value]`，value 1～12＝由左到右、由上到下。
+- TataDex 道館總頁只有對手隊伍，玩家陣容走 `/api/`（robots 禁止，不要抓）。
+- TapTap（使用者指定）：搜尋「塔塔冒险队 道馆」，貼文是截圖，要看圖謄寫進 `taptap_boards.py`。**截圖多半是過關後拍的，畫面標的是下一關**（標題 2-9、畫面寫 2-10），以標題為準；階數看腳下的羅馬數字，不要看外型（玩家可以換外觀）。看不清楚的不要收。
+- 盤面 4×3，最上面是前排；每組必須剛好 5 隻、同屬性、不同家族，否則不收。畫面用字：玩家分享、已回報過關（作者說打過），不要說成實測。
+
 ## 「整理影片」
 
 1. 用使用者的 Chrome 開工具（測試服或使用者指定的服），使用者已登入；用 javascript_tool 讀 `vids().filter(v=>vStage(v)==='todo')`。
