@@ -71,7 +71,7 @@ for r in rows+TR:
     if site=='Original source': site='Discord'
     if 'youtube' in r['src']: site='YouTube'
     k=(r['element'],r['floor'],json.dumps(r['board']))
-    G.setdefault(k,[]).append((r['stage'],site,re.sub(r'\s*\|.*','',r['by']).strip(),r['src'],r['kind'].startswith('Post-clear') or r['site']=='TapTap',r['date'],r['note']))
+    G.setdefault(k,[]).append((r['stage'],site,re.sub(r'\s*\|.*','',r['by']).strip(),r['src'],r['kind'].startswith('Post-clear') or (r['site']=='TapTap' and r['src'].split('/')[-1] not in taptap.GUIDE),r['date'],r['note']))
 out=[]
 for (el,fl,b),L in G.items():
     st=sorted({x[0] for x in L});runs=[]
